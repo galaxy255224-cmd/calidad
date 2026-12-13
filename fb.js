@@ -1,0 +1,36 @@
+// Firebase ulanishi: ilova shu fayl orqali bazaga yozadi va o'qiydi.
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,setDoc,getDoc,getDocFromServer,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {firebaseConfig} from './config.js';
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+let fs;
+try{fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
+catch(e){fs=initializeFirestore(app,{})}
+
+async function user(){
+  const u=await new Promise(res=>{const un=onAuthStateChanged(auth,x=>{un();res(x)})});
+  return u||(await signInAnonymously(auth)).user;
+}
+const wrap=s=>({exists:s.exists(),id:s.id,data:()=>s.data()});
+
+async function connect(shop){
+  const u=await user();
+  const base='shops/'+shop+'/';
+  return {
+    uid:u.uid,
+    serverTs:serverTimestamp,
+    doc:p=>{const r=doc(fs,base+p);return {
+      set:v=>setDoc(r,v),
+      onSnapshot:(cb,eb)=>onSnapshot(r,s=>cb(wrap(s)),eb)
+    }},
+    collection:p=>({onSnapshot:(cb,eb)=>onSnapshot(collection(fs,base+p),s=>cb({docs:s.docs.map(wrap),fromCache:s.metadata.fromCache}),eb)}),
+    exists:async p=>(await getDocFromServer(doc(fs,base+p))).exists(),
+    isOwner:async()=>{try{return (await getDoc(doc(fs,base+'owners/'+u.uid))).exists()}catch(e){return false}},
+    claim:pin=>setDoc(doc(fs,base+'owners/'+u.uid),{pin}),
+    setPin:pin=>setDoc(doc(fs,base+'private/owner'),{pin})
+  };
+}
+window.__fbResolve({connect});
