@@ -67,6 +67,7 @@ button:disabled{opacity:.5;cursor:default}
 .fig:nth-child(2){border-color:var(--c2)}.fig:nth-child(3){border-color:var(--y)}.fig:nth-child(4){border-color:var(--old)}
 .fig b{display:block;font-size:clamp(30px,4.6vw,42px);line-height:1.05;font-weight:800;overflow-wrap:anywhere}
 .fig .l{color:var(--mute)}
+.fig .sub{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--mute) 25%,transparent);font-size:15px}.fig .sub:first-of-type{margin-top:10px}.fig .sub i{font-style:normal;font-weight:800;white-space:nowrap}.fig .sub.bad i{color:var(--bad)}
 .fig .d{display:block;margin-top:6px;font-size:14px;font-weight:600}
 .up{color:var(--good)}.down{color:var(--bad)}.flat{color:var(--mute)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
@@ -498,7 +499,7 @@ const wageSum=t=>[...t.w.values()].reduce((s,w)=>s+wage(w),0);
 /* ---------- diagrammalar ---------- */
 const tip=$('#tip');
 function showTip(html,e){tip.innerHTML=html;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY-h-12;if(x+w>innerWidth-8)x=e.clientX-w-14;if(x<8)x=8;if(y<8)y=e.clientY+18;tip.style.left=x+'px';tip.style.top=y+'px'}
-const hideTip=()=>{tip.hidden=true};
+const hideTip=()=>{tip.hidden=true};addEventListener('scroll',hideTip,{passive:true});
 function niceTop(v){if(v<=0)return 4;const raw=v/4,p=10**Math.floor(Math.log10(raw)),f=raw/p;const st=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;return st*4}
 const rbar=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
 function frame(W,H,L,T,pw,ph,top,fmtA){let s='';for(let i=0;i<=4;i++){const y=T+ph-ph*i/4;s+=`<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${L-6}" y="${y+4}" text-anchor="end">${esc(fmtA(top*i/4))}</text>`}return s}
@@ -598,7 +599,9 @@ function renderHome(){
   const none=!L.length;$('#empty').hidden=!none;$('#dash').hidden=none;if(none)return;
   const t=totals(per),o=totals(shift(per,-1)),p=pay();
   const f=[['qop chiqarildi',t.made,o.made],['qop sotildi',t.sold,o.sold],['so\'m tushum',t.sum,o.sum,1],['so\'m ishchilarga oylik',wageSum(t),wageSum(o),1]];
-  $('#figs').innerHTML=f.map(([l,v,ov,money])=>{const c=chg(ov,v);return `<div class="fig"><b>${esc(money?short(v):fmt(v))}</b><span class="l">${esc(l)}</span><span class="d ${c.cls}">${esc(c.t)}<span class="flat" style="font-weight:400"> o'tgan safarga nisbatan</span></span></div>`}).join('');
+  const lostP=q=>{const r=recon(q);return r.none?0:r.lost},lt=lostP(per),lo=lostP(shift(per,-1));
+  f[1]=['qop jami sotildi',t.sold+lt,o.sold+lo,0,`<span class="sub"><span>Ro'yxatga olinib sotilgan</span><i>${esc(fmt(t.sold))}</i></span><span class="sub bad"><span>Ro'yxatga olinmasdan sotilgan</span><i>${esc(fmt(lt))}</i></span>`];
+  $('#figs').innerHTML=f.map(([l,v,ov,money,extra])=>{const c=chg(ov,v);return `<div class="fig"><b>${esc(money?short(v):fmt(v))}</b><span class="l">${esc(l)}</span>${extra||''}<span class="d ${c.cls}">${esc(c.t)}<span class="flat" style="font-weight:400"> o'tgan safarga nisbatan</span></span></div>`}).join('');
   const [a,b]=bounds(per);
   const bad=Object.values(stats).filter(d=>d.date>=a&&d.date<=b&&d.diff!=null);
   $('#warns').innerHTML=bad.length?`<p class="warn">Diqqat: ${bad.length} kunda qoldiq hisobga to'g'ri kelmadi (${bad.slice(0,5).map(d=>esc(dl(d.date))+': '+esc(fmt(d.diff))+' bo\'lishi kerak edi, '+esc(fmt(d.stock))+' yozilgan').join('; ')}${bad.length>5?'…':''}).</p>`:'';
