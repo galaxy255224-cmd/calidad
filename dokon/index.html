@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Do'kon hisobi</title>
+<meta name="claude:search" content="Oziq-ovqat do'koni uchun hisob ilovasi: ishchilar kunlik savdo, nakladnoy va xarajatlarni yozadi. Kunlik, haftalik, 15 kunlik, oylik va yillik savdo va xarajatlar diagrammalarda ko'rinadi, o'tgan safar bilan solishtiriladi va batafsil tushuntiriladi. Shop sales, purchase invoice and expense tracker with comparisons.">
 <meta name="theme-color" content="#0f5132">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -243,7 +244,7 @@ body.gated .tabs,body.gated .gear,body.gated #status{display:none}
         <div class="panel"><h3>Eng ko'p pul ketgan tovarlar</h3><p class="sub"><a href="#tovarlar">Barcha tovarlarni ko'rish</a></p><div id="gbars"></div></div>
         <div class="panel"><h3>Ta'minotchilar</h3><p class="sub">Kimdan qancha tovar olindi</p><div id="sbars"></div></div>
       </div>
-      <div class="acts"><button id="copy">Qisqa hisobotni nusxalash</button><button id="tgshare">Telegramga yuborish</button></div>
+      <div class="acts"><button id="copy">Qisqa hisobotni nusxalash</button><a class="btn" id="tgshare" target="_blank" rel="noopener">Telegramga yuborish</a></div>
       <pre id="copytext" hidden></pre>
     </div>
   </div></div>
@@ -346,7 +347,7 @@ body.gated .tabs,body.gated .gear,body.gated #status{display:none}
   <input id="lq" class="search" type="search" placeholder="Ism, ta'minotchi yoki tovar" aria-label="Yozuvlardan qidirish" style="margin-top:0">
   <div id="list"></div>
   <details id="trash" style="margin-top:24px"><summary></summary><div id="trashl"></div></details>
-  <div class="panel" style="margin-top:28px"><h3>Excel fayl</h3><p class="sub">Barcha yozuvlarni Excel'da ochiladigan faylga yuklab oling. Oyiga bir marta saqlab qo'yish tavsiya etiladi.</p><div class="acts" style="margin-top:12px"><button id="csv">Excel faylini yuklab olish</button></div><p class="msg" id="csvmsg"></p></div>
+  <div class="panel" id="csvpanel" style="margin-top:28px"><h3>Excel fayl</h3><p class="sub">Barcha yozuvlarni Excel'da ochiladigan faylga yuklab oling. Oyiga bir marta saqlab qo'yish tavsiya etiladi.</p><div class="acts" style="margin-top:12px"><button id="csv">Excel faylini yuklab olish</button></div><p class="msg" id="csvmsg"></p></div>
 </div></section>
 
 <!-- SOZLAMA -->
@@ -360,10 +361,10 @@ body.gated .tabs,body.gated .gear,body.gated #status{display:none}
     <div class="acts"><button type="submit" class="primary" id="ssave">Saqlash</button></div>
     <p class="msg" id="smsg" role="status"></p>
   </form>
-  <div class="panel" style="margin-top:28px;max-width:760px"><h3 id="own-h">Ega rejimi</h3><p class="sub" id="own-sub"></p>
+  <div class="panel" id="ownpanel" style="margin-top:28px;max-width:760px"><h3 id="own-h">Ega rejimi</h3><p class="sub" id="own-sub"></p>
     <form id="pform" novalidate><div class="pinrow"><div><label for="p-pin" id="p-lab">PIN kod</label><input id="p-pin" type="password" inputmode="numeric" autocomplete="off"></div><button type="submit" class="primary" id="psave">Kirish</button></div><p class="msg" id="pmsg" role="status"></p></form>
   </div>
-  <div class="panel" style="margin-top:16px;max-width:760px"><h3>Do'kon kodi</h3><p class="sub">Ishchilar ilovaga shu kod bilan kiradi.</p><p class="code" id="shopcode"></p><div class="acts" style="margin-top:8px"><button type="button" class="sm" id="copycode">Kodni nusxalash</button><button type="button" class="sm" id="logout">Boshqa kod bilan kirish</button></div></div>
+  <div class="panel" id="codepanel" style="margin-top:16px;max-width:760px"><h3>Do'kon kodi</h3><p class="sub">Ishchilar ilovaga shu kod bilan kiradi.</p><p class="code" id="shopcode"></p><div class="acts" style="margin-top:8px"><button type="button" class="sm" id="copycode">Kodni nusxalash</button><button type="button" class="sm" id="logout">Boshqa kod bilan kirish</button></div></div>
 </div></section>
 
 <div id="tip" hidden></div>
@@ -409,6 +410,8 @@ const KN={sav:'Savdo',nak:'Nakladnoy',xar:'Xarajat'};
 const UNITS=['dona','kg','blok','yashik','pachka','litr','qop','metr'];
 const CATS=['Ijara','Svet, gaz, suv','Ish haqi','Transport','Soliq','Internet, telefon','Ta\'mirlash','Boshqa'];
 
+/* Claude ichida ochilsa: Firebase o'rniga Claude'ning ma'lumotlar bazasi ishlatiladi. */
+const inClaude=!!(window.claude&&window.claude.use);
 let db=null,all=[],settings={workers:[],sups:[],cats:[]},loaded=false,demo=null,realSettings=null,isOwner=false;
 let per={k:'m',d:today()},lm={y:+today().slice(0,4),m:+today().slice(5,7)},lkind='';
 let kind='sav',editing=null,items=[],dupOk=false,saving=false;
@@ -575,7 +578,7 @@ function renderHome(){
   const txt=()=>[`🏪 Do'kon hisoboti: ${plabel(per)}`,`Savdo: ${som(t.sales)}`,`  naqd ${som(t.cash)}, karta ${som(t.card)}, o'tkazma ${som(t.trans)}`,`Tovar xaridi: ${som(t.nak)} (${t.nakN} ta nakladnoy)`,`Boshqa xarajat: ${som(t.xar)}`,`Farq: ${som(t.net)}`,'',`${cap(vsTxt(P))}:`,`  savdo ${chg(cc.sales,t.sales).t}, xarajat ${chg(cc.exp,t.exp,1).t}`].join('\n');
   $('#copy').textContent='Qisqa hisobotni nusxalash';$('#copytext').hidden=true;
   $('#copy').onclick=()=>{const s=txt(),pre=$('#copytext');navigator.clipboard.writeText(s).then(()=>{$('#copy').textContent='Nusxa olindi'}).catch(()=>{pre.textContent=s;pre.hidden=false})};
-  $('#tgshare').onclick=()=>tgSend(txt());
+  $('#tgshare').href=tgUrl(txt());
 }
 function missing(P){if(P.future||P.p.k==='y')return [];const have=new Set(live().filter(r=>r.kind==='sav').map(r=>r.date));const first=live().filter(r=>r.kind==='sav').map(r=>r.date).sort()[0];if(!first)return [];return dates(P.a,P.be).filter(d=>d>=first&&d<today()&&!have.has(d))}
 function wdAvg(P){
@@ -946,8 +949,7 @@ $('#form').addEventListener('submit',async e=>{
     await write(rec);
     const tg=tgText(rec);
     $('#form').hidden=true;$('#fdone').hidden=false;
-    $('#fdone').innerHTML=`<svg class="okc" viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke="var(--c1)"/><path d="M21 33l8 8 15-17" stroke="var(--c1)"/></svg><h3>Saqlandi. Rahmat, ${esc(worker)}!</h3><pre>${esc(tg)}</pre>${demo?'<p class="hint">Namuna rejimi: haqiqatda saqlanmadi.</p>':!db?'<p class="hint">Telefonda saqlandi. Internet ulanishi bilan o\'zi yuboriladi.</p>':''}<p class="hint">Kanalga ham tashlamoqchi bo'lsangiz, "Telegramga yuborish"ni bosing va kanalni tanlang.</p><div class="acts"><button type="button" class="primary" id="again">Yana yozish</button><button type="button" id="tgsend">Telegramga yuborish</button><a class="btn" href="#asosiy">Asosiyga</a></div>`;
-    $('#tgsend').onclick=()=>tgSend(tg);
+    $('#fdone').innerHTML=`<svg class="okc" viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke="var(--c1)"/><path d="M21 33l8 8 15-17" stroke="var(--c1)"/></svg><h3>Saqlandi. Rahmat, ${esc(worker)}!</h3><pre>${esc(tg)}</pre>${demo?'<p class="hint">Namuna rejimi: haqiqatda saqlanmadi.</p>':!db?'<p class="hint">Telefonda saqlandi. Internet ulanishi bilan o\'zi yuboriladi.</p>':''}<p class="hint">Kanalga ham tashlamoqchi bo'lsangiz, "Telegramga yuborish"ni bosing va kanalni tanlang.</p><div class="acts"><button type="button" class="primary" id="again">Yana yozish</button><a class="btn" target="_blank" rel="noopener" href="${esc(tgUrl(tg))}">Telegramga yuborish</a><a class="btn" href="#asosiy">Asosiyga</a></div>`;
     resetForm(true);msg.textContent='';
   }catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.'}
   saving=false;$('#fsave').disabled=false;
@@ -958,7 +960,7 @@ function tgText(r){
   if(r.kind==='nak')return [`📦 Nakladnoy — ${dlw(r.date)}`,`Kimdan: ${r.sup}`,...(r.items||[]).map((x,i)=>`${i+1}. ${x.name} — ${fq(x.qty)} ${x.unit} × ${fmt(x.price)} = ${fmt(x.qty*x.price)}`),`Jami: ${som(r.sum)}`,`Qabul qildi: ${r.worker}`].concat(r.note?['Izoh: '+r.note]:[]).join('\n');
   return [`💸 Xarajat — ${dlw(r.date)}`,`${r.cat}: ${som(r.sum)}`,`Yozdi: ${r.worker}`].concat(r.note?['Izoh: '+r.note]:[]).join('\n');
 }
-function tgSend(text){const u=location.origin+location.pathname;open('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(text),'_blank')}
+const tgUrl=text=>'https://t.me/share/url?url='+encodeURIComponent(inClaude?' ':location.origin+location.pathname)+'&text='+encodeURIComponent(text);
 
 /* ---------- SOZLAMA ---------- */
 const lines=v=>v.split('\n').map(tidy).filter(Boolean);
@@ -1051,7 +1053,16 @@ const status=$('#status');
 const fail=t=>{status.hidden=false;status.className='msg bad pad';status.textContent=t};
 let shop=null;try{shop=localStorage.getItem('dokon-shop')}catch(e){}
 const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(...)(....)(....)$/,'$1-$2-$3');
+async function claudeConnect(){
+  const d=await window.claude.use('db');if(!d)throw new Error('nodb');
+  const w=s=>({exists:!!s.exists,id:s.id,data:()=>({...(s.data()||{})})});
+  return {uid:'',serverTs:()=>Date.now(),ts:(s,n)=>s*1e3+(n||0)/1e6,
+    doc:p=>({set:v=>d.doc(p).set(v),onSnapshot:(cb,eb)=>d.doc(p).onSnapshot(s=>cb(w(s)),eb)}),
+    collection:p=>({onSnapshot:(cb,eb)=>d.collection(p).onSnapshot(s=>cb({docs:s.docs.map(w),fromCache:!!(s.metadata&&s.metadata.fromCache)}),eb)}),
+    exists:async p=>(await d.doc(p).get()).exists,isOwner:async()=>true,claim:async()=>{},setPin:async()=>{}};
+}
 async function connect(code,checkExists){
+  if(inClaude)return claudeConnect();
   const api=await Promise.race([window.fbReady,new Promise((_,j)=>setTimeout(()=>j(new Error('net')),20000))]);
   const c=await api.connect(code);
   if(checkExists){const ok=await c.exists('settings/main');if(!ok)throw new Error('nocode')}
@@ -1070,7 +1081,7 @@ function start(){
   else{status.hidden=false;status.className='msg pad';status.textContent='Ma\'lumotlar yuklanmoqda…'}
   const timer=setTimeout(()=>{if(fresh)return;if(loaded){status.hidden=false;status.className='msg pad';status.textContent='Internet sekin: oxirgi saqlangan ma\'lumotlar ko\'rsatilmoqda.'}else fail('Ma\'lumotlar uzoq yuklanmoqda. Internetni tekshiring.')},12000);
   (async()=>{
-    for(let k=0;;k++){try{db=await connect(shop,false);break}catch(e){if(k===1&&!loaded)fail('Internetga ulanib bo\'lmadi. Ilova o\'zi qayta urinib turibdi…');await new Promise(r=>setTimeout(r,4000))}}
+    for(let k=0;;k++){try{db=await connect(shop,false);break}catch(e){if(e.message==='nodb'){clearTimeout(timer);fail('Umumiy baza ochilmadi (claude.ai\'ga kirganingizni tekshiring). Hozircha yozuvlar faqat shu qurilmada saqlanadi.');if(!loaded){loaded=true;resetForm();route();render()}return}if(k===1&&!loaded)fail('Internetga ulanib bo\'lmadi. Ilova o\'zi qayta urinib turibdi…');await new Promise(r=>setTimeout(r,4000))}}
     flushPend();renderOwner();
     db.isOwner().then(v=>{isOwner=v;renderOwner();render()});
     db.doc('settings/main').onSnapshot(s=>{
@@ -1109,7 +1120,8 @@ $('#nform').addEventListener('submit',async e=>{
   }catch(err){m.className='msg bad';m.textContent='Ochib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.'}
   $('#nsave').disabled=false;
 });
-if(shop)start();else{document.body.classList.add('gated');$('#gate').hidden=false}
+if(inClaude){shop='claude';isOwner=true;for(const id of ['#ownpanel','#codepanel','#csvpanel'])$(id).hidden=true;start()}
+else if(shop)start();else{document.body.classList.add('gated');$('#gate').hidden=false}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
