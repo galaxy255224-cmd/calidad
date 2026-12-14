@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Do'kon hisobi</title>
-<meta name="claude:search" content="Oziq-ovqat do'koni uchun hisob ilovasi: ishchilar kunlik savdo, nakladnoy va xarajatlarni yozadi. Kunlik, haftalik, 15 kunlik, oylik va yillik savdo va xarajatlar diagrammalarda ko'rinadi, o'tgan safar bilan solishtiriladi va batafsil tushuntiriladi. Shop sales, purchase invoice and expense tracker with comparisons.">
-<meta name="theme-color" content="#0f5132">
+<title>Yunar Bazar hisobi</title>
+<meta name="claude:search" content="Yunar Bazar oziq-ovqat do'koni uchun hisob ilovasi: ishchilar kunlik savdo, nakladnoy va xarajatlarni yozadi. Kunlik, haftalik, 15 kunlik, oylik va yillik savdo va xarajatlar diagrammalarda ko'rinadi, o'tgan safar bilan solishtiriladi va batafsil tushuntiriladi. Shop sales, purchase invoice and expense tracker with comparisons.">
+<meta name="theme-color" content="#0b0b0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Do'kon">
+<meta name="apple-mobile-web-app-title" content="Yunar Bazar">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a14);--ink:light-dark(#10201a,#eef6f0);--band:light-dark(#e6f4ea,#14291d);--con:light-dark(#e2ebe4,#28392e);--con2:light-dark(#f3f8f4,#18271e);--mute:light-dark(#56665c,#a9bcb0);--grid:light-dark(#e6ede8,#28392e);--c1:light-dark(#0f7b4a,#47c98a);--c2:light-dark(#d9730d,#f0a04b);--c3:light-dark(#6b55b3,#a993f0);--old:light-dark(#b0bdb4,#56685c);--y:#ffc233;--m:#0f5132;--pbg:light-dark(#0f5132,#ffc233);--pfg:light-dark(#fff,#10201a);--good:light-dark(#0a7a32,#4cc76a);--bad:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#141414,#f5f1e6);--band:light-dark(#141414,#1b1b1b);--con:light-dark(#ebe6da,#2e2b25);--con2:light-dark(#f7f4ec,#1a1916);--mute:light-dark(#625d52,#b3ac9c);--grid:light-dark(#eee9de,#2e2b25);--c1:light-dark(#0f7b4a,#47c98a);--c2:light-dark(#d9730d,#f0a04b);--c3:light-dark(#6b55b3,#a993f0);--old:light-dark(#b0bdb4,#56685c);--y:#f2b705;--gold:#f2b705;--m:#0b0b0b;--pbg:light-dark(#141414,#f2b705);--pfg:light-dark(#f2b705,#141414);--good:light-dark(#0a7a32,#4cc76a);--bad:light-dark(#b3261e,#ff8a80)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
@@ -28,17 +28,17 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Montserrat",system-ui
 a{color:inherit}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:auto}
-.topbar{background:var(--m);color:#fff;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:12px}
+.topbar{background:var(--m);color:#fff;border-bottom:1px solid #2a2a2a;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:12px}
 .topbar .wrap{display:flex;align-items:center;gap:12px}
 .logo{width:30px;height:30px;flex:none}
-.brand{font-weight:900;font-size:17px;flex:1;letter-spacing:.01em}.brand b{color:var(--y);font-weight:900;margin-right:6px}
+.brand{font-weight:900;font-size:18px;flex:1;letter-spacing:.02em}.brand b{color:var(--gold);font-weight:900;margin-left:6px}
 .gear{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff}
 .gear svg{width:24px;height:24px}
 h1,h2{line-height:1.05;margin:0}
 h2{font-size:clamp(28px,4.5vw,44px);font-weight:900;margin-bottom:8px}
 h3{font-size:20px;margin:0 0 4px}
 .view{padding-bottom:48px}
-.hero{background:var(--band);padding-bottom:28px}
+.hero{background:var(--band);color:#f5f1e6;padding-bottom:28px;border-bottom:3px solid var(--gold)}.hero .k,.hero .sub{color:#c9c1ad}.hero .big{color:var(--gold)}.hero .qs div{background:#242424}.hero .qs span{color:#b3ac9c}.hero .btn:not(.primary){color:#f5f1e6;border-color:#f5f1e6}.hero .primary{background:var(--gold)!important;color:#141414!important;border-color:var(--gold)!important}.hero .wk{color:var(--ink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;padding-top:16px}
 .k{margin:0;font-weight:700;color:var(--mute)}
 .big{font-size:clamp(48px,10vw,100px);font-weight:900;line-height:.95;margin:4px 0 8px;letter-spacing:-.02em;overflow-wrap:anywhere}
@@ -48,8 +48,8 @@ h3{font-size:20px;margin:0 0 4px}
 .qs div{background:var(--bg);border-radius:12px;padding:8px 12px}.qs span{display:block;font-size:13px;color:var(--mute);font-weight:600}.qs b{font-size:18px;white-space:nowrap}
 .wk{background:var(--bg);border-radius:16px;padding:12px 14px}
 .btn,button{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px}
-.primary{background:var(--pbg)!important;color:var(--pfg)!important;border-color:var(--pbg)!important;box-shadow:0 4px 0 light-dark(#06301d,#b38600)}
-.primary:active{transform:translateY(2px);box-shadow:0 2px 0 light-dark(#06301d,#b38600)}
+.primary{background:var(--pbg)!important;color:var(--pfg)!important;border-color:var(--pbg)!important;box-shadow:0 4px 0 light-dark(#b8890a,#8a6700)}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 light-dark(#b8890a,#8a6700)}
 .sm{min-height:44px;padding:0 14px;border-width:1px;font-weight:600}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--c1);outline-offset:2px}
@@ -167,7 +167,7 @@ pre{white-space:pre-wrap;background:var(--con2);padding:14px;border-radius:12px;
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:2px solid var(--con);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mute);min-height:60px}
 .tabs svg{width:24px;height:24px}
-.tabs a[aria-current]{color:var(--ink)}.tabs a[aria-current] svg{background:var(--y);color:#10201a;border-radius:8px;box-shadow:0 0 0 4px var(--y)}
+.tabs a[aria-current]{color:var(--ink)}.tabs a[aria-current] svg{background:var(--y);color:#141414;border-radius:8px;box-shadow:0 0 0 4px var(--y)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .acts .btn{flex:1}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--con)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){
@@ -190,6 +190,20 @@ pre{white-space:pre-wrap;background:var(--con2);padding:14px;border-radius:12px;
  .okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .5s forwards}
 }
 .okc{width:64px;height:64px;display:block;margin-bottom:8px}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,#262626,#0b0b0b 70%);display:grid;place-items:center;transition:opacity .6s,visibility .6s;padding:24px}
+#splash.out{opacity:0;visibility:hidden}
+#splash svg.sl{width:min(560px,92vw);height:auto;overflow:visible}
+.spb{position:absolute;left:50%;bottom:calc(48px + env(safe-area-inset-bottom,0px));width:min(260px,60vw);height:4px;border-radius:2px;background:#2c2c2c;transform:translateX(-50%);overflow:hidden}
+.spb i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+html.splashing,html.splashing body{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes spin{from{opacity:0;transform:translateX(-60px)}}@keyframes sw{to{stroke-dashoffset:0}}@keyframes rise2{from{opacity:0;transform:translateY(18px)}}@keyframes fillb{to{transform:scaleX(1)}}
+ #splash .ca{animation:spin .8s cubic-bezier(.2,.8,.2,1) both}
+ #splash .s1,#splash .s2{stroke-dasharray:1;stroke-dashoffset:1;animation:sw .9s .3s ease-out forwards}
+ #splash .t1{animation:rise2 .6s .5s both}#splash .t2{animation:rise2 .6s .8s both}#splash .t3{animation:rise2 .6s 1.1s both}
+ .spb i{animation:fillb 3s linear forwards}
+}
+@media(prefers-reduced-motion:reduce){.spb i{transform:scaleX(1)}}
 body.gated .tabs,body.gated .gear,body.gated #status{display:none}
 .pinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .code{font-size:24px;font-weight:900;letter-spacing:.04em;user-select:all}
@@ -197,9 +211,22 @@ body.gated .tabs,body.gated .gear,body.gated #status{display:none}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset=".55" stop-color="#f2b705"/><stop offset="1" stop-color="#c98f00"/></linearGradient></defs><symbol id="cart" viewBox="0 0 120 100"><path d="M4 10h18l14 52h58" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 22h86l-12 40H37z" fill="currentColor"/><path d="M40 33h62M44 44h53M47 54h45" stroke="var(--cut,#0b0b0b)" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="84" r="9" fill="currentColor"/><circle cx="88" cy="84" r="9" fill="currentColor"/></symbol></svg>
+<div id="splash" role="img" aria-label="Yunar Bazar: sifat, ishonch, foyda. Ilova ochilmoqda">
+ <svg class="sl" viewBox="0 0 600 300" aria-hidden="true">
+  <path class="s1" pathLength="1" d="M70 120 C 120 20, 330 0, 390 40" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+  <path class="s2" pathLength="1" d="M60 150 C 40 230, 140 250, 230 205" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+  <g class="ca" style="color:#f2b705;--cut:#151515"><use href="#cart" x="58" y="62" width="150" height="125" fill="url(#gold)" style="color:url(#gold)"/></g>
+  <g class="t1"><text x="390" y="132" text-anchor="middle" font-size="92" font-weight="900" font-family="Montserrat,system-ui,sans-serif" fill="#f7f4ee" letter-spacing="-2" style="paint-order:stroke" stroke="#000" stroke-opacity=".35" stroke-width="2">YUNAR</text></g>
+  <g class="t2"><path d="M226 182h56M512 182h44" stroke="#f2b705" stroke-width="4" stroke-linecap="round"/><text x="390" y="198" text-anchor="middle" font-size="50" font-weight="800" font-style="italic" font-family="Montserrat,system-ui,sans-serif" fill="url(#gold)" letter-spacing="9">BAZAR</text></g>
+  <g class="t3"><text x="300" y="268" text-anchor="middle" font-size="21" font-weight="600" font-family="Montserrat,system-ui,sans-serif" fill="#e9e4d8" letter-spacing="5">SIFAT • ISHONCH • FOYDA</text></g>
+ </svg>
+ <div class="spb"><i></i></div>
+</div>
+<script>document.documentElement.classList.add('splashing');setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out');document.documentElement.classList.remove('splashing');setTimeout(()=>s.remove(),700)},3000)</script>
 <div class="topbar pad"><div class="wrap">
-  <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ffc233"/><path d="M7 12h18l-2 12H9z" fill="#0f5132"/><path d="M11 12l4-6M21 12l-4-6" stroke="#0f5132" stroke-width="2.2" stroke-linecap="round"/><path d="M13 16v5M16 16v5M19 16v5" stroke="#ffc233" stroke-width="1.8" stroke-linecap="round"/></svg>
-  <span class="brand"><b>DO'KON</b>hisobi</span>
+  <svg class="logo" viewBox="0 0 120 100" aria-hidden="true" style="color:#f2b705;--cut:#0b0b0b;width:34px"><use href="#cart"/></svg>
+  <span class="brand">YUNAR<b>BAZAR</b></span>
   <a class="gear" href="#sozlama" aria-label="Sozlamalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></a>
 </div></div>
 <div class="banner pad" id="demobar" hidden><div class="wrap"><span>Namuna ma'lumotlar ko'rsatilmoqda. Ular saqlanmaydi.</span><button id="demooff" class="sm">Namunani yopish</button></div></div>
@@ -575,7 +602,7 @@ function renderHome(){
   $('#gbars').innerHTML=gs.length?hbars(gs.map(g=>({n:g.name,v:g.sum,t:short(g.sum),s:fq(g.qty)+' '+g.unit,go:'g:'+norm(g.name)})),'s'):'<p class="none">Bu davrda nakladnoy yo\'q</p>';
   const ss=[...t.sup.values()].sort((x,y)=>y.sum-x.sum).slice(0,8);
   $('#sbars').innerHTML=ss.length?hbars(ss.map(g=>({n:g.name,v:g.sum,t:short(g.sum),s:g.n+' ta nakladnoy',go:'s:'+norm(g.name)})),'s'):'<p class="none">—</p>';
-  const txt=()=>[`🏪 Do'kon hisoboti: ${plabel(per)}`,`Savdo: ${som(t.sales)}`,`  naqd ${som(t.cash)}, karta ${som(t.card)}, o'tkazma ${som(t.trans)}`,`Tovar xaridi: ${som(t.nak)} (${t.nakN} ta nakladnoy)`,`Boshqa xarajat: ${som(t.xar)}`,`Farq: ${som(t.net)}`,'',`${cap(vsTxt(P))}:`,`  savdo ${chg(cc.sales,t.sales).t}, xarajat ${chg(cc.exp,t.exp,1).t}`].join('\n');
+  const txt=()=>[`🏪 Yunar Bazar hisoboti: ${plabel(per)}`,`Savdo: ${som(t.sales)}`,`  naqd ${som(t.cash)}, karta ${som(t.card)}, o'tkazma ${som(t.trans)}`,`Tovar xaridi: ${som(t.nak)} (${t.nakN} ta nakladnoy)`,`Boshqa xarajat: ${som(t.xar)}`,`Farq: ${som(t.net)}`,'',`${cap(vsTxt(P))}:`,`  savdo ${chg(cc.sales,t.sales).t}, xarajat ${chg(cc.exp,t.exp,1).t}`].join('\n');
   $('#copy').textContent='Qisqa hisobotni nusxalash';$('#copytext').hidden=true;
   $('#copy').onclick=()=>{const s=txt(),pre=$('#copytext');navigator.clipboard.writeText(s).then(()=>{$('#copy').textContent='Nusxa olindi'}).catch(()=>{pre.textContent=s;pre.hidden=false})};
   $('#tgshare').href=tgUrl(txt());
