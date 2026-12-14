@@ -188,6 +188,12 @@ pre{white-space:pre-wrap;background:var(--con2);padding:14px;border-radius:12px;
 @media(max-width:440px){.hs{display:none}}
 .seg2{border-left:6px solid var(--bad)}
 .seg2.plus{border-left-color:var(--c2)}
+.seg2 .when{font-weight:800}.seg2 .lead{font-size:17px;margin:8px 0}.seg2 .calc{color:var(--mute);font-size:14px}
+.dtab{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;font-variant-numeric:tabular-nums}
+.dtab th{text-align:left;color:var(--mute);font-weight:600;padding:4px 4px;border-bottom:1px solid var(--grid)}
+.dtab td{padding:6px 4px;border-bottom:1px solid var(--grid)}.dtab th:nth-child(n+3),.dtab td:nth-child(n+3){text-align:right}
+.dtab tr.gap td{color:var(--bad);font-weight:700}.dtab tr.gap td:nth-child(2){text-align:left}.dtab tr.dim td{color:var(--mute)}.dtab tr.dim td:nth-child(2){text-align:left}.dtab tr.end td:last-child{font-weight:800}
+.fig .wl{display:block;font-size:14px;color:var(--mute);margin-top:4px;text-decoration:none}.fig .wl b{color:var(--bad);display:inline;font-size:inherit;line-height:inherit;font-weight:800}.fig a.sub{text-decoration:none;color:inherit}
 .oc{max-width:560px}
 .oc .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
 /* pastki menyu */
@@ -353,8 +359,8 @@ body.gated .tabs,body.gated .olink,body.gated .gear,body.gated #status{display:n
   <div class="eq" id="oeq"></div>
   <p class="note" id="onote"></p>
   <div class="panel" style="margin-top:16px"><h3>Omborda: hisob bo'yicha va sanalgan</h3><p class="sub">Ikki chiziq ajralib ketsa, o'sha kunlarda qop yozilmasdan chiqib ketgan</p><div class="legend"><span><i style="background:var(--old)"></i>Hisob bo'yicha bo'lishi kerak</span><span><i style="background:var(--c1)"></i>Sanalgan qoldiq</span></div><div class="chart" id="ch-stock"></div></div>
-  <h3 style="margin-top:28px">Farq chiqqan oraliqlar</h3>
-  <p class="sub">Har bir qoldiq yozilgan kun oldingisi bilan solishtiriladi</p>
+  <h3 style="margin-top:28px">Qaysi kunlarda chiqib ketgan</h3>
+  <p class="sub">Har bir qoldiq yozilgan kun oldingisi bilan solishtiriladi. Qizil qatorlar — hisobot yozilmagan, shubhali kunlar.</p>
   <div id="osegs" style="margin-top:12px"></div>
   <div class="panel oc" style="margin-top:28px"><h3>Omborni o'zim sanadim</h3><p class="sub">Vaqti-vaqti bilan omborni o'zingiz sanab, shu yerga yozing. Ishchi qoldiqni noto'g'ri yozgan bo'lsa, shu yerda ko'rinadi. Bu yozuv ishchining ish kuniga qo'shilmaydi.</p>
     <form id="cform" novalidate><div class="row2"><div><label for="c-date">Sana</label><input id="c-date" type="date"></div><div><label for="c-count">Sanalgan qop</label><input id="c-count" type="number" inputmode="numeric" min="0" placeholder="0"></div></div>
@@ -600,7 +606,7 @@ function renderHome(){
   const t=totals(per),o=totals(shift(per,-1)),p=pay();
   const f=[['qop chiqarildi',t.made,o.made],['qop sotildi',t.sold,o.sold],['so\'m tushum',t.sum,o.sum,1],['so\'m ishchilarga oylik',wageSum(t),wageSum(o),1]];
   const lostP=q=>{const r=recon(q);return r.none?0:r.lost},lt=lostP(per),lo=lostP(shift(per,-1));
-  f[1]=['qop jami sotildi',t.sold+lt,o.sold+lo,0,`<span class="sub"><span>Ro'yxatga olinib sotilgan</span><i>${esc(fmt(t.sold))}</i></span><span class="sub bad"><span>Ro'yxatga olinmasdan sotilgan</span><i>${esc(fmt(lt))}</i></span>`];
+  f[1]=['qop jami sotildi',t.sold+lt,o.sold+lo,0,`<span class="sub"><span>Ro'yxatga olinib sotilgan</span><i>${esc(fmt(t.sold))}</i></span><a class="sub bad" href="#ombor"><span>Ro'yxatga olinmasdan sotilgan ›</span><i>${esc(fmt(lt))}</i></a>${(()=>{const r=recon(per);if(r.none)return '';const g=r.segs.filter(x=>x.miss>0).reverse();return g.slice(0,4).map(x=>`<a class="wl" href="#ombor">• ${esc(whenTxt(x).short)}: <b>${esc(fmt(x.miss))} qop</b></a>`).join('')+(g.length>4?`<a class="wl" href="#ombor">… yana ${g.length-4} ta oraliq</a>`:'')})()}`];
   $('#figs').innerHTML=f.map(([l,v,ov,money,extra])=>{const c=chg(ov,v);return `<div class="fig"><b>${esc(money?short(v):fmt(v))}</b><span class="l">${esc(l)}</span>${extra||''}<span class="d ${c.cls}">${esc(c.t)}<span class="flat" style="font-weight:400"> o'tgan safarga nisbatan</span></span></div>`}).join('');
   const [a,b]=bounds(per);
   const bad=Object.values(stats).filter(d=>d.date>=a&&d.date<=b&&d.diff!=null);
@@ -666,6 +672,11 @@ function renderWorkers(){
 /* ---------- OMBOR ---------- */
 const nextDay=d=>{const [y,m,x]=d.split('-').map(Number);return dstr(new Date(y,m-1,x+1))};
 const prevDay=d=>{const [y,m,x]=d.split('-').map(Number);return dstr(new Date(y,m-1,x-1))};
+/* Qoplar qaysi kun yoki qaysi kunlar oralig'ida chiqib ketganini aniqlaydi */
+const whenTxt=x=>{const a=nextDay(x.from),b=x.to;if(a===b)return {short:dl(b)+' kuni',long:'aynan '+dl(b)+' kuni',n:1};
+  const n=dates(a,b).length;return {short:dl(a)+' – '+dl(b),long:dl(a)+' dan '+dl(b)+' gacha bo\'lgan '+n+' kun ichida',n}};
+function segDays(x){const L=live();return dates(nextDay(x.from),x.to).map(d=>{const rs=L.filter(r=>r.date===d);const w=[...new Set(rs.filter(r=>!r.check).map(r=>r.worker).filter(Boolean))];
+  return {d,none:!rs.length,w,m:rs.reduce((s,r)=>s+num(r.made),0),s:rs.reduce((s,r)=>s+sq(r),0),st:(rs.filter(r=>r.stock!=null&&r.stock!=='').pop()||{}).stock}})}
 function recon(p){
   const L=live(),stats=dayStats(L),keys=Object.keys(stats).sort(),[a,b]=bounds(p),td=today(),end=b<td?b:td;
   if(a>td)return {none:'future'};
@@ -708,11 +719,18 @@ function renderOmbor(){
   <div class="res"><span>${missing>0?'Yozilmagan / yo\'qolgan':missing<0?'Ortiqcha':'Farq'}</span><b>${esc(fmt(Math.abs(missing)))} qop${esc(money(Math.abs(missing)))}</b></div>`:'';
   $('#onote').textContent=after.n?`${dl(end.at)} dan keyin ${after.n} kunlik hisobotda qoldiq yozilmagan (${fmt(after.m)} qop chiqarilgan, ${fmt(after.s)} qop sotilgan). Ular keyingi qoldiq yozilganda tekshiriladi.`:'';
   const bad=segs.filter(x=>x.miss!==0).reverse();
-  $('#osegs').innerHTML=bad.length?bad.map(x=>`<div class="card seg2 ${x.miss<0?'plus':''}"><div class="h"><span>${esc(dl(x.from))} → ${esc(dl(x.to))}</span><span class="${x.miss>0?'down':''}">${x.miss>0?esc(fmt(x.miss))+' qop yetishmaydi':esc(fmt(-x.miss))+' qop ortiqcha'}</span></div>
-    <p>${esc(fmt(x.pv))} + ${esc(fmt(x.m))} chiqdi − ${esc(fmt(x.s))} sotildi = <b>${esc(fmt(x.exp))}</b> bo'lishi kerak edi, <b>${esc(fmt(x.act))}</b> sanalgan.${x.miss>0&&price?' Taxminan '+esc(fmt(x.miss*price))+' so\'m.':''}</p>
-    ${x.gaps.length?`<p class="warn" style="margin:6px 0">Oraliqda hisobot yozilmagan kunlar: ${esc(x.gaps.map(dl).join(', '))}</p>`:''}
-    ${x.miss<0?'<p class="hint">Ortiqcha chiqsa, odatda chiqarilgan qop kam yozilgan yoki oldingi qoldiq noto\'g\'ri sanalgan.</p>':''}
-    <p class="hint">Qoldiqni yozgan: ${esc(x.by||'—')}</p></div>`).join(''):`<p class="none">${segs.length?'Farq chiqqan oraliq yo\'q':'—'}</p>`;
+  $('#osegs').innerHTML=bad.length?bad.map(x=>{const w=whenTxt(x),dd=segDays(x),gp=dd.filter(z=>z.none);
+    return `<div class="card seg2 ${x.miss<0?'plus':''}">
+    <div class="h"><span class="when">${esc(w.short)}</span><span class="${x.miss>0?'down':''}">${x.miss>0?esc(fmt(x.miss))+' qop yetishmaydi':esc(fmt(-x.miss))+' qop ortiqcha'}</span></div>
+    <p class="lead">${x.miss>0?`<b>${esc(fmt(x.miss))} qop</b> ${esc(w.long)} yozilmasdan chiqib ketgan.`:`${esc(w.long)} <b>${esc(fmt(-x.miss))} qop</b> ortiqcha chiqdi.`}${x.miss>0&&price?' Taxminan '+esc(fmt(x.miss*price))+' so\'m.':''}</p>
+    <table class="dtab"><thead><tr><th>Kun</th><th>Kim</th><th>Chiqdi</th><th>Sotildi</th><th>Qoldiq</th></tr></thead><tbody>
+    <tr class="dim"><td>${esc(dl(x.from))}</td><td colspan="3">boshlang'ich qoldiq</td><td>${esc(fmt(x.pv))}</td></tr>
+    ${dd.map(z=>z.none?`<tr class="gap"><td>${esc(dl(z.d))}</td><td colspan="4">Hisobot yo'q — shubhali kun</td></tr>`:`<tr${z.d===x.to?' class="end"':''}><td>${esc(dl(z.d))}</td><td>${esc(z.w.join(', ')||'Ega')}</td><td>${esc(fmt(z.m))}</td><td>${esc(fmt(z.s))}</td><td>${z.st!=null&&z.st!==''?esc(fmt(z.st)):'—'}</td></tr>`).join('')}
+    </tbody></table>
+    <p class="calc">${esc(fmt(x.pv))} + ${esc(fmt(x.m))} chiqdi − ${esc(fmt(x.s))} sotildi = <b>${esc(fmt(x.exp))}</b> bo'lishi kerak edi, <b>${esc(fmt(x.act))}</b> sanalgan (${esc(x.by||'—')}).</p>
+    ${x.miss>0&&gp.length?`<p class="warn" style="margin:6px 0">Eng shubhali kun${gp.length>1?'lar':''}: <b>${esc(gp.map(z=>dl(z.d)).join(', '))}</b> — hisobot yozilmagan, lekin ombordan qop chiqqan bo'lishi mumkin.</p>`:''}
+    ${x.miss>0&&!gp.length&&w.n>1?`<p class="hint">Har kuni hisobot yozilgan, lekin qoldiq faqat oxirgi kuni sanalgan. Aniq kunni bilish uchun ishchi har kuni qoldiqni yozsin.</p>`:''}
+    ${x.miss<0?'<p class="hint">Ortiqcha chiqsa, odatda chiqarilgan qop kam yozilgan yoki oldingi qoldiq noto\'g\'ri sanalgan.</p>':''}</div>`}).join(''):`<p class="none">${segs.length?'Farq chiqqan oraliq yo\'q':'—'}</p>`;
   const {ds,ev,av}=R_;
   setChart('#ch-stock',{type:'line',aria:'Ombor qoldig\'i: hisob va sanoq',labels:ds.map(d=>per.k==='y'?dl(d):String(Number(d.slice(8)))),fmtA:fmt,series:[{color:'var(--old)',vals:ev,dash:1},{color:'var(--c1)',vals:av}],tip:i=>`<b>${esc(dl(ds[i]))}</b><br>Bo'lishi kerak: ${ev[i]==null?'—':esc(fmt(ev[i]))}<br>Sanalgan: ${av[i]==null?'qoldiq yozilmagan':esc(fmt(av[i]))}${ev[i]!=null&&av[i]!=null&&ev[i]!==av[i]?'<br>Farq: '+esc(fmt(ev[i]-av[i]))+' qop':''}`});
 }
