@@ -1,11 +1,12 @@
 // Firebase ulanishi: ilova shu fayl orqali bazaga yozadi va o'qiydi.
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentSingleTabManager,doc,collection,setDoc,getDoc,getDocFromServer,onSnapshot,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import {firebaseConfig} from './config.js';
 
 const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
+// Popup/redirect qismisiz: iPhone'da ortiqcha sahifa yuklamaydi, tezroq ulanadi.
+const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence]});
 let fs;
 try{fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentSingleTabManager({forceOwnership:true})})})}
 catch(e){fs=initializeFirestore(app,{})}
@@ -13,8 +14,8 @@ catch(e){fs=initializeFirestore(app,{})}
 // Telefon xotirasi sekin ochilsa ham ilova qotib qolmasligi uchun vaqt chegarasi.
 const limit=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 async function user(){
-  const u=await limit(new Promise(res=>{const un=onAuthStateChanged(auth,x=>{un();res(x)})}),8000);
-  return u||(await limit(signInAnonymously(auth),10000)).user;
+  const u=await limit(new Promise(res=>{const un=onAuthStateChanged(auth,x=>{un();res(x)})}),15000);
+  return u||(await limit(signInAnonymously(auth),15000)).user;
 }
 const wrap=s=>({exists:s.exists(),id:s.id,data:()=>s.data()});
 

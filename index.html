@@ -723,7 +723,6 @@ $('#cform').addEventListener('submit',async e=>{
   const date=$('#c-date').value,v=$('#c-count').value;
   if(!date||date>today()){msg.textContent='To\'g\'ri sanani tanlang.';return}
   if(v===''){msg.textContent='Sanalgan qop sonini yozing.';return}
-  if(!demo&&!db){msg.textContent='Ma\'lumotlar bazasiga ulanmagan.';return}
   if(!demo&&!isOwner){msg.textContent='Ombor sanog\'ini faqat ega yoza oladi. Sozlamalarda PIN kodni kiriting.';return}
   const rec={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,worker:'Ombor tekshiruvi',check:true,made:0,stock:num(v),sales:[],note:'',createdAt:Date.now(),updatedAt:Date.now()};
   $('#csave').disabled=true;msg.className='msg';msg.textContent='Saqlanmoqda…';
@@ -844,11 +843,21 @@ function renderList(){
 $('#lp').onclick=()=>{lm.m--;if(lm.m<1){lm.m=12;lm.y--}renderList()};
 $('#ln').onclick=()=>{lm.m++;if(lm.m>12){lm.m=1;lm.y++}renderList()};
 $('#lq').addEventListener('input',renderList);
+/* Internet/baza hali ulanmagan bo'lsa ham hisobot yo'qolmaydi: telefonda navbatga qo'yiladi va ulanishi bilan yuboriladi. */
+const PK=()=>'calidad-pending-'+shop;
+const getPend=()=>{try{return JSON.parse(localStorage.getItem(PK())||'[]')}catch(e){return []}};
+const setPend=a=>{try{localStorage.setItem(PK(),JSON.stringify(a))}catch(e){}};
+const mergePend=()=>{const pe=getPend();if(!pe.length)return;const m=new Map(all.map(r=>[r.id,r]));for(const r of pe)m.set(r.id,{...r,_local:1});all=[...m.values()]};
+const send=r=>{const x={...r};delete x._local;if(x.ts==null)x.ts=db.serverTs();else if(!x.ts.toMillis&&x.ts.seconds!=null)x.ts=db.ts(x.ts.seconds,x.ts.nanoseconds||0);
+  const p=db.doc('reports/'+x.id).set(x);
+  p.then(()=>{setPend(getPend().filter(y=>!(y.id===r.id&&y.updatedAt===r.updatedAt)))},()=>{setPend(getPend().filter(y=>y.id!==r.id));const m=$('#status');m.hidden=false;m.className='msg bad pad';m.textContent='Bitta yozuv saqlanmadi: ruxsat yo\'q. Eski hisobotni faqat ega o\'zgartira oladi.'});
+  return p};
+const flushPend=()=>{if(db)for(const r of getPend())send(r)};
 const write=async rec=>{if(demo){const i=demo.findIndex(r=>r.id===rec.id);if(i>=0)demo[i]=rec;else demo.push(rec);render();return}
-  const r={...rec};delete r._local;if(r.ts==null)r.ts=db.serverTs();else if(!r.ts.toMillis&&r.ts.seconds!=null)r.ts=db.ts(r.ts.seconds,r.ts.nanoseconds||0);
-  const p=db.doc('reports/'+r.id).set(r);
-  await Promise.race([p,new Promise(res=>setTimeout(res,2500))]);
-  p.catch(()=>{const m=$('#status');m.hidden=false;m.className='msg bad pad';m.textContent='Bitta yozuv saqlanmadi: ruxsat yo\'q. Eski hisobotni faqat ega o\'zgartira oladi.'});
+  const r={...rec};delete r._local;if(!r.updatedAt)r.updatedAt=Date.now();
+  setPend([...getPend().filter(y=>y.id!==r.id),r]);
+  const i=all.findIndex(x=>x.id===r.id);if(i>=0)all[i]={...r,_local:1};else all.push({...r,_local:1});saveCache();render();
+  if(db)await Promise.race([send(r),new Promise(res=>setTimeout(res,2500))]).catch(()=>{});
 };
 let isOwner=false;
 const tsMs=r=>r.ts&&r.ts.toMillis?r.ts.toMillis():r.ts&&r.ts.seconds!=null?r.ts.seconds*1e3+(r.ts.nanoseconds||0)/1e6:(r.ts==null?Date.now():Number(r.ts)||0);
@@ -933,7 +942,6 @@ $('#fcancel').onclick=()=>resetForm();
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();if(saving)return;
   const msg=$('#fmsg');msg.className='msg bad';
-  if(!demo&&!db){msg.textContent='Ma\'lumotlar bazasiga ulanmagan.';return}
   const date=$('#f-date').value,worker=$('#f-worker').value.trim().replace(/\s+/g,' ');
   if(!worker){msg.textContent='1-qadam: ismingizni tanlang yoki yozing.';$('#f-worker').focus();return}
   if(!date){msg.textContent='2-qadam: sanani tanlang.';return}
@@ -950,7 +958,7 @@ $('#form').addEventListener('submit',async e=>{
   try{
     await write(rec);
     $('#form').hidden=true;$('#fdone').hidden=false;
-    $('#fdone').innerHTML=`<svg class="okc" viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke="var(--c1)"/><path d="M21 33l8 8 15-17" stroke="var(--c1)"/></svg><h3>Saqlandi. Rahmat, ${esc(worker)}!</h3><p>${esc(dl(date))}: ${esc(fmt(rec.made))} qop chiqdi, ${esc(fmt(sq(rec)))} qop sotildi (${esc(fmt(ss(rec)))} so'm)${rec.stock!=null?', qoldiq '+esc(fmt(rec.stock))+' qop':''}.</p>${demo?'<p class="hint">Namuna rejimi: haqiqatda saqlanmadi.</p>':''}<div class="acts"><button type="button" class="primary" id="again">Yana hisobot yozish</button><a class="btn" href="#asosiy">Asosiyga qaytish</a></div>`;
+    $('#fdone').innerHTML=`<svg class="okc" viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke="var(--c1)"/><path d="M21 33l8 8 15-17" stroke="var(--c1)"/></svg><h3>Saqlandi. Rahmat, ${esc(worker)}!</h3><p>${esc(dl(date))}: ${esc(fmt(rec.made))} qop chiqdi, ${esc(fmt(sq(rec)))} qop sotildi (${esc(fmt(ss(rec)))} so'm)${rec.stock!=null?', qoldiq '+esc(fmt(rec.stock))+' qop':''}.</p>${demo?'<p class="hint">Namuna rejimi: haqiqatda saqlanmadi.</p>':!db?'<p class="hint">Telefonda saqlandi. Internet ulanishi bilan o\'zi yuboriladi.</p>':''}<div class="acts"><button type="button" class="primary" id="again">Yana hisobot yozish</button><a class="btn" href="#asosiy">Asosiyga qaytish</a></div>`;
     resetForm(true);msg.textContent='';
   }catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.'}
   saving=false;$('#fsave').disabled=false;
@@ -1045,22 +1053,24 @@ async function connect(code,checkExists){
 const CK=()=>'calidad-cache-'+shop;
 function loadCache(){try{const c=JSON.parse(localStorage.getItem(CK())||'null');if(c&&Array.isArray(c.all))return c}catch(e){}return null}
 let cacheT=null;
-function saveCache(){clearTimeout(cacheT);cacheT=setTimeout(()=>{try{localStorage.setItem(CK(),JSON.stringify({all,settings:demo?realSettings:settings,at:Date.now()}))}catch(e){}},300)}
+function saveCache(){clearTimeout(cacheT);cacheT=setTimeout(()=>{try{localStorage.setItem(CK(),JSON.stringify({all:all.filter(r=>!r._local),settings:demo?realSettings:settings,at:Date.now()}))}catch(e){}},300)}
 let fresh=false;
 function start(){
   document.body.classList.remove('gated');$('#gate').hidden=true;
   const c=loadCache();
-  if(c){all=c.all;settings={price:0,pay:0,workers:[],...c.settings};fillSettings();loaded=true;status.hidden=true;resetForm();route();render()}
+  if(c||getPend().length){all=c?c.all:[];mergePend();settings={price:0,pay:0,workers:[],...(c&&c.settings)};fillSettings();loaded=true;status.hidden=true;resetForm();route();render()}
   else{status.hidden=false;status.className='msg pad';status.textContent='Ma\'lumotlar yuklanmoqda…'}
   // Javob kelmasa — bir marta o'zi qayta ulanadi (foydalanuvchi hech narsa qilmaydi).
-  const retry=()=>{let n=0;try{n=+sessionStorage.getItem('calidad-retry')||0}catch(e){}
+  let touched=false;['input','pointerdown'].forEach(t=>addEventListener(t,()=>{touched=true},{once:true,capture:true}));
+  const retry=()=>{if(touched)return false;let n=0;try{n=+sessionStorage.getItem('calidad-retry')||0}catch(e){}
     if(n<1){try{sessionStorage.setItem('calidad-retry',n+1)}catch(e){}location.reload();return true}return false};
   const slow=()=>{if(fresh)return;if(retry())return;
     if(loaded){status.hidden=false;status.className='msg pad';status.textContent='Internet sekin: oxirgi saqlangan ma\'lumotlar ko\'rsatilmoqda. Yangilanishi bilan o\'zi almashadi.'}
     else fail('Ma\'lumotlar uzoq yuklanmoqda. Internetni tekshiring.')};
   const timer=setTimeout(slow,10000);
   (async()=>{
-    try{db=await connect(shop,false)}catch(e){clearTimeout(timer);slow();if(!loaded)fail('Ulanib bo\'lmadi. Internetni tekshirib, ilovani qayta oching.');return}
+    for(let k=0;;k++){try{db=await connect(shop,false);break}catch(e){if(k===1&&!loaded)fail('Internetga ulanib bo\'lmadi. Ilova o\'zi qayta urinib turibdi…');await new Promise(r=>setTimeout(r,4000))}}
+    flushPend();
     renderOwner();
     db.isOwner().then(v=>{isOwner=v;renderOwner();render()});
     db.doc('settings/main').onSnapshot(s=>{
@@ -1070,7 +1080,7 @@ function start(){
       render();
     },()=>{});
     db.collection('reports').onSnapshot(s=>{
-      all=s.docs.map(d=>{const x=d.data();return {...x,id:d.id||x.id}});
+      all=s.docs.map(d=>{const x=d.data();return {...x,id:d.id||x.id}});mergePend();
       if(!s.fromCache||s.docs.length){clearTimeout(timer)}
       if(!s.fromCache){fresh=true;try{sessionStorage.removeItem('calidad-retry')}catch(e){}status.hidden=true}
       const first=!loaded;loaded=true;if(first){status.hidden=true;if(!sales.length)resetForm();route()}
