@@ -368,6 +368,33 @@ input:focus,textarea:focus{outline:0;border-color:var(--c1);background:var(--sur
 .tabs a[aria-current] svg{background:none;box-shadow:none;color:inherit}
 #tip{border-radius:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
 #status.msg{margin-top:12px}
+
+/* animatsiyalar v2 */
+button,.btn,.tabs a,.bcard,.olink{position:relative;overflow:hidden;isolation:isolate}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);pointer-events:none;z-index:-1;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.conf i,.conf .cb{position:absolute;top:-40px;width:10px;height:14px;animation:cfall var(--du) var(--dl) cubic-bezier(.25,.6,.4,1) forwards}
+.conf .cb{width:34px;height:31px}
+@keyframes cfall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+ .rv.in{opacity:1;transform:none}
+ #pile{animation:bob 4s ease-in-out infinite}
+ @keyframes bob{50%{transform:translateY(-6px)}}
+ .hero .wrap::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:hshine 6s 1.5s ease-in-out infinite;pointer-events:none}
+ @keyframes hshine{0%,70%{left:-50%}100%{left:140%}}
+ .hero .btn.primary{animation:glow 2.6s ease-in-out infinite}
+ @keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,212,0,.25),0 10px 24px -10px rgba(0,0,0,.6)}}
+ .tabs a[aria-current]{animation:tabin .35s cubic-bezier(.3,1.4,.5,1)}
+ @keyframes tabin{from{transform:scale(.8)}}
+ .verdict.bad .ic{animation:pulse 1.8s ease-in-out infinite}
+ @keyframes pulse{50%{transform:scale(1.12)}}
+ .fig .d.up,.fig .d.down{animation:fade .6s .6s both}
+ .chips button[aria-pressed=true],.seg button[aria-pressed=true]{animation:tabin .3s cubic-bezier(.3,1.4,.5,1)}
+ #status:not(.bad){background:linear-gradient(90deg,var(--mute) 30%,var(--ink) 50%,var(--mute) 70%) 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.6s linear infinite}
+ @keyframes shim{to{background-position:-150% 0}}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -730,7 +757,7 @@ function renderHome(){
   const f=[['qop chiqarildi',t.made,o.made],['qop sotildi',t.sold,o.sold],['so\'m tushum',t.sum,o.sum,1],['so\'m ishchilarga oylik',wageSum(t),wageSum(o),1]];
   const lostP=q=>{const r=recon(q);return r.none?0:r.lost},lt=lostP(per),lo=lostP(shift(per,-1));
   f[1]=['qop jami sotildi',t.sold+lt,o.sold+lo,0,`<span class="sub"><span>Ro'yxatga olinib sotilgan</span><i>${esc(fmt(t.sold))}</i></span><a class="sub bad" href="#ombor"><span>Ro'yxatga olinmasdan sotilgan ›</span><i>${esc(fmt(lt))}</i></a>${(()=>{const r=recon(per);if(r.none)return '';const g=r.segs.filter(x=>x.miss>0).reverse();return g.slice(0,4).map(x=>`<a class="wl" href="#ombor">• ${esc(whenTxt(x).short)}: <b>${esc(fmt(x.miss))} qop</b></a>`).join('')+(g.length>4?`<a class="wl" href="#ombor">… yana ${g.length-4} ta oraliq</a>`:'')})()}`];
-  $('#figs').innerHTML=f.map(([l,v,ov,money,extra])=>{const c=chg(ov,v);return `<div class="fig"><b>${esc(money?short(v):fmt(v))}</b><span class="l">${esc(l)}</span>${extra||''}<span class="d ${c.cls}">${esc(c.t)}<span class="flat" style="font-weight:400"> o'tgan safarga nisbatan</span></span></div>`}).join('');
+  $('#figs').innerHTML=f.map(([l,v,ov,money,extra])=>{const c=chg(ov,v);return `<div class="fig"><b data-v="${v}" data-m="${money?1:''}">${esc(money?short(v):fmt(v))}</b><span class="l">${esc(l)}</span>${extra||''}<span class="d ${c.cls}">${esc(c.t)}<span class="flat" style="font-weight:400"> o'tgan safarga nisbatan</span></span></div>`}).join('');animNums('#figs b[data-v]');
   const [a,b]=bounds(per);
   const bad=Object.values(stats).filter(d=>d.date>=a&&d.date<=b&&d.diff!=null);
   $('#warns').innerHTML=bad.length?`<p class="warn">Diqqat: ${bad.length} kunda qoldiq hisobga to'g'ri kelmadi (${bad.slice(0,5).map(d=>esc(dl(d.date))+': '+esc(fmt(d.diff))+' bo\'lishi kerak edi, '+esc(fmt(d.stock))+' yozilgan').join('; ')}${bad.length>5?'…':''}).</p>`:'';
@@ -1102,7 +1129,7 @@ $('#form').addEventListener('submit',async e=>{
   try{
     await write(rec);
     $('#form').hidden=true;$('#fdone').hidden=false;
-    $('#fdone').innerHTML=`<svg class="okc" viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke="var(--c1)"/><path d="M21 33l8 8 15-17" stroke="var(--c1)"/></svg><h3>Saqlandi. Rahmat, ${esc(worker)}!</h3><p>${esc(dl(date))}: ${esc(fmt(rec.made))} qop chiqdi, ${esc(fmt(sq(rec)))} qop sotildi (${esc(fmt(ss(rec)))} so'm)${rec.stock!=null?', qoldiq '+esc(fmt(rec.stock))+' qop':''}.</p>${demo?'<p class="hint">Namuna rejimi: haqiqatda saqlanmadi.</p>':!db?'<p class="hint">Telefonda saqlandi. Internet ulanishi bilan o\'zi yuboriladi.</p>':''}<div class="acts"><button type="button" class="primary" id="again">Yana hisobot yozish</button><a class="btn" href="#asosiy">Asosiyga qaytish</a></div>`;
+    setTimeout(celebrate,250);$('#fdone').innerHTML=`<svg class="okc" viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke="var(--c1)"/><path d="M21 33l8 8 15-17" stroke="var(--c1)"/></svg><h3>Saqlandi. Rahmat, ${esc(worker)}!</h3><p>${esc(dl(date))}: ${esc(fmt(rec.made))} qop chiqdi, ${esc(fmt(sq(rec)))} qop sotildi (${esc(fmt(ss(rec)))} so'm)${rec.stock!=null?', qoldiq '+esc(fmt(rec.stock))+' qop':''}.</p>${demo?'<p class="hint">Namuna rejimi: haqiqatda saqlanmadi.</p>':!db?'<p class="hint">Telefonda saqlandi. Internet ulanishi bilan o\'zi yuboriladi.</p>':''}<div class="acts"><button type="button" class="primary" id="again">Yana hisobot yozish</button><a class="btn" href="#asosiy">Asosiyga qaytish</a></div>`;
     resetForm(true);msg.textContent='';
   }catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.'}
   saving=false;$('#fsave').disabled=false;
@@ -1181,6 +1208,23 @@ $('#copycode').onclick=()=>{navigator.clipboard.writeText(shop).then(()=>{$('#co
 $('#logout').onclick=()=>{try{localStorage.removeItem('calidad-shop')}catch(e){}location.hash='';location.reload()};
 
 /* ---------- ishga tushirish ---------- */
+/* ---------- animatsiyalar (animate.css, canvas-confetti, AutoAnimate g'oyalari asosida) ---------- */
+const numPrev={};
+function animNums(sel){document.querySelectorAll(sel).forEach((el,i)=>{const v=+el.dataset.v,m=el.dataset.m,k=sel+i,from=numPrev[k]??0;numPrev[k]=v;
+  const f=x=>m?short(Math.round(x)):fmt(Math.round(x));if(still.matches||from===v){el.textContent=f(v);return}
+  const t0=performance.now(),dur=900;const st=t=>{const q=Math.min(1,(t-t0)/dur),e=1-(1-q)**3;el.textContent=f(from+(v-from)*e);if(q<1&&el.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+// tugma bosilganda to'lqin
+addEventListener('pointerdown',e=>{if(still.matches)return;const b=e.target.closest('button,.btn,.tabs a,.bcard,.olink');if(!b||b.disabled)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,w=document.createElement('span');w.className='rip';
+  w.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(w);setTimeout(()=>w.remove(),650)},{passive:true});
+// panellar ekranga kirganda chiqib keladi
+const rvo='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rvo.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+if(rvo&&!still.matches)document.querySelectorAll('.panel,.grid2,.say,.eq').forEach(el=>{el.classList.add('rv');rvo.observe(el)});
+// hisobot saqlanganda: qoplar va konfetti yog'adi
+function celebrate(){if(still.matches)return;const c=document.createElement('div');c.className='conf';const cols=['#ffd400','#7a1222','#fff1a6','#e0566b','#ffffff'];let h='';
+  for(let i=0;i<46;i++){const bag=i%6===0,x=Math.random()*100,dl=Math.random()*.5,du=1.6+Math.random()*1.2,rot=(Math.random()*720-360)|0,dx=(Math.random()*120-60)|0;
+    h+=bag?`<svg class="cb" style="left:${x}%;--dl:${dl}s;--du:${du}s;--r:${rot}deg;--dx:${dx}px" viewBox="0 0 48 44"><use href="#bag"/></svg>`:`<i style="left:${x}%;background:${cols[i%cols.length]};--dl:${dl}s;--du:${du}s;--r:${rot}deg;--dx:${dx}px;${i%2?'border-radius:50%;':''}"></i>`}
+  c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3400)}
 route();
 const status=$('#status');
 const fail=t=>{status.hidden=false;status.className='msg bad pad';status.textContent=t};
