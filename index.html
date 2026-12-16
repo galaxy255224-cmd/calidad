@@ -412,6 +412,7 @@ button,.btn,.tabs a,.bcard,.olink{position:relative;overflow:hidden;isolation:is
 .qfill{background:linear-gradient(135deg,color-mix(in srgb,var(--y) 22%,var(--surf)),var(--surf));border:1px solid color-mix(in srgb,var(--y) 45%,var(--line));border-radius:var(--r);padding:18px;margin:16px 0;box-shadow:var(--sh);max-width:720px}
 .qh{display:flex;gap:12px;align-items:flex-start}.qh h3{margin:0}.qh .sub{font-size:14px}
 .qi{font-size:26px;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--y)}
+.qlang{vertical-align:middle;padding:3px}.qlang button{min-height:40px;padding:0 12px}
 .qfill textarea{margin-top:12px;min-height:96px}
 #qmic.live{background:var(--bad);color:#fff;animation:pulse 1.2s infinite}
 .qres{margin-top:12px;background:var(--surf);border-radius:16px;padding:12px 14px;border:1px solid var(--line)}
@@ -536,9 +537,9 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
   <h2 id="ftitle" style="margin-top:24px">Kunlik hisobot</h2>
   <p class="sub">5 ta oddiy qadam. Har kuni kechqurun to'ldiring.</p>
   <div class="qfill" id="qfill">
-    <div class="qh"><span class="qi">⚡</span><div><h3>Tez to'ldirish</h3><p class="sub">Ishchining SMS yoki Telegram xabarini shu yerga qo'ying yoki 🎤 bosib gapiring. Ilova o'zi o'qib, formani to'ldiradi.</p></div></div>
+    <div class="qh"><span class="qi">⚡</span><div><h3>Tez to'ldirish</h3><p class="sub">Ishchining SMS yoki Telegram xabarini shu yerga qo'ying yoki 🎤 bosib gapiring. Ilova o'zi o'qib, formani to'ldiradi. 🎤 Ruscha (RU) aniqroq taniydi: ismlarni o'zbekcha aytsangiz ham bo'ladi.</p></div></div>
     <textarea id="qtext" placeholder="Masalan: Andrey. Bugun 160 ta chiqardik. Uy marketga 50 ta 5000 dan, Muhamad Sidik akaga 60 ta. Qoldiq 726"></textarea>
-    <div class="acts" style="margin-top:10px"><button type="button" id="qpaste">📋 Joylash</button><button type="button" id="qmic">🎤 Gapirish</button><button type="button" class="primary" id="qgo">✨ Formaga joylash</button></div>
+    <div class="acts" style="margin-top:10px"><button type="button" id="qpaste">📋 Joylash</button><button type="button" id="qmic">🎤 Gapirish</button><span class="seg qlang" id="qlang"><button type="button" data-l="ru-RU">RU</button><button type="button" data-l="uz-UZ">UZ</button></span><button type="button" class="primary" id="qgo">✨ Formaga joylash</button></div>
     <div id="qres" class="qres" hidden></div>
   </div>
   <form id="form" class="steps" novalidate>
@@ -1365,17 +1366,19 @@ document.addEventListener('click',e=>{const r=e.target.closest('.lrow');if(!r)re
 
 /* ---------- TEZ TO'LDIRISH: SMS yoki ovozdan ---------- */
 const lev=(a,b)=>{if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
-const fz=s=>norm(s).replace(/[ʻʼ'`‘’]/g,'').replace(/\b(aka|opa|uka|ака|апа)\b/g,'').replace(/(ga|ka|qa|га|ка)$/,'').replace(/x/g,'h').replace(/[^a-zа-яё0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const fz=s=>norm(s).replace(/[ʻʼ'`‘’]/g,'').replace(/\b(aka|opa|uka|ака|апа)\b/g,'').replace(/(ga|ka|qa|га|ка)$/,'').replace(/x/g,'h').replace(/q/g,'k').replace(/(.)\1+/g,'$1').replace(/[^a-zа-яё0-9 ]/g,'').replace(/\s+/g,' ').trim();
 function best(name,list){const q=fz(name);if(!q)return null;let bs=null,bd=99;for(const c of list){const k=fz(c);if(!k)continue;const d=lev(q,k);const lim=k.length>=7?3:k.length>=4?2:1;
   if(d<=lim&&d<bd){bd=d;bs=c}else if(k.length>=4&&(k.startsWith(q)||q.startsWith(k))&&bd>1){bd=1;bs=c}}return bs?{name:bs,exact:bd===0}:null}
 const NUMW={bir:1,ikki:2,uch:3,"to'rt":4,tort:4,besh:5,olti:6,yetti:7,sakkiz:8,"to'qqiz":9,toqqiz:9,"o'n":10,on:10,yigirma:20,"o'ttiz":30,ottiz:30,qirq:40,ellik:50,oltmish:60,yetmish:70,sakson:80,"to'qson":90,toqson:90};
 function wordsToNum(t){return t.replace(/((?:\b(?:bir|ikki|uch|to'?rt|besh|olti|yetti|sakkiz|to'?qqiz|o'?n|yigirma|o'?ttiz|qirq|ellik|oltmish|yetmish|sakson|to'?qson)\b|\byuz\b|\bming\b)(?:\s+|$))+/gi,m=>{let tot=0,cur=0;for(const w of m.toLowerCase().trim().split(/\s+/)){if(w==='yuz'){cur=(cur||1)*100}else if(w==='ming'){tot+=(cur||1)*1000;cur=0}else cur+=NUMW[w]||NUMW[w.replace("'","")]||0}return (tot+cur)+' '})}
-const KW={made:/(^|[^a-z'])(chiq|ishlab|tayyor|qild|yasa|quyd|zames|ishlad|qadoq)/,stock:/(^|[^a-z'])(qold|ombor|ostat|zapas|qolgan)/,sale:/(^|[^a-z'])(sot|oldi|olib|ber|savdo|ketdi|ketti)/};
-const STOP=/^(ta|qop|dona|dan|so'?m|sum|сум|narxi?|x|×|\*|sotdim|sotildi|sotdik|sotdi|oldi|olib|ketdi|ketti|berdim|berdik|bugun|kecha|va|ham|bilan|uchun|ga|ka|qa|ming)$/;
-function parseMsg(raw){const res={sales:[],notes:[],fixed:[]};let t=' '+raw.replace(/[ʻʼ‘’`]/g,"'")+' ';t=t.replace(/(\d+(?:[.,]\d+)?)\s*ming\b/gi,(m,a)=>String(Math.round(parseFloat(a.replace(',','.'))*1000)));t=wordsToNum(t);
+const CYR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:"'",ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:"o'",қ:'q',ғ:"g'",ҳ:'h'};
+const lat=t=>t.replace(/[а-яёўқғҳ]/gi,c=>{const l=CYR[c.toLowerCase()];return l==null?c:c===c.toLowerCase()?l:l.charAt(0).toUpperCase()+l.slice(1)});
+const KW={made:/(^|[^a-z'])(chiq|ishlab|tayyor|qild|yasa|quyd|zames|ishlad|qadoq|sdela|proizv|vipus|vypus|nadela|zalil|gotov)/,stock:/(^|[^a-z'])(qold|ombor|ostat|zapas|qolgan|ostal|sklad)/,sale:/(^|[^a-z'])(prodal|prodan|prodaj|vzyal|kupil|otgruz|zabral|sot|oldi|olib|ber|savdo|ketdi|ketti)/};
+const STOP=/^(sht|shtuk|shtuki|shtuka|meshk\w*|po|rubl\w*|sumov|segodnya|vchera|prodal|prodali|vzyal|kupil|zabral|i|ta|qop|dona|dan|so'?m|sum|сум|narxi?|x|×|\*|sotdim|sotildi|sotdik|sotdi|oldi|olib|ketdi|ketti|berdim|berdik|bugun|kecha|va|ham|bilan|uchun|ga|ka|qa|ming)$/;
+function parseMsg(raw){const res={sales:[],notes:[],fixed:[]};let t=' '+lat(raw).replace(/[ʻʼ‘’`]/g,"'")+' ';t=t.replace(/(\d+(?:[.,]\d+)?)\s*ming\b/gi,(m,a)=>String(Math.round(parseFloat(a.replace(',','.'))*1000)));t=wordsToNum(t);
   t=t.replace(/(\d)[  ](?=\d{3}\b)/g,'$1');
   const low=t.toLowerCase();
-  if(/\bkecha\b/.test(low)){const d=new Date();d.setDate(d.getDate()-1);res.date=dstr(d)}else if(/\bbugun\b/.test(low))res.date=today();
+  if(/\b(kecha|vchera)\b/.test(low)){const d=new Date();d.setDate(d.getDate()-1);res.date=dstr(d)}else if(/\b(bugun|segodnya)\b/.test(low))res.date=today();
   const dm=low.match(/\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?\b/);if(dm&&+dm[2]<=12&&+dm[1]<=31){const y=dm[3]?(dm[3].length===2?'20'+dm[3]:dm[3]):today().slice(0,4);res.date=y+'-'+pad(+dm[2])+'-'+pad(+dm[1])}
   const W=names(),B=[...buyers().values()].map(b=>b.name);
   for(let cl of t.split(/[\n.;!]+|,(?=\D)|\s+va\s+/i)){cl=cl.trim();if(!cl)continue;const lc=cl.toLowerCase();
@@ -1384,7 +1387,7 @@ function parseMsg(raw){const res={sales:[],notes:[],fixed:[]};let t=' '+raw.repl
     if(!nums.length){const w=best(cl,W);if(w&&!res.worker){res.worker=w.name;if(!w.exact)res.fixed.push([cl,w.name])}else if(!/\b(bugun|kecha)\b/i.test(cl))res.notes.push(cl);continue}
     if(KW.stock.test(lc)){res.stock=nums[0].v;continue}
     if(KW.made.test(lc)&&!KW.sale.test(lc)){res.made=(res.made||0)+nums[0].v;const w=best(words.filter(x=>!KW.made.test(x.toLowerCase())).join(' '),W);if(w&&!res.worker){res.worker=w.name;if(!w.exact)res.fixed.push([words.join(' '),w.name])}continue}
-    let qty=null,price=null;for(const n of nums){if(/^\s*(dan|so'?m|sum|сум|ming)/.test(n.after)||/(narx|x|×|\*)\s*$/.test(lc.slice(Math.max(0,n.i-7),n.i))){price=/^\s*ming/.test(n.after)?n.v*1000:n.v}else if(qty==null)qty=n.v;else if(price==null&&n.v>=500)price=n.v}
+    let qty=null,price=null;for(const n of nums){if(/^\s*(dan|so'?m|sum|сум|ming)/.test(n.after)||/(narx|x|×|\*|\bpo|\bza)\s*$/.test(lc.slice(Math.max(0,n.i-7),n.i))){price=/^\s*ming/.test(n.after)?n.v*1000:n.v}else if(qty==null)qty=n.v;else if(price==null&&n.v>=500)price=n.v}
     const bn=words.filter(x=>!KW.sale.test(x.toLowerCase())).join(' ').replace(/([a-z']{3,})(ga|ka|qa)$/i,'$1').trim();
     if(qty==null&&!bn)continue;
     let buyer=bn;const w=best(bn,W);if(w&&!res.worker&&!KW.sale.test(lc)){res.worker=w.name;if(!w.exact)res.fixed.push([bn,w.name]);continue}
@@ -1403,10 +1406,13 @@ function applyParsed(r){
 $('#qgo').onclick=()=>{const v=$('#qtext').value.trim();if(!v){$('#qtext').focus();return}applyParsed(parseMsg(v))};
 $('#qpaste').onclick=async()=>{try{const v=await navigator.clipboard.readText();if(v){$('#qtext').value=v;applyParsed(parseMsg(v))}}catch(e){$('#qtext').focus();$('#qres').hidden=false;$('#qres').innerHTML='<p class="hint">Katakni bosib turing va "Вставить / Paste" ni tanlang.</p>'}};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+let qLang='ru-RU';try{qLang=localStorage.getItem('calidad-lang')||'ru-RU'}catch(e){}
+const setLang=l=>{qLang=l;try{localStorage.setItem('calidad-lang',l)}catch(e){}for(const b of $$('#qlang button'))b.setAttribute('aria-pressed',b.dataset.l===l)};setLang(qLang);
+$('#qlang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)});
 $('#qmic').onclick=()=>{const b=$('#qmic');
   if(!SR){$('#qtext').focus();$('#qres').hidden=false;$('#qres').innerHTML='<p class="hint">🎤 Klaviaturadagi mikrofon tugmasini bosib gapiring, keyin "✨ Formaga joylash" ni bosing.</p>';return}
   if(rec){rec.stop();return}
-  rec=new SR();rec.lang='uz-UZ';rec.interimResults=true;rec.continuous=true;const base=$('#qtext').value?$('#qtext').value+'. ':'';
+  rec=new SR();rec.lang=qLang;rec.interimResults=true;rec.continuous=true;const base=$('#qtext').value?$('#qtext').value+'. ':'';
   rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript+' ';$('#qtext').value=base+s.trim()};
   rec.onend=()=>{rec=null;b.classList.remove('live');b.textContent='🎤 Gapirish';if($('#qtext').value.trim())applyParsed(parseMsg($('#qtext').value))};
   rec.onerror=ev=>{if(ev.error==='language-not-supported'&&rec){rec.lang='ru-RU'}};
