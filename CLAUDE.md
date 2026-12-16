@@ -46,3 +46,6 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 ## Keyin qo'shish so'ralgan (hali qilinmagan)
 - Nasiya va qarzdorlar ro'yxati.
 - Xarajatlar (gips, qop, svet, ijara) va sof foyda.
+
+## Rodban sexi ilovasi
+- `rodban/` papkada alohida ilova: https://galaxy255224-cmd.github.io/calidad/rodban/ . Tafsilot `rodban/CLAUDE.md` da.
