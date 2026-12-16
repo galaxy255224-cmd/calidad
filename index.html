@@ -205,15 +205,23 @@ pre{white-space:pre-wrap;background:var(--con2);padding:14px;border-radius:12px;
 @media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}#pile{max-width:420px;margin:auto;order:-1}.hero .acts .btn{width:100%}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--con)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;background:#7a1222;overflow:hidden;transition:opacity .5s,visibility .5s}
-#splash.out{opacity:0;visibility:hidden}
-#splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sp{position:absolute;left:0;right:0;bottom:0;padding:90px max(6vw,20px) calc(28px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(122,18,34,.92) 45%);color:#fff}
-.sp b{display:block;font-size:clamp(30px,6vw,48px);font-weight:900;line-height:1;color:#ffd400}
-.sp span{font-weight:600;font-size:17px}
-.spb{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:16px;overflow:hidden;max-width:520px}
-.spb i{display:block;height:100%;width:100%;background:#ffd400;transform-origin:left;transform:scaleX(0)}
-@media(min-aspect-ratio:4/5){#splash img{object-fit:contain}}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(90% 60% at 50% 42%,#a3182f 0%,#7a1222 45%,#3d0810 100%);overflow:hidden;transition:opacity .55s,visibility .55s,transform .55s;display:grid;place-items:center;color:#fff}
+#splash.out{opacity:0;visibility:hidden;transform:scale(1.08)}
+.sx{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,520px)}
+.srays{position:absolute;top:-60px;left:50%;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:repeating-conic-gradient(rgba(255,212,0,.13) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 66%);mask:radial-gradient(circle,#000 20%,transparent 66%);opacity:0}
+.sstage{position:relative;width:190px;height:180px}
+.sbag{position:absolute;left:5px;bottom:10px;width:180px;height:165px;transform-origin:50% 100%}
+.sbag svg{width:100%;height:100%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.sshadow{position:absolute;left:30px;right:30px;bottom:4px;height:16px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(6px);transform:scaleX(.2);opacity:0}
+.sring{position:absolute;left:50%;bottom:8px;width:240px;height:60px;margin-left:-120px;border:3px solid rgba(255,212,0,.8);border-radius:50%;opacity:0}
+.pf{position:absolute;left:50%;bottom:14px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff6dc;opacity:0;filter:blur(1px)}
+.sword{display:flex;font-weight:900;font-size:clamp(44px,13vw,76px);letter-spacing:.04em;line-height:1;color:#ffd400;position:relative;overflow:hidden;padding:4px 6px;margin-top:8px;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.sword span{display:inline-block;opacity:0}
+.sword::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg)}
+.stag{font-weight:700;letter-spacing:.32em;font-size:14px;color:rgba(255,255,255,.85);opacity:0;text-transform:uppercase}
+.stag b{color:#ffd400}
+.spb{height:5px;width:min(60vw,260px);border-radius:3px;background:rgba(255,255,255,.18);margin-top:26px;overflow:hidden}
+.spb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd400,#fff1a6);transform-origin:left;transform:scaleX(0)}
 .okc{width:64px;height:64px;display:block;margin-bottom:8px}
 @media(prefers-reduced-motion:no-preference){
  @keyframes up{from{opacity:0;transform:translateY(14px)}}
@@ -235,12 +243,27 @@ pre{white-space:pre-wrap;background:var(--con2);padding:14px;border-radius:12px;
  #pile .dr{animation:drop .55s cubic-bezier(.3,1.3,.5,1) both;transform-box:fill-box}
  .tabs a[aria-current] svg{animation:pop .35s}
  .spb i{animation:fill 3s linear forwards}
- #splash img{animation:zoom 3.5s ease-out both}
+ @keyframes sdrop{0%{transform:translateY(-110vh) rotate(-14deg)}55%{transform:translateY(0) rotate(3deg) scale(1.06,.86)}70%{transform:translateY(-22px) rotate(-1deg) scale(.97,1.04)}85%{transform:translateY(0) scale(1.02,.97)}100%{transform:none}}
+ @keyframes sshadow{to{transform:scaleX(1);opacity:1}}
+ @keyframes sring{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.8)}}
+ @keyframes puff{0%{opacity:.95;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2.6)}}
+ @keyframes rays{0%{opacity:0;transform:rotate(0)}30%{opacity:1}100%{opacity:1;transform:rotate(40deg)}}
+ @keyframes letter{0%{opacity:0;transform:translateY(60%) scale(.6);filter:blur(8px)}70%{opacity:1;transform:translateY(-8%) scale(1.06);filter:blur(0)}100%{opacity:1;transform:none}}
+ @keyframes shine{to{left:130%}}
+ @keyframes tag{from{opacity:0;letter-spacing:.8em}to{opacity:1}}
+ .sbag{animation:sdrop .95s .1s cubic-bezier(.3,.7,.3,1) both}
+ .sshadow{animation:sshadow .5s .45s ease-out forwards}
+ .sring{animation:sring .8s .62s ease-out forwards}
+ .pf{animation:puff 1s calc(.6s + var(--d,0s)) ease-out forwards}
+ .srays{animation:rays 3.2s .55s ease-out forwards}
+ .sword span{animation:letter .55s calc(1s + var(--i)*.07s) cubic-bezier(.2,.8,.2,1) both}
+ .sword::after{animation:shine .9s 1.85s ease-in-out forwards}
+ .stag{animation:tag .8s 1.55s ease-out forwards}
  .okc circle{stroke-dasharray:160;stroke-dashoffset:160;animation:draw .6s forwards}
  .okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .5s forwards}
  .primary{transition:transform .1s,box-shadow .1s}
 }
-@media(prefers-reduced-motion:reduce){.spb i{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.spb i{transform:scaleX(1)}.sword span,.stag,.srays{opacity:1}}
 html.splashing,html.splashing body{overflow:hidden}
 body.gated .tabs,body.gated .olink,body.gated .gear,body.gated #status{display:none}
 .pinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
@@ -349,7 +372,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--c1);background:var(--sur
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div id="splash" role="img" aria-label="CALIDAD Albaster 5 kg, ilova ochilmoqda"><img src="splash.jpg" alt=""><div class="sp"><b>CALIDAD</b><span>Alebastr hisobotlari ochilmoqda…</span><div class="spb"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="CALIDAD Albaster 5 kg, ilova ochilmoqda"><div class="sx"><div class="srays"></div><div class="sstage"><div class="sshadow"></div><div class="sring"></div><i class="pf" style="--x:-120px;--y:-30px;--d:0s"></i><i class="pf" style="--x:-80px;--y:-70px;--d:0.03s"></i><i class="pf" style="--x:-40px;--y:-95px;--d:0.06s"></i><i class="pf" style="--x:0px;--y:-105px;--d:0s"></i><i class="pf" style="--x:45px;--y:-90px;--d:0.04s"></i><i class="pf" style="--x:85px;--y:-65px;--d:0.02s"></i><i class="pf" style="--x:125px;--y:-25px;--d:0.05s"></i><i class="pf" style="--x:-150px;--y:-5px;--d:0.08s"></i><i class="pf" style="--x:150px;--y:-8px;--d:0.07s"></i><i class="pf" style="--x:-20px;--y:-60px;--d:0.1s"></i><i class="pf" style="--x:25px;--y:-55px;--d:0.09s"></i><div class="sbag"><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#bag"/></svg></div></div><div class="sword" aria-hidden="true"><span style="--i:0">C</span><span style="--i:1">A</span><span style="--i:2">L</span><span style="--i:3">I</span><span style="--i:4">D</span><span style="--i:5">A</span><span style="--i:6">D</span></div><div class="stag">Albaster · <b>5 kg</b></div><div class="spb"><i></i></div></div></div>
 <script>document.documentElement.classList.add('splashing');setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out');document.documentElement.classList.remove('splashing');setTimeout(()=>s.remove(),600)},3000)</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bag" viewBox="0 0 48 44"><path d="M7 7 Q24 2 41 7 L45 39 Q24 43 3 39 Z" fill="#ffd400" stroke="#1a0d0f" stroke-width="1.6"/><path d="M30 5.5 Q36 6 41 7 L45 39 Q39 40.5 33 41 Z" fill="#e6b800"/><path d="M7 7 Q24 2 41 7 L40.5 11 Q24 7 7.5 11 Z" fill="#d1a700"/><path d="M5 22 L43 15 L44 24 L4.5 31 Z" fill="#7a1222"/><text x="24" y="26" text-anchor="middle" font-size="7.5" font-weight="900" font-family="sans-serif" fill="#fff" transform="rotate(-10 24 24)">ALBASTER</text><rect x="7" y="32" width="12" height="6" rx="1" fill="#7a1222"/><text x="13" y="36.8" text-anchor="middle" font-size="4.6" font-weight="800" font-family="sans-serif" fill="#fff">5 kg</text></symbol>
