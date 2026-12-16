@@ -15,7 +15,8 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 ## Fayllar
 - `index.html`: butun ilova (HTML + CSS + JS, bitta fayl).
 - `fb.js`: Firebase ulanishi.
-- `sw.js`: offlayn kesh. Har chiqarishda kesh nomini oshiring (hozir `calidad-v3`).
+- `sw.js`: offlayn kesh. Har chiqarishda kesh nomini oshiring (hozir `calidad-v6`).
+- `tools/telegram.mjs` + `.github/workflows/telegram.yml`: har kuni 21:07 (Toshkent) Telegram'ga xulosa. Secrets: TG_TOKEN, TG_CHAT, CALIDAD_SHOP. TG_CHAT bo'lmasa, bot chat ID ni Telegram'ga yuboradi. Sinash: `DRY_RUN=1 CALIDAD_SHOP=... node tools/telegram.mjs`.
 - `manifest.webmanifest`, ikonkalar, `splash.jpg` (3 soniyalik ochilish rasmi).
 
 ## Bo'limlar
@@ -35,6 +36,12 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 - Javob kelmasa, ilova bir marta o'zi qayta yuklanadi (iPhone'da birinchi ochilishda qotib qolish muammosi tufayli).
 - Dizayn v2: qahramon karta, bento ko'rsatkichlar, suzuvchi pastki menyu. Ranglar: sariq `#ffd400`, to'q qizil `#7a1222`. Shrift: Montserrat.
 - Tekshirish: Playwright bilan `fb.js` ni soxta (mock) qilib sinaladi. Haqiqiy sayt va gstatic bu muhitdan ochilmaydi.
+
+## Qo'shilgan (v3)
+- Yozish → "Tez to'ldirish": SMS matni yoki ovozdan (`parseMsg`) formani to'ldiradi, ism xatolarini Levenshtein bilan tuzatadi.
+- Gips nazorati (Ombor): `gips` (tonna) va `gipsEnd` yozuvlari (`check:true`, `live()` dan chiqarilgan). `settings.rate` = 1 t dan qop (200).
+- Oylik reja (`settings.plan`) Asosiy'da; "Uzoq kelmagan mijozlar" Xaridorlar'da.
+- Animatsiyalar: View Transitions (bo'lim o'tishi), scroll-driven (`animation-timeline:view()`), konfetti, raqam sanash.
 
 ## Keyin qo'shish so'ralgan (hali qilinmagan)
 - Nasiya va qarzdorlar ro'yxati.

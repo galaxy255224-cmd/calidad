@@ -1,0 +1,20 @@
+name: Telegram kunlik xulosa
+on:
+  schedule:
+    - cron: '7 16 * * *'   # har kuni 21:07 (Toshkent)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/telegram.mjs
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          CALIDAD_SHOP: ${{ secrets.CALIDAD_SHOP }}
