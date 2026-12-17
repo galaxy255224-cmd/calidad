@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rodban sex hisobot</title>
+<title>Rodban seh hisobot</title>
 <meta name="theme-color" content="#7a1222">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -202,7 +202,7 @@ main{view-transition-name:main}
 </style>
 </head>
 <body>
-<div id="splash"><div><div class="sstage"><div class="srays"></div><div id="sbag"></div></div><div class="stitle">CALIDAD <b>RODBAN</b></div><div class="ssub">Sex hisoboti</div><div class="sbar"><i id="spb"></i></div><div id="spn">0%</div></div></div>
+<div id="splash"><div><div class="sstage"><div class="srays"></div><div id="sbag"></div></div><div class="stitle">CALIDAD <b>RODBAN</b></div><div class="ssub">Seh hisoboti</div><div class="sbar"><i id="spb"></i></div><div id="spn">0%</div></div></div>
 <script>
 // Rodban qopi rasmi (SVG): splash, kirish ekrani va Bugun bo'limida
 window.BAG=(c='')=>{const u='b'+Math.random().toString(36).slice(2,7);return `<svg class="bagsvg ${c}" viewBox="0 0 200 262" aria-hidden="true"><defs><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#e9b800"/><stop offset=".4" stop-color="#ffe04a"/><stop offset=".75" stop-color="#ffd400"/><stop offset="1" stop-color="#d49c00"/></linearGradient><clipPath id="${u}c"><path d="M22 16Q100 2 178 16L188 238Q100 256 12 238Z"/></clipPath></defs>
@@ -419,7 +419,7 @@ function vTarix(){
 
 function vSozlama(){
   return `<div class="pad"><div class="wrap"><h2>Sozlama</h2>
-  <p class="sub">Sex kodi: <b>${esc(shop)}</b> (ishchilar telefoniga shu kodni kiritadi)</p>
+  <p class="sub">Seh kodi: <b>${esc(shop)}</b> (ishchilar telefoniga shu kodni kiritadi)</p>
   ${isOwner?`<h3 style="margin-top:18px">1 dona uchun ishchiga to'lov (so'm)</h3>${PRODS().map(p=>`<label>${esc(p)}</label><input data-np="${esc(p)}" type="number" inputmode="numeric" value="${narxOf(p)||''}">`).join('')}
   <label for="sP">Mahsulotlar (har biri yangi qatorda)</label><textarea id="sP" rows="4">${esc(PRODS().join('\n'))}</textarea>
   <label for="sW">Ishchilar (har biri yangi qatorda)</label><textarea id="sW" rows="6">${esc((settings.workers||[]).join('\n'))}</textarea>
@@ -427,7 +427,7 @@ function vSozlama(){
   <label for="sPin">Yangi PIN (almashtirish uchun)</label><input id="sPin" type="password" inputmode="numeric"><button class="wide" id="sPinBtn" style="margin-top:8px">PIN'ni almashtirish</button>`
   :`<div class="panel"><h3>🔒 Ega rejimi</h3><p class="sub">Narx va ishchilar ro'yxatini faqat ega o'zgartiradi.</p><label for="oPin">Ega PIN</label><input id="oPin" type="password" inputmode="numeric"><button class="primary wide" id="oBtn" style="margin-top:10px">Kirish</button></div>`}
   <p class="msg" id="sMsg"></p>
-  <button class="wide" id="logout" style="margin-top:30px">Boshqa sexga o'tish</button>
+  <button class="wide" id="logout" style="margin-top:30px">Boshqa sehga o'tish</button>
   </div></div>`}
 
 /* ---------- tugmalar ---------- */
@@ -459,7 +459,7 @@ const bind={
     const r=all.find(x=>x.id===b.dataset.del);if(!r)return;const {id,...data}=r;
     try{await withT(db.doc('reports/'+id).set({...data,deleted:true}));}catch(e){toast(isOwner?'Internet yo\'q, keyinroq urinib ko\'ring':'Faqat ega yoki 2 kun ichida o\'chirish mumkin')}})},
   sozlama(){
-    $('#logout').onclick=()=>{if(!confirm('Sex kodidan chiqilsinmi?'))return;try{localStorage.removeItem('rodban-shop')}catch(e){}location.hash='';location.reload()};
+    $('#logout').onclick=()=>{if(!confirm('Seh kodidan chiqilsinmi?'))return;try{localStorage.removeItem('rodban-shop')}catch(e){}location.hash='';location.reload()};
     const m=$('#sMsg');
     if(isOwner){
       $('#sSave').onclick=async()=>{const ws=[...new Set($('#sW').value.split('\n').map(s=>s.trim()).filter(Boolean))];
@@ -525,13 +525,13 @@ function celebrate(){if(still.matches)return;const c=document.createElement('div
   c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 
-/* ---------- kirish: sex kodi ---------- */
+/* ---------- kirish: seh kodi ---------- */
 const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(...)(....)(....)$/,'$1-$2-$3');
 function gate(){$('#tabs').hidden=true;$('#gearBtn').hidden=true;$('#live').hidden=true;
-  $('#main').innerHTML=`<div class="pad"><div class="gate"><div class="ghero">${BAG()}</div><h2>Xush kelibsiz!</h2><p class="sub">Sex kodini kiriting.</p>
-  <label for="gCode">Sex kodi</label><input id="gCode" autocapitalize="characters" placeholder="RDB-XXXX-XXXX"><button class="primary wide" id="gGo" style="margin-top:12px">Kirish</button>
-  <div class="or">yoki</div><div class="panel"><h3>🆕 Yangi sex ochish (ega uchun)</h3><p class="sub">Faqat birinchi marta, ega uchun. O'zingizga PIN o'ylab toping (kamida 4 raqam).</p>
-  <label for="gPin">Ega PIN</label><input id="gPin" type="password" inputmode="numeric"><button class="yel wide" id="gNew" style="margin-top:12px">Sex ochish</button></div>
+  $('#main').innerHTML=`<div class="pad"><div class="gate"><div class="ghero">${BAG()}</div><h2>Xush kelibsiz!</h2><p class="sub">Seh kodini kiriting.</p>
+  <label for="gCode">Seh kodi</label><input id="gCode" autocapitalize="characters" placeholder="RDB-XXXX-XXXX"><button class="primary wide" id="gGo" style="margin-top:12px">Kirish</button>
+  <div class="or">yoki</div><div class="panel"><h3>🆕 Yangi seh ochish (ega uchun)</h3><p class="sub">Faqat birinchi marta, ega uchun. O'zingizga PIN o'ylab toping (kamida 4 raqam).</p>
+  <label for="gPin">Ega PIN</label><input id="gPin" type="password" inputmode="numeric"><button class="yel wide" id="gNew" style="margin-top:12px">Seh ochish</button></div>
   <p class="msg" id="gMsg"></p></div></div>`;
   const m=$('#gMsg');
   $('#gGo').onclick=async()=>{const code=normCode($('#gCode').value);if(code.length<13){m.className='msg bad';m.textContent='Kodni to\'liq yozing.';return}
@@ -542,7 +542,7 @@ function gate(){$('#tabs').hidden=true;$('#gearBtn').hidden=true;$('#live').hidd
     m.className='msg';m.textContent='Ochilmoqda…';$('#gNew').disabled=true;
     const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<8;i++)r+=A[Math.floor(Math.random()*A.length)];const code=normCode('RDB'+r);
     try{const api=await window.fbReady;const c=await withT(api.connect(code),20000);await withT(c.setPin(pin));await withT(c.claim(pin));await withT(c.doc('settings/main').set({narx:0,workers:[]}));
-      $('#main').innerHTML=`<div class="pad"><div class="gate"><h2>Sex ochildi! 🎉</h2><p class="sub">Bu kodni yozib qo'ying. Ishchilar shu kod bilan kiradi:</p><div class="codebox">${code}</div><p class="sub" style="margin-top:12px">PIN'ni hech kimga bermang.</p><button class="primary wide" id="gIn" style="margin-top:16px">Davom etish</button></div></div>`;
+      $('#main').innerHTML=`<div class="pad"><div class="gate"><h2>Seh ochildi! 🎉</h2><p class="sub">Bu kodni yozib qo'ying. Ishchilar shu kod bilan kiradi:</p><div class="codebox">${code}</div><p class="sub" style="margin-top:12px">PIN'ni hech kimga bermang.</p><button class="primary wide" id="gIn" style="margin-top:16px">Davom etish</button></div></div>`;
       celebrate();$('#gIn').onclick=()=>{enter(code);location.hash='sozlama'}}
     catch(e){m.className='msg bad';m.textContent='Ochib bo\'lmadi. Internetni tekshiring.';$('#gNew').disabled=false}};
 }
@@ -561,7 +561,7 @@ function start(){
     db.collection('reports').onSnapshot(s=>{all=s.docs.map(d=>({...d.data(),id:d.id}));loaded=true;
       const l=$('#live');l.classList.toggle('off',s.fromCache);l.querySelector('span').textContent=s.fromCache?'Oflayn':'Jonli';
       keep();if(view!=='kirit')render()},
-      ()=>{$('#main').innerHTML='<p class="pad msg bad">Ma\'lumotni o\'qib bo\'lmadi. Sex kodini tekshiring.</p>'});
+      ()=>{$('#main').innerHTML='<p class="pad msg bad">Ma\'lumotni o\'qib bo\'lmadi. Seh kodini tekshiring.</p>'});
   })();
 }
 if(shop)start();else gate();
