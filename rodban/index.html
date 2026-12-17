@@ -142,6 +142,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 /* gate */
 .gate{max-width:480px;margin:40px auto}
 .gate .or{text-align:center;color:var(--mute);margin:20px 0;font-weight:700}
+.acts2{display:flex;gap:8px;margin-top:10px}.acts2 button{flex:1}
 .codebox{background:var(--y);color:#1a0d0f;font-size:30px;font-weight:900;text-align:center;border-radius:16px;padding:16px;letter-spacing:.05em}
 /* animatsiyalar */
 .rv{opacity:0;transform:perspective(800px) translateY(60px) rotateX(18deg) scale(.94)}
@@ -419,7 +420,7 @@ function vTarix(){
 
 function vSozlama(){
   return `<div class="pad"><div class="wrap"><h2>Sozlama</h2>
-  <p class="sub">Seh kodi: <b>${esc(shop)}</b> (ishchilar telefoniga shu kodni kiritadi)</p>
+  <p class="sub" style="margin-top:10px">Seh kodi (ishchilar shu kod bilan kiradi):</p><div class="codebox">${esc(shop)}</div>${codeActs(shop)}
   ${isOwner?`<h3 style="margin-top:18px">1 dona uchun ishchiga to'lov (so'm)</h3>${PRODS().map(p=>`<label>${esc(p)}</label><input data-np="${esc(p)}" type="number" inputmode="numeric" value="${narxOf(p)||''}">`).join('')}
   <label for="sP">Mahsulotlar (har biri yangi qatorda)</label><textarea id="sP" rows="4">${esc(PRODS().join('\n'))}</textarea>
   <label for="sW">Ishchilar (har biri yangi qatorda)</label><textarea id="sW" rows="6">${esc((settings.workers||[]).join('\n'))}</textarea>
@@ -529,25 +530,34 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.te
 const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(...)(....)(....)$/,'$1-$2-$3');
 function gate(){$('#tabs').hidden=true;$('#gearBtn').hidden=true;$('#live').hidden=true;
   $('#main').innerHTML=`<div class="pad"><div class="gate"><div class="ghero">${BAG()}</div><h2>Xush kelibsiz!</h2><p class="sub">Seh kodini kiriting.</p>
+  ${(()=>{let l=[];try{l=JSON.parse(localStorage.getItem('rodban-codes')||'[]')}catch(e){}return l.length?`<p class="sub" style="margin-top:12px">Shu telefonda oldin ishlatilgan:</p><div class="chips">${l.map(c=>`<button data-code="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''})()}
   <label for="gCode">Seh kodi</label><input id="gCode" autocapitalize="characters" placeholder="RDB-XXXX-XXXX"><button class="primary wide" id="gGo" style="margin-top:12px">Kirish</button>
   <div class="or">yoki</div><div class="panel"><h3>🆕 Yangi seh ochish (ega uchun)</h3><p class="sub">Faqat birinchi marta, ega uchun. O'zingizga PIN o'ylab toping (kamida 4 raqam).</p>
   <label for="gPin">Ega PIN</label><input id="gPin" type="password" inputmode="numeric"><button class="yel wide" id="gNew" style="margin-top:12px">Seh ochish</button></div>
   <p class="msg" id="gMsg"></p></div></div>`;
   const m=$('#gMsg');
-  $('#gGo').onclick=async()=>{const code=normCode($('#gCode').value);if(code.length<13){m.className='msg bad';m.textContent='Kodni to\'liq yozing.';return}
+  document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{$('#gCode').value=b.dataset.code;$('#gGo').click()});
+  $('#gGo').onclick=async()=>{if(/^\s*\d{3,8}\s*$/.test($('#gCode').value)){m.className='msg bad';m.textContent='Bu PIN ga o\'xshaydi. Seh kodi RDB-XXXX-XXXX ko\'rinishida bo\'ladi.';return}
+    const code=normCode($('#gCode').value);if(code.length<13){m.className='msg bad';m.textContent='Kodni to\'liq yozing.';return}
     m.className='msg';m.textContent='Tekshirilmoqda…';
     try{const api=await window.fbReady;const c=await withT(api.connect(code),20000);if(!(await withT(c.exists('settings/main'))))throw new Error('nocode');enter(code)}
     catch(e){m.className='msg bad';m.textContent=e.message==='nocode'?'Bunday kod topilmadi.':'Internetga ulanib bo\'lmadi.'}};
   $('#gNew').onclick=async()=>{const pin=$('#gPin').value.trim();if(pin.length<4){m.className='msg bad';m.textContent='PIN kamida 4 raqam.';return}
     m.className='msg';m.textContent='Ochilmoqda…';$('#gNew').disabled=true;
-    const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<8;i++)r+=A[Math.floor(Math.random()*A.length)];const code=normCode('RDB'+r);
+    const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<8;i++)r+=A[Math.floor(Math.random()*A.length)];const code=normCode('RDB'+r);remember(code);
     try{const api=await window.fbReady;const c=await withT(api.connect(code),20000);await withT(c.setPin(pin));await withT(c.claim(pin));await withT(c.doc('settings/main').set({narx:0,workers:[]}));
-      $('#main').innerHTML=`<div class="pad"><div class="gate"><h2>Seh ochildi! 🎉</h2><p class="sub">Bu kodni yozib qo'ying. Ishchilar shu kod bilan kiradi:</p><div class="codebox">${code}</div><p class="sub" style="margin-top:12px">PIN'ni hech kimga bermang.</p><button class="primary wide" id="gIn" style="margin-top:16px">Davom etish</button></div></div>`;
+      $('#main').innerHTML=`<div class="pad"><div class="gate"><h2>Seh ochildi! 🎉</h2><p class="sub">Bu kodni yozib qo'ying. Ishchilar shu kod bilan kiradi:</p><div class="codebox">${code}</div>${codeActs(code)}<p class="sub" style="margin-top:12px">📸 Ekranni rasmga olib qo'ying. PIN'ni hech kimga bermang.</p><button class="primary wide" id="gIn" style="margin-top:16px">Davom etish</button></div></div>`;
       celebrate();$('#gIn').onclick=()=>{enter(code);location.hash='sozlama'}}
     catch(e){m.className='msg bad';m.textContent='Ochib bo\'lmadi. Internetni tekshiring.';$('#gNew').disabled=false}};
 }
 let loaded=false;
-function enter(code){shop=code;try{localStorage.setItem('rodban-shop',code)}catch(e){}start()}
+function remember(code){try{const l=JSON.parse(localStorage.getItem('rodban-codes')||'[]').filter(x=>x!==code);l.unshift(code);localStorage.setItem('rodban-codes',JSON.stringify(l.slice(0,5)))}catch(e){}}
+function enter(code){shop=code;remember(code);try{localStorage.setItem('rodban-shop',code)}catch(e){}start()}
+// Kodni nusxalash / yuborish tugmalari
+const codeActs=code=>`<div class="acts2"><button class="yel" data-copy="${esc(code)}">📋 Nusxalash</button>${navigator.share?`<button data-share="${esc(code)}">📤 Yuborish</button>`:''}</div>`;
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]'),sh=e.target.closest('[data-share]');
+  if(c){const t=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Nusxalandi: '+t)).catch(()=>{prompt('Kodni nusxalang:',t)})}
+  if(sh)navigator.share({text:'Rodban seh kodi: '+sh.dataset.share+'\nIlova: '+location.href.split('#')[0]}).catch(()=>{})});
 const CK=()=>'rodban-cache-'+shop;
 function start(){
   $('#tabs').hidden=false;$('#gearBtn').hidden=false;$('#live').hidden=false;view=location.hash.slice(1)||'bugun';if(!views[view])view='bugun';
