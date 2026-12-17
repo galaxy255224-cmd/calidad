@@ -23,7 +23,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Montserrat",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Montserrat",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(130px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
 .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:900px;margin:auto}
 .top{background:var(--m);color:#fff;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:12px;position:sticky;top:0;z-index:9}
@@ -559,7 +559,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]'),sh
   if(c){const t=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Nusxalandi: '+t)).catch(()=>{prompt('Kodni nusxalang:',t)})}
   if(sh)navigator.share({text:'Rodban seh kodi: '+sh.dataset.share+'\nIlova: '+location.href.split('#')[0]}).catch(()=>{})});
 const CK=()=>'rodban-cache-'+shop;
-function start(){
+function start(){remember(shop);
   $('#tabs').hidden=false;$('#gearBtn').hidden=false;$('#live').hidden=false;view=location.hash.slice(1)||'bugun';if(!views[view])view='bugun';
   try{const c=JSON.parse(localStorage.getItem(CK())||'null');if(c){all=c.all||[];settings={narx:0,workers:[],...c.settings};loaded=true}}catch(e){}
   if(loaded)render();else $('#main').innerHTML='<p class="pad msg">Yuklanmoqda…</p>';
