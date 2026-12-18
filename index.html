@@ -470,6 +470,10 @@ button,.btn,.tabs a,.bcard,.olink{position:relative;overflow:hidden;isolation:is
  @keyframes ringIn{from{--p:0}}
  .lrow{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
 }
+.profit p b,.plan p b{font-size:inherit}
+.profit{border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
+.goalrow{display:flex;flex-direction:column;gap:8px}.gq{display:flex;gap:6px;flex-wrap:wrap}.gq button{min-height:36px;padding:0 12px;font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.pgrid div{background:var(--con2);border-radius:14px;padding:10px}.pgrid span{display:block;font-size:12px;color:var(--mute);font-weight:600}.pgrid b{font-size:17px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -516,6 +520,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
       <div class="ctl"><div class="seg" data-seg></div><div class="pnav"><button data-pv="-1" aria-label="Oldingi davr">‹</button><strong data-pl></strong><button data-pv="1" aria-label="Keyingi davr">›</button></div></div>
       <div class="figs" id="figs"></div>
       <div id="plan"></div>
+      <div id="profit"></div>
       <div id="ocard"></div>
       <div id="warns"></div>
       <div class="grid2">
@@ -660,6 +665,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
     <label for="s-price">Bir qop narxi (so'm)</label><input id="s-price" type="number" inputmode="numeric" min="0">
     <label for="s-pay">Ishchiga bir qop uchun haq (so'm)</label><input id="s-pay" type="number" inputmode="numeric" min="0">
     <label for="s-day">Ishchiga bir kunlik haq (so'm, ixtiyoriy)</label><input id="s-day" type="number" inputmode="numeric" min="0" placeholder="0">
+    <label for="s-profit">Bir qopdan foyda (so'm)</label><input id="s-profit" type="number" inputmode="numeric" min="0" placeholder="500">
     <label for="s-plan">Oylik reja (qop, ixtiyoriy)</label><input id="s-plan" type="number" inputmode="numeric" min="0" placeholder="Masalan: 4000">
     <label for="s-rate">1 tonna gipsdan necha qop chiqadi</label><input id="s-rate" type="number" inputmode="numeric" min="1" placeholder="200">
     <label for="s-workers">Ishchilar ismlari (har birini yangi qatorda)</label><textarea id="s-workers"></textarea>
@@ -1233,10 +1239,10 @@ $('#form').addEventListener('submit',async e=>{
 document.addEventListener('click',e=>{if(e.target.closest('#again')){$('#fdone').hidden=true;$('#form').hidden=false;scrollTo(0,0)}});
 
 /* ---------- SOZLAMA ---------- */
-function fillSettings(){$('#s-price').value=settings.price||'';$('#s-pay').value=settings.pay||'';$('#s-day').value=settings.day||'';$('#s-plan').value=settings.plan||'';$('#s-rate').value=settings.rate||'';$('#s-workers').value=(settings.workers||[]).join('\n')}
+function fillSettings(){$('#s-price').value=settings.price||'';$('#s-pay').value=settings.pay||'';$('#s-day').value=settings.day||'';$('#s-plan').value=settings.plan||'';$('#s-profit').value=settings.profit||'';$('#s-rate').value=settings.rate||'';$('#s-workers').value=(settings.workers||[]).join('\n')}
 $('#sform').addEventListener('submit',async e=>{
   e.preventDefault();const msg=$('#smsg');msg.className='msg';
-  const s={price:num($('#s-price').value),pay:num($('#s-pay').value),day:num($('#s-day').value),plan:num($('#s-plan').value),rate:num($('#s-rate').value),workers:$('#s-workers').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+  const s={price:num($('#s-price').value),pay:num($('#s-pay').value),day:num($('#s-day').value),plan:num($('#s-plan').value),profit:num($('#s-profit').value),rate:num($('#s-rate').value),workers:$('#s-workers').value.split('\n').map(x=>x.trim()).filter(Boolean)};
   if(demo){settings=s;msg.textContent='Namuna rejimida vaqtincha qo\'llandi.';render();return}
   if(!db)return;$('#ssave').disabled=true;msg.textContent='Saqlanmoqda…';
   if(!isOwner){msg.className='msg bad';msg.textContent='Sozlamalarni faqat ega o\'zgartira oladi. Pastda PIN kodni kiriting.';$('#ssave').disabled=false;return}
@@ -1279,7 +1285,7 @@ const ORDER=['asosiy','yozish','ishchilar','tahlil','xaridorlar','hisobotlar','o
 addEventListener('hashchange',()=>{const v=view(),dir=lastV&&ORDER.indexOf(v)<ORDER.indexOf(lastV)?'back':'fwd';lastV=v;document.documentElement.dataset.dir=dir;
   const go=()=>{route();scrollTo(0,0)};
   if(document.startViewTransition&&!still.matches&&loaded){document.startViewTransition(go)}else{go();const el=$('#v-'+v);if(el){el.classList.remove('vin','fwd','back');void el.offsetWidth;el.classList.add('vin',dir)}}});
-function render(){if(!loaded)return;ctl();renderHome();renderPlan();renderGips();renderLost();renderOcard();renderOmbor();renderWorkers();renderCmp();renderBuyers();renderList();renderChips();calc()}
+function render(){if(!loaded)return;ctl();renderHome();renderPlan();renderProfit();renderGips();renderLost();renderOcard();renderOmbor();renderWorkers();renderCmp();renderBuyers();renderList();renderChips();calc()}
 
 /* ---------- ega rejimi ---------- */
 function renderOwner(){
@@ -1316,6 +1322,22 @@ function renderPlan(){const el=$('#plan');const P=num(settings.plan);const td=to
    <div class="pbar"><i style="width:${pct}%"></i><em style="left:${Math.min(100,day/dim*100)}%" title="Bugun"></em></div>
    <p>${left?`Qolgan <b>${esc(fmt(left))} qop</b>, ${dl_} kun → kuniga <b>${esc(fmt(need))} qop</b> kerak.`:'🎉 Reja bajarildi!'} ${made?`Hozirgi sur'atda oy oxirigacha <b>~${esc(fmt(fc))} qop</b> bo'ladi ${fc>=P?'<span class="up">(reja bajariladi)</span>':'<span class="down">(reja bajarilmaydi)</span>'}.`:''}</p></div>`;
   animNums('#plan [data-v]')}
+
+
+/* ---------- FOYDA MAQSADI ---------- */
+let pGoal=0;try{pGoal=num(localStorage.getItem('calidad-goal'))}catch(e){}
+function renderProfit(){const el=$('#profit');if(!el)return;const P=num(settings.profit)||500,t=totals(per),sold=t.sold,earned=sold*P,[a,b]=bounds(per),td=today(),end=b<td?b:td;
+  const daysLeft=b>=td?dates(td,b).length:0,G=pGoal,need=G?Math.ceil(G/P):0,left=Math.max(0,need-sold),pct=need?Math.min(100,Math.round(sold/need*100)):0;
+  el.innerHTML=`<div class="plan profit"><div class="ph"><div><span class="k2">💰 Foyda · ${esc(plabel(per))}</span><b><span data-v="${earned}" data-m="1">${esc(short(earned))}</span> so'm</b><span class="hint" style="display:block;margin:2px 0 0">${esc(fmt(sold))} qop sotildi × ${esc(fmt(P))} so'm</span></div>${G?`<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`:''}</div>
+   <label for="p-goal" style="margin-top:14px">Qancha foyda qilmoqchisiz? (so'm)</label>
+   <div class="goalrow"><input id="p-goal" type="number" inputmode="numeric" min="0" placeholder="Masalan: 5000000" value="${G||''}"><span class="gq">${[1e6,3e6,5e6,1e7].map(x=>`<button type="button" class="sm" data-goal="${x}">${short(x)}</button>`).join('')}</span></div>
+   ${G?`<div class="pbar"><i style="width:${pct}%"></i></div>
+   <div class="pgrid"><div><span>Sotish kerak</span><b>${esc(fmt(need))} qop</b></div><div><span>Sotildi</span><b class="up">${esc(fmt(sold))} qop</b></div><div><span>Yana sotish kerak</span><b class="${left?'down':'up'}">${esc(fmt(left))} qop</b></div></div>
+   <p>${left?`${esc(fmt(G))} so'm foyda uchun yana <b>${esc(fmt(left))} qop</b> (${esc(short(left*P))} so'm foyda) sotish kerak${daysLeft?`: qolgan ${daysLeft} kunda kuniga <b>${esc(fmt(Math.ceil(left/daysLeft)))} qop</b>`:''}.`:`🎉 Maqsad bajarildi! ${esc(fmt(sold-need))} qop ortiqcha sotildi.`}</p>`:`<p class="hint">Summani yozing: ilova necha qop sotish kerakligini o'zi hisoblaydi. Bir qopdan foyda: ${esc(fmt(P))} so'm (Sozlamalarda o'zgartiriladi).</p>`}</div>`;
+  animNums('#profit [data-v]')}
+const setGoal=v=>{const f=document.activeElement&&document.activeElement.id==='p-goal';pGoal=Math.max(0,Math.round(num(v)));try{localStorage.setItem('calidad-goal',pGoal)}catch(e){}renderProfit();if(f){const i=$('#p-goal');i.focus({preventScroll:true})}};
+document.addEventListener('input',e=>{if(e.target.id==='p-goal'){clearTimeout(setGoal.t);setGoal.t=setTimeout(()=>setGoal(e.target.value),350)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goal]');if(b){pGoal=0;setGoal(b.dataset.goal)}});
 
 /* ---------- GIPS NAZORATI ---------- */
 function gipsCalc(){const rate=num(settings.rate)||200,G=gipsL();if(!G.length)return null;
