@@ -6,7 +6,7 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 ## Ilova
 - Havola: https://galaxy255224-cmd.github.io/calidad/ (iPhone'da "Bosh ekranga qo'shish" orqali o'rnatilgan PWA).
 - Repo: galaxy255224-cmd/calidad, `main` branch. Push qilinganda GitHub Actions (`.github/workflows/pages.yml`) o'zi joylaydi.
-  - Deploy ba'zan "No artifacts named github-pages" xatosi bilan yiqiladi. Bu vaqtinchalik: `gh run rerun <id>` qilinsa o'tadi.
+  - Deploy ba'zan "No artifacts named github-pages" xatosi bilan yiqiladi. Bu vaqtinchalik. Qayta ishga tushirish (rerun) "Multiple artifacts" xatosini beradi: o'rniga workflow_dispatch bilan yangi run boshlang.
 - Baza: Firebase loyihasi `calidad-858be` (Firestore + Anonymous auth). Sozlamalari `config.js` da.
   - Ma'lumotlar `shops/{SHOP}/reports`, `settings/main`, `private/owner {pin}`, `owners/{uid}` da saqlanadi.
   - Qoidalar `firestore.rules` da. Ularni o'zgartirilsa, foydalanuvchi yangi matnni Firebase konsoliga o'zi qo'yadi.
