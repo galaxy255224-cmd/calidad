@@ -128,7 +128,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .ptab .pr span:first-child,.ptab .ph span:first-child{text-align:start;font-size:14px}
 .bp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.bp span{background:var(--con2);border-radius:10px;padding:4px 10px;font-size:14px}
 .seg{display:inline-flex;background:var(--con2);border-radius:14px;padding:4px;gap:4px;margin-top:14px}
-.seg button{border:0;min-height:46px;padding:0 16px;border-radius:11px;font-weight:700}
+.seg button{border:0;min-height:46px;padding:0 12px;white-space:nowrap;border-radius:11px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--m);color:#fff}
 .say{background:var(--con2);border-radius:18px;padding:16px;font-size:17px;margin-top:14px}.say p{margin:0 0 8px}.say p:last-child{margin:0}
 .chart svg{display:block;width:100%;height:auto}
@@ -357,6 +357,7 @@ function vBugun(){
   <button class="primary wide" style="margin-top:16px" onclick="location.hash='kirit'">＋ Kiritish</button>
   </div></div>`}
 
+let wPeriod='oy';
 let mode='chiq',selW=null,num=0,kDate=today(),act=null,wq={},extraW=[];
 const knownW=()=>[...new Set([...(settings.workers||[]),...live().filter(r=>r.t==='chiq'&&r.date>=addDays(today(),-30)).map(r=>r.name),...extraW])];
 function vKirit(){
@@ -385,13 +386,15 @@ function vKirit(){
   </div></div>`}
 
 function vIshchi(){
-  const [a,b]=range(period),[pa,pb]=range(period,1),cur=workerSum(a,b),old=workerSum(pa,pb);
+  const sh=wPeriod==='oy1'?1:0,per=wPeriod==='oy1'?'oy':wPeriod;const [a,b]=range(per,sh),[pa,pb]=range(per,sh+1),cur=workerSum(a,b),old=workerSum(pa,pb);
   const names=[...new Set([...(settings.workers||[]),...Object.keys(cur)])];
   const T=o=>Object.values(o).reduce((s,x)=>s+x.q,0),tot=T(cur),ptot=T(old),pay=Object.values(cur).reduce((s,x)=>s+x.pay,0);
-  const pn={bugun:['bugun','kecha'],hafta:['bu hafta','o\'tgan hafta'],oy:['bu oy','o\'tgan oy']}[period];
+  const pn={bugun:['bugun','kecha'],hafta:['bu hafta','o\'tgan hafta'],oy:['bu oy','o\'tgan oy'],oy1:['o\'tgan oy','undan oldingi oy']}[wPeriod];
+  const dl=d=>{const x=new Date(d+'T12:00:00');return x.getDate()+' '+OY[x.getMonth()]};
   const rows=names.map(n=>({n,w:cur[n]||{q:0,pay:0,byP:{}},o:(old[n]||{q:0}).q})).sort((x,y)=>y.w.q-x.w.q);const mx=Math.max(1,...rows.map(r=>r.w.q));
   return `<div class="pad"><div class="wrap"><h2>Ishchilar</h2><p class="sub">Jonli: kim nechta chiqardi va qancha ishladi.</p>
-  <div class="seg" id="pseg">${['bugun','hafta','oy'].map(p=>`<button data-p="${p}" aria-pressed="${p===period}">${{bugun:'Bugun',hafta:'7 kun',oy:'Bu oy'}[p]}</button>`).join('')}</div>
+  <div class="seg" id="wseg">${['bugun','hafta','oy','oy1'].map(p=>`<button data-p="${p}" aria-pressed="${p===wPeriod}">${{bugun:'Bugun',hafta:'7 kun',oy:'Bu oy',oy1:'O\'tgan oy'}[p]}</button>`).join('')}</div>
+  <p class="sub" style="margin-top:8px">📅 ${dl(a)} – ${dl(b)}. Oylik = chiqargan qopi × 1 qop narxi.</p>
   <div class="figs rv"><div class="fig"><span>Jami chiqarildi</span><b class="n" data-v="${tot}">0</b><span class="d ${tot>=ptot?'up':'down'}">${pn[1]} ${fmt(ptot)}</span></div>
   <div class="fig"><span>Jami ish haqi</span><b><span class="n" data-v="${pay}">0</span></b><span class="d">so'm</span></div></div>
   ${rows.map((r,i)=>`<div class="panel rv"><div class="lb" style="border:0;padding:0"><div class="r">${i+1}</div><div><div class="n" style="font-size:20px">${esc(r.n)}</div><div class="t"><i style="width:${r.w.q/mx*100}%"></i></div></div><div class="v"><span class="n" data-v="${r.w.q}">0</span> ta${r.w.pay?`<small><span class="n" data-v="${r.w.pay}">0</span> so'm</small>`:''}</div></div>
@@ -434,7 +437,8 @@ function vTarix(){
 function vSozlama(){
   return `<div class="pad"><div class="wrap"><h2>Sozlama</h2>
   <p class="sub" style="margin-top:10px">Seh kodi (ishchilar shu kod bilan kiradi):</p><div class="codebox">${esc(shop)}</div>${codeActs(shop)}
-  ${isOwner?`<h3 style="margin-top:18px">1 dona uchun ishchiga to'lov (so'm)</h3>${PRODS().map(p=>`<label>${esc(p)}</label><input data-np="${esc(p)}" type="number" inputmode="numeric" value="${narxOf(p)||''}">`).join('')}
+  ${isOwner?`<h3 style="margin-top:18px">💰 Ishchiga 1 qop uchun to'lov</h3><label for="sNarx1">Hamma mahsulot uchun (so'm)</label><input id="sNarx1" type="number" inputmode="numeric" placeholder="masalan 500" value="${+settings.narx||''}">
+  <details style="margin-top:10px"><summary style="font-weight:700;min-height:44px">Mahsulotga qarab boshqa narx (ixtiyoriy)</summary><p class="sub">Bo'sh qoldirsangiz, yuqoridagi narx olinadi.</p>${PRODS().map(p=>`<label>${esc(p)}</label><input data-np="${esc(p)}" type="number" inputmode="numeric" placeholder="${+settings.narx||''}" value="${+((settings.narxP||{})[p])||''}">`).join('')}</details>
   <label for="sP">Mahsulotlar (har biri yangi qatorda)</label><textarea id="sP" rows="4">${esc(PRODS().join('\n'))}</textarea>
   <label for="sW">Ishchilar (har biri yangi qatorda)</label><textarea id="sW" rows="6">${esc((settings.workers||[]).join('\n'))}</textarea>
   <button class="primary wide" id="sSave" style="margin-top:14px">Saqlash</button>
@@ -477,7 +481,7 @@ const bind={
     $('#micBtn').onclick=listen;
     $('#vSave').onclick=()=>{const p=parse($('#vTxt').value);if(p.some(x=>!x.p)){toast('Mahsulotni tanlang yoki ayting');return}p.forEach(x=>{const {ok,...y}=x;save({...y,date:kDate})});$('#vTxt').value='';showParse();toast(p.length+' ta yozuv saqlandi')};
   },
-  ishchi(){segBind()},tahlil(){segBind();pBind(p=>{curP=p;render()})},
+  ishchi(){document.querySelectorAll('#wseg button').forEach(b=>b.onclick=()=>{wPeriod=b.dataset.p;render()})},tahlil(){segBind();pBind(p=>{curP=p;render()})},
   tarix(){pBind(p=>{curP=p;render()});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('O\'chirilsinmi?'))return;
     const r=all.find(x=>x.id===b.dataset.del);if(!r)return;const {id,...data}=r;
     try{await withT(db.doc('reports/'+id).set({...data,deleted:true}));}catch(e){toast(isOwner?'Internet yo\'q, keyinroq urinib ko\'ring':'Faqat ega yoki 2 kun ichida o\'chirish mumkin')}})},
@@ -486,7 +490,7 @@ const bind={
     const m=$('#sMsg');
     if(isOwner){
       $('#sSave').onclick=async()=>{const ws=[...new Set($('#sW').value.split('\n').map(s=>s.trim()).filter(Boolean))];
-        try{await withT(db.doc('settings/main').set({...settings,narx:0,narxP:Object.fromEntries([...document.querySelectorAll('[data-np]')].map(i=>[i.dataset.np,+i.value||0])),products:[...new Set($('#sP').value.split('\n').map(s=>s.trim()).filter(Boolean))],workers:ws}));m.className='msg ok';m.textContent='Saqlandi';celebrate()}catch(e){m.className='msg bad';m.textContent='Saqlanmadi. Internetni tekshiring.'}};
+        try{await withT(db.doc('settings/main').set({...settings,narx:+$('#sNarx1').value||0,narxP:Object.fromEntries([...document.querySelectorAll('[data-np]')].map(i=>[i.dataset.np,+i.value||0])),products:[...new Set($('#sP').value.split('\n').map(s=>s.trim()).filter(Boolean))],workers:ws}));m.className='msg ok';m.textContent='Saqlandi';celebrate()}catch(e){m.className='msg bad';m.textContent='Saqlanmadi. Internetni tekshiring.'}};
       $('#sPinBtn').onclick=async()=>{const p=$('#sPin').value.trim();if(p.length<4){m.className='msg bad';m.textContent='PIN kamida 4 raqam.';return}
         try{await withT(db.setPin(p));m.className='msg ok';m.textContent='PIN almashtirildi.'}catch(e){m.className='msg bad';m.textContent='Bo\'lmadi.'}};
     }else $('#oBtn').onclick=async()=>{const p=$('#oPin').value.trim();try{await withT(db.claim(p));isOwner=true;toast('Ega rejimi yoqildi');render()}catch(e){m.className='msg bad';m.textContent='PIN noto\'g\'ri.'}};
