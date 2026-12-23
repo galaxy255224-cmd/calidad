@@ -94,6 +94,10 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .modes button{min-height:84px;flex-direction:column;gap:2px;border-width:2px;border-color:var(--con);font-size:15px;padding:6px}
 .modes button span{font-size:28px;line-height:1}
 .modes button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.totbox{display:flex;justify-content:space-between;align-items:center;background:var(--m);color:#fff;border-radius:18px;padding:14px 18px;margin:14px 0 8px}.totbox span{font-weight:800}.totbox b{font-size:40px;font-weight:900;color:var(--y);line-height:1}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 52px 96px 52px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--con);animation:slideIn .45s both}
+.wrow .nm{font-weight:800;font-size:18px}.wrow .nm small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.wrow button{padding:0;min-height:52px;font-size:24px}.wrow input{text-align:center;font-size:24px;font-weight:900;padding:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{min-height:52px;border-width:2px;border-color:var(--con);font-size:17px}
 .chips button[aria-pressed=true]{background:var(--y);color:#1a0d0f;border-color:var(--y)}
@@ -313,7 +317,7 @@ function after(){
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view));
   animNums();reveal();bind[view]&&bind[view]();
 }
-function go(v){if(v===view)return;if(v==='kirit')kDate=today();const run=()=>{view=v;render();scrollTo(0,0)};
+function go(v){if(v===view)return;if(v==='kirit'){kDate=today();act=null}const run=()=>{view=v;render();scrollTo(0,0)};
   if(document.startViewTransition&&!still.matches)document.startViewTransition(run);else run()}
 addEventListener('hashchange',()=>go(location.hash.slice(1)||'bugun'));
 $('#gearBtn').onclick=()=>{location.hash='sozlama'};
@@ -353,7 +357,8 @@ function vBugun(){
   <button class="primary wide" style="margin-top:16px" onclick="location.hash='kirit'">＋ Kiritish</button>
   </div></div>`}
 
-let mode='chiq',selW=null,num=0,kDate=today();
+let mode='chiq',selW=null,num=0,kDate=today(),act=null,wq={},extraW=[];
+const knownW=()=>[...new Set([...(settings.workers||[]),...live().filter(r=>r.t==='chiq'&&r.date>=addDays(today(),-30)).map(r=>r.name),...extraW])];
 function vKirit(){
   const ws=settings.workers||[];
   const title={chiq:'Kim nechta chiqardi?',qol:'Ombordagi qoldiq (sanab yozing)',yoz:'Narigi dasturda nechta sotuv yozilgan?'}[mode];
@@ -362,11 +367,16 @@ function vKirit(){
   <label>Mahsulot</label>${pchips(false,kP)}
   <div class="modes"><button data-m="chiq" aria-pressed="${mode==='chiq'}"><span>🏭</span>Chiqardi</button><button data-m="qol" aria-pressed="${mode==='qol'}"><span>📦</span>Qoldiq</button><button data-m="yoz" aria-pressed="${mode==='yoz'}"><span>🧾</span>Sotuv</button></div>
   <h3 style="margin-top:18px">${title}</h3>
-  ${mode==='chiq'?`<div class="chips" id="wchips">${ws.map(w=>`<button data-w="${esc(w)}" aria-pressed="${selW===w}">${esc(w)}</button>`).join('')}<button data-new="1">＋ Boshqa</button></div>${ws.length?'':'<p class="sub">Ishchilar ro\'yxatini Sozlamada yozing yoki "＋ Boshqa" ni bosing.</p>'}`:''}
+  ${mode==='chiq'?(()=>{const kw=knownW();if(!act)act=new Set(kw);const done=workerSum(kDate,kDate,kP||'none');const tot=[...act].reduce((t,w)=>t+(wq[w]||0),0);
+   return `<button class="yel wide" id="addW">＋ Ishchi qo'shish</button>
+   <div class="chips" id="wchips">${kw.map(w=>`<button data-w="${esc(w)}" aria-pressed="${act.has(w)}">${act.has(w)?'✓ ':''}${esc(w)}</button>`).join('')}</div>
+   ${kw.length?'<p class="sub">Ishchini bosib ro\'yxatga qo\'shing yoki olib tashlang.</p>':'<p class="sub">Avval "＋ Ishchi qo\'shish" ni bosing.</p>'}
+   <div class="totbox"><span>🏭 Chiqarildi (jami)</span><b id="wTot">${fmt(tot)}</b></div>
+   <div id="wrows">${[...act].map(w=>`<div class="wrow"><div class="nm">${esc(w)}${done[w]?`<small>bu kun saqlangan: ${fmt(done[w].q)} ta</small>`:''}</div><button data-dec="${esc(w)}">−</button><input data-q="${esc(w)}" type="number" inputmode="numeric" placeholder="0" value="${wq[w]||''}"><button data-inc="${esc(w)}">＋</button></div>`).join('')}</div>`})():''}
   ${mode==='qol'?'<p class="sub">Kun oxirida ombordagi qoplarni sanab yozing.</p>':''}
   ${mode==='yoz'?'<p class="sub">Shu kun uchun narigi dasturdagi jami sotuv sonini yozing.</p>':''}
-  <div class="stepper"><button id="sMinus">−</button><input id="sNum" type="number" inputmode="numeric" value="${num||''}" placeholder="0"><button id="sPlus">＋</button></div>
-  <div class="quick">${[10,50,100].map(x=>`<button data-add="${x}">+${x}</button>`).join('')}<button data-add="0">Tozalash</button></div>
+  ${mode!=='chiq'?`<div class="stepper"><button id="sMinus">−</button><input id="sNum" type="number" inputmode="numeric" value="${num||''}" placeholder="0"><button id="sPlus">＋</button></div>
+  <div class="quick">${[10,50,100].map(x=>`<button data-add="${x}">+${x}</button>`).join('')}<button data-add="0">Tozalash</button></div>`:''}
   <button class="primary wide" id="kSave" style="margin-top:16px">💾 Saqlash</button>
   <p class="msg" id="kMsg"></p>
   <div class="voice"><h3>🎤 Ovoz yoki matndan</h3><p class="sub">Masalan: "Ekonom: Ali 120, Vali 95, qoldiq 340, sotuv 410. Naval: Ali 50". Mahsulot nomini aytmasangiz, yuqorida tanlangani olinadi. Ruscha gapirsangiz aniqroq taniydi.</p>
@@ -441,19 +451,28 @@ const bind={
     pBind(p=>{kP=p;try{localStorage.setItem('rodban-kp',p)}catch(e){}document.querySelectorAll('#pch button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pp===p))});
     $('#kDate').onchange=e=>{kDate=e.target.value||today()};
     document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;num=0;render()});
-    document.querySelectorAll('#wchips button').forEach(b=>b.onclick=()=>{
-      if(b.dataset.new){const n=prompt('Ishchi ismi');if(!n||!n.trim())return;selW=n.trim();const nb=document.createElement('button');nb.dataset.w=selW;nb.textContent=selW;b.before(nb);nb.onclick=()=>pick(nb);pick(nb);return}pick(b)});
-    function pick(b){selW=b.dataset.w;document.querySelectorAll('#wchips button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
-    const inp=$('#sNum');const set=v=>{num=Math.max(0,v);inp.value=num||''};
-    inp.oninput=()=>{num=+inp.value||0};
-    $('#sMinus').onclick=()=>set(num-1);$('#sPlus').onclick=()=>set(num+1);
-    document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>set(+b.dataset.add?num+ +b.dataset.add:0));
-    $('#kSave').onclick=async()=>{const m=$('#kMsg');m.className='msg bad';
-      if(!kP){m.textContent='Mahsulotni tanlang.';return}
-      if(mode==='chiq'&&!selW){m.textContent='Ishchini tanlang.';return}
-      if(!(num>0)&&!(mode!=='chiq'&&inp.value==='0')){m.textContent='Sonni yozing.';return}
-      save({t:mode,p:kP,date:kDate,qty:num,...(mode==='chiq'?{name:selW}:{})});m.className='msg ok';
-      m.textContent='Saqlandi: '+pshort(kP)+', '+(mode==='chiq'?selW+' — ':'')+fmt(num)+' ta';set(0)};
+    const msg=(t,ok)=>{const m=$('#kMsg');m.className='msg '+(ok?'ok':'bad');m.textContent=t};
+    if(mode==='chiq'){
+      const tot=()=>{$('#wTot').textContent=fmt([...act].reduce((t,w)=>t+(wq[w]||0),0))};
+      $('#addW').onclick=()=>{const n=(prompt('Ishchi ismi')||'').trim();if(!n)return;if(!extraW.includes(n))extraW.push(n);act.add(n);render();setTimeout(()=>{const i=document.querySelector(`[data-q="${CSS.escape(n)}"]`);i&&i.focus()},50)};
+      document.querySelectorAll('#wchips button').forEach(b=>b.onclick=()=>{const w=b.dataset.w;act.has(w)?act.delete(w):act.add(w);render()});
+      document.querySelectorAll('[data-q]').forEach(i=>i.oninput=()=>{wq[i.dataset.q]=Math.max(0,+i.value||0);tot()});
+      const step=(w,d)=>{wq[w]=Math.max(0,(wq[w]||0)+d);document.querySelector(`[data-q="${CSS.escape(w)}"]`).value=wq[w]||'';tot()};
+      document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>step(b.dataset.dec,-1));
+      document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>step(b.dataset.inc,1));
+    }else{
+      const inp=$('#sNum');const set=v=>{num=Math.max(0,v);inp.value=num||''};
+      inp.oninput=()=>{num=+inp.value||0};
+      $('#sMinus').onclick=()=>set(num-1);$('#sPlus').onclick=()=>set(num+1);
+      document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>set(+b.dataset.add?num+ +b.dataset.add:0));
+    }
+    $('#kSave').onclick=()=>{
+      if(!kP){msg('Avval mahsulotni tanlang.');return}
+      if(mode==='chiq'){const rows=[...act].filter(w=>wq[w]>0);if(!rows.length){msg('Kim nechta chiqarganini yozing.');return}
+        const t=rows.reduce((a,w)=>a+wq[w],0);rows.forEach(w=>save({t:'chiq',p:kP,date:kDate,qty:wq[w],name:w},1));celebrate();
+        const txt='Saqlandi: '+kP+' — '+rows.map(w=>w+' '+fmt(wq[w])).join(', ')+' (jami '+fmt(t)+' ta)';wq={};render();msg(txt,1);return}
+      const inp=$('#sNum');if(!(num>0)&&inp.value!=='0'){msg('Sonni yozing.');return}
+      save({t:mode,p:kP,date:kDate,qty:num});msg('Saqlandi: '+kP+', '+fmt(num)+' ta',1);num=0;inp.value=''};
     $('#vTxt').oninput=()=>showParse();
     $('#micBtn').onclick=listen;
     $('#vSave').onclick=()=>{const p=parse($('#vTxt').value);if(p.some(x=>!x.p)){toast('Mahsulotni tanlang yoki ayting');return}p.forEach(x=>{const {ok,...y}=x;save({...y,date:kDate})});$('#vTxt').value='';showParse();toast(p.length+' ta yozuv saqlandi')};
@@ -478,8 +497,8 @@ const withT=(p,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(ne
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 /* Saqlash: internet bo'lmasa ham telefonda turadi va keyin o'zi yuboriladi (Firestore navbati). */
-function save(r){const id=rid();const doc={...r,qty:+r.qty||0,at:Date.now(),by:db.uid,ts:db.serverTs()};
-  all.push({...doc,id,ts:null});db.doc('reports/'+id).set(doc).catch(()=>toast('Saqlanmadi, qayta urinib ko\'ring'));celebrate();if(view!=='kirit')render()}
+function save(r,quiet){const id=rid();const doc={...r,qty:+r.qty||0,at:Date.now(),by:db.uid,ts:db.serverTs()};
+  all.push({...doc,id,ts:null});db.doc('reports/'+id).set(doc).catch(()=>toast('Saqlanmadi, qayta urinib ko\'ring'));if(!quiet)celebrate();if(view!=='kirit')render()}
 
 /* ---------- ovoz va matndan to'ldirish ---------- */
 const CYR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
