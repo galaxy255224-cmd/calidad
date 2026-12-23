@@ -104,6 +104,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .dt td{text-align:end;padding:8px 5px;border-top:1px solid var(--con);font-weight:700}.dt td.mute{color:var(--mute);font-weight:500}.dt td i{font-style:normal;color:var(--bad);margin-left:2px}
 .dt tr.bad td:first-child{color:var(--bad)}.dt tbody tr{animation:slideIn .4s both}
 .mnav{margin-top:10px}.mnav button{border-color:var(--ink);color:var(--ink)}
+.totbox input{width:130px;text-align:end;font-size:34px;font-weight:900;color:var(--y);background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.3);min-height:60px}
 .totbox{display:flex;justify-content:space-between;align-items:center;background:var(--m);color:#fff;border-radius:18px;padding:14px 18px;margin:14px 0 8px}.totbox span{font-weight:800}.totbox b{font-size:40px;font-weight:900;color:var(--y);line-height:1}
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) 48px 84px 48px 40px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--con);animation:slideIn .45s both}
 .wrow .nm{font-weight:800;font-size:18px}.wrow .nm small{display:block;font-size:12px;color:var(--mute);font-weight:600}
@@ -321,7 +322,7 @@ function range(p,shift=0){const t=today();let a,b;
   return [a,b]}
 const narxOf=p=>{const n=settings.narxP||{};let v=+n[p];if(!v)for(const k in n)if(rn(k)===p&&+n[k]){v=+n[k];break}return v||+settings.narx||0};
 const narx=()=>PRODS().some(narxOf);
-function workerSum(a,b,p='all'){const by={};for(const r of live())if(r.t==='chiq'&&r.date>=a&&r.date<=b&&(p==='all'||pOf(r)===p)){const w=by[r.name]||(by[r.name]={q:0,pay:0,byP:{}}),q=+r.qty||0;w.q+=q;w.pay+=q*narxOf(pOf(r));w.byP[pOf(r)]=(w.byP[pOf(r)]||0)+q}return by}
+function workerSum(a,b,p='all'){const by={};for(const r of live())if(r.t==='chiq'&&r.name&&r.date>=a&&r.date<=b&&(p==='all'||pOf(r)===p)){const w=by[r.name]||(by[r.name]={q:0,pay:0,byP:{}}),q=+r.qty||0;w.q+=q;w.pay+=q*narxOf(pOf(r));w.byP[pOf(r)]=(w.byP[pOf(r)]||0)+q}return by}
 const pshort=p=>p.replace(/gipsli suvoq/i,'').replace(/usilenniy/i,'usil.').trim();
 function pchips(withAll,sel){return `<div class="pchips" id="pch">${(withAll?['all']:[]).concat(PRODS()).map(p=>`<button data-pp="${esc(p)}" aria-pressed="${p===sel}">${p==='all'?'Hammasi':esc(p)}</button>`).join('')}</div>`}
 function pBind(fn){document.querySelectorAll('#pch button').forEach(b=>b.onclick=()=>fn(b.dataset.pp))}
@@ -359,7 +360,7 @@ function vBugun(){
   const span=d.startDate&&d.startDate!==addDays(d.date,-1)?` (${dname(d.startDate)}dan beri)`:'';
   return `<section class="hero pad"><div class="wrap">${BAG('hbag')}
   ${pchips(true,curP)}<div class="dnav"><button id="dPrev" aria-label="Oldingi kun">‹</button><strong>${dname(selDate)}</strong><button id="dNext" aria-label="Keyingi kun" ${isT?'disabled':''}>›</button></div>
-  <p class="k">Sotildi (hisob bo'yicha)</p><div class="big">${d.sold!=null?`<span class="n" data-v="${d.sold}">0</span>`:'<span style="opacity:.3">?</span>'} <small>qop</small></div>
+  <p class="k">Sotildi (hisob bo'yicha)</p><div class="big">${d.sold!=null?`<span class="n" data-v="${d.sold}">0</span> <small>qop</small>`:`<span style="opacity:.3">—</span> <small>${d.first?'ertadan hisoblanadi':d.start==null?'avval qoldiqni kiriting':'kun oxirida qoldiqni kiriting'}</small>`}</div>
   <p class="k">Chiqarildi: <b>${fmt(d.chiq)}</b> ta · Qoldiq: <b>${d.qol!=null?fmt(d.qol):'—'}</b></p></div></section>
   <div class="pad"><div class="wrap">${verdict(d)}
   <div class="figs rv">
@@ -378,8 +379,8 @@ let kDate=today(),act=new Set(),wq={},extraW=[];
 const knownW=()=>[...new Set([...(settings.workers||[]),...live().filter(r=>r.t==='chiq'&&r.date>=addDays(today(),-30)).map(r=>r.name),...extraW])];
 // Kiritish: chiqardi + qoldiq + sotuv bitta sahifada, har mahsulot uchun qoralama saqlanadi, bitta "Saqlash"
 let drafts={},cur=null,kMsgT=null;
-function loadDraft(p){cur=drafts[p]||(drafts[p]={act:new Set(),wq:{},qol:'',yoz:''});act=cur.act;wq=cur.wq}
-const hasDraft=p=>{const d=drafts[p];return !!d&&([...d.act].some(w=>d.wq[w]>0)||d.qol!==''||d.yoz!=='')};
+function loadDraft(p){cur=drafts[p]||(drafts[p]={act:new Set(),wq:{},qol:'',yoz:'',tot:''});act=cur.act;wq=cur.wq}
+const hasDraft=p=>{const d=drafts[p];return !!d&&([...d.act].some(w=>d.wq[w]>0)||d.qol!==''||d.yoz!==''||(!d.act.size&&d.tot!==''))};
 function vKirit(){
   if(kP)loadDraft(kP);
   const done=kP?workerSum(kDate,kDate,kP):{},di=kP?dayInfoP(kDate,kP):null;const tot=kP?[...act].reduce((t,w)=>t+(wq[w]||0),0):0;
@@ -388,7 +389,7 @@ function vKirit(){
   <label>Mahsulot</label><div class="pchips" id="pch">${PRODS().map(p=>`<button data-pp="${esc(p)}" aria-pressed="${p===kP}">${esc(p)}${hasDraft(p)&&p!==kP?' <i class="dot"></i>':''}</button>`).join('')}</div>
   ${!kP?'<p class="msg bad">Avval mahsulotni tanlang.</p>':`
   <div class="sec"><h3>🏭 1. Kim nechta chiqardi</h3>
-   <div class="totbox"><span>Chiqarildi (jami)</span><b id="wTot">${fmt(tot)}</b></div>
+   ${act.size?`<div class="totbox"><span>Chiqarildi (jami)</span><b id="wTot">${fmt(tot)}</b></div>`:`<div class="totbox"><span>Chiqarildi (jami)</span><input id="totIn" type="number" inputmode="numeric" placeholder="0" value="${cur.tot}" aria-label="Chiqarildi jami"></div><p class="sub">Jamini shu yerga yozsangiz bo'ladi. Ishchilar bo'yicha yozish uchun pastdagi tugmani bosing (shunda jami o'zi hisoblanadi).</p>`}
    <div id="wrows">${[...act].map(w=>`<div class="wrow"><div class="nm">${esc(w)}${done[w]?`<small>bu kun saqlangan: ${fmt(done[w].q)} ta</small>`:''}</div><button data-dec="${esc(w)}">−</button><input data-q="${esc(w)}" type="number" inputmode="numeric" placeholder="0" value="${wq[w]||''}"><button data-inc="${esc(w)}">＋</button><button class="x" data-rm="${esc(w)}" aria-label="Olib tashlash">✕</button></div>`).join('')}</div>
    <button class="yel wide" id="pickW" style="margin-top:12px">👷 Ishchini tanlash</button></div>
   <div class="sec"><h3>📦 2. Qoldiq</h3><p class="sub">Kun oxirida ombordagi qoplarni sanab yozing.${di&&di.qol!=null?` Bu kun saqlangan: <b>${fmt(di.qol)}</b>`:''}</p>
@@ -472,7 +473,7 @@ function vTarix(){
   const lbl={chiq:'🏭',qol:'📦 Qoldiq',yoz:'🧾 Sotuv'};
   return `<div class="pad"><div class="wrap"><h2>Tarix</h2>${pchips(true,curP)}${list.map(d=>`<div class="day rv"><div class="h"><span>${dname(d.date)}</span>${d.farq!=null?`<span class="f ${d.farq?'bad':'good'}">${d.farq?(d.farq>0?'−'+fmt(d.farq)+' yozilmagan':'+'+fmt(-d.farq)+' ortiq'):'✓ to\'g\'ri'}</span>`:d.sold!=null?`<span class="f">sotildi ${fmt(d.sold)}</span>`:''}</div>
   <p class="sub">Chiqdi ${fmt(d.chiq)} · Qoldiq ${d.qol!=null?fmt(d.qol):'—'} · Sotildi ${d.sold!=null?fmt(d.sold):'—'} · Yozilgan ${d.yoz!=null?fmt(d.yoz):'—'}</p>
-  ${d.items.sort((a,b)=>(b.at||0)-(a.at||0)).map(r=>`<div class="it"><span>${lbl[r.t]} ${r.t==='chiq'?esc(r.name):''} <b>${fmt(r.qty)}</b> <small class="mute">${esc(pshort(pOf(r)))}</small></span><button data-del="${esc(r.id)}">O'chirish</button></div>`).join('')}</div>`).join('')||'<p class="sub">Hali yozuv yo\'q.</p>'}</div></div>`}
+  ${d.items.sort((a,b)=>(b.at||0)-(a.at||0)).map(r=>`<div class="it"><span>${lbl[r.t]} ${r.t==='chiq'?(r.name?esc(r.name):'<i class="mute">jami</i>'):''} <b>${fmt(r.qty)}</b> <small class="mute">${esc(pshort(pOf(r)))}</small></span><button data-del="${esc(r.id)}">O'chirish</button></div>`).join('')}</div>`).join('')||'<p class="sub">Hali yozuv yo\'q.</p>'}</div></div>`}
 
 function vSozlama(){
   return `<div class="pad"><div class="wrap"><h2>Sozlama</h2>
@@ -497,27 +498,31 @@ const bind={
     $('#kDate').onchange=e=>{kDate=e.target.value||today();render()};
     const msg=(t,ok)=>{const m=$('#kMsg');m.className='msg '+(ok?'ok':'bad');m.textContent=t};
     if(kP){
-      const tot=()=>{$('#wTot').textContent=fmt([...act].reduce((t,w)=>t+(wq[w]||0),0))};
+      const tot=()=>{if($('#wTot'))$('#wTot').textContent=fmt([...act].reduce((t,w)=>t+(wq[w]||0),0))};
       $('#pickW').onclick=()=>pickSheet();
       document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{act.delete(b.dataset.rm);delete wq[b.dataset.rm];render()});
       document.querySelectorAll('[data-q]').forEach(i=>i.oninput=()=>{wq[i.dataset.q]=Math.max(0,+i.value||0);tot()});
       const step=(w,d)=>{wq[w]=Math.max(0,(wq[w]||0)+d);document.querySelector(`[data-q="${CSS.escape(w)}"]`).value=wq[w]||'';tot()};
       document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>step(b.dataset.dec,-1));
       document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>step(b.dataset.inc,1));
+      if($('#totIn'))$('#totIn').oninput=e=>{cur.tot=e.target.value.trim()};
       $('#qolIn').oninput=e=>{cur.qol=e.target.value.trim()};
       $('#yozIn').oninput=e=>{cur.yoz=e.target.value.trim()};
     }
     $('#kSave').onclick=()=>{
       const ps=PRODS().filter(hasDraft);if(!ps.length){msg('Hech narsa yozilmagan.');return}
-      const lines=[];
-      for(const p of ps){const d=drafts[p],parts=[];
+      const lines=[],warn=[];
+      for(const p of PRODS()){const d=drafts[p];if(d&&!hasDraft(p)&&d.act.size)warn.push(p+': ishchilar soni yozilmagan')}
+      for(const p of ps){const d=drafts[p],parts=[];const miss=[...d.act].filter(w=>!(d.wq[w]>0));if(miss.length)warn.push(p+': '+miss.join(', ')+' — son yozilmagan');
         const rows=[...d.act].filter(w=>d.wq[w]>0);
         if(rows.length){rows.forEach(w=>save({t:'chiq',p,date:kDate,qty:d.wq[w],name:w},1));parts.push('chiqdi '+fmt(rows.reduce((a,w)=>a+d.wq[w],0)))}
+        else if(d.tot!==''&&+d.tot>0){save({t:'chiq',p,date:kDate,qty:+d.tot,name:''},1);parts.push('chiqdi '+fmt(+d.tot))}
+        else warn.push(p+': chiqarilgan saqlanmadi (yozilmagan)');
         if(d.qol!==''){save({t:'qol',p,date:kDate,qty:+d.qol||0},1);parts.push('qoldiq '+fmt(+d.qol||0))}
         if(d.yoz!==''){save({t:'yoz',p,date:kDate,qty:+d.yoz||0},1);parts.push('sotuv '+fmt(+d.yoz||0))}
         lines.push(p+': '+parts.join(', '))}
       drafts={};curP=ps.length===1?ps[0]:'all';celebrate();
-      render();kMsgT={t:'✓ Saqlandi. '+lines.join('; '),ok:1};const m=$('#kMsg');m.className='msg ok';m.textContent=kMsgT.t};
+      render();kMsgT={t:'✓ Saqlandi. '+lines.join('; ')+(warn.length?'. ⚠️ '+warn.join('; '):''),ok:1};const m=$('#kMsg');m.className='msg ok';m.textContent=kMsgT.t};
     $('#vTxt').oninput=()=>showParse();
     $('#micBtn').onclick=listen;
     $('#vSave').onclick=()=>{const p=parse($('#vTxt').value);if(p.some(x=>!x.p)){toast('Mahsulotni tanlang yoki ayting');return}p.forEach(x=>{const {ok,...y}=x;save({...y,date:kDate})});$('#vTxt').value='';showParse();toast(p.length+' ta yozuv saqlandi')};
@@ -564,8 +569,11 @@ const withT=(p,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(ne
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 /* Saqlash: internet bo'lmasa ham telefonda turadi va keyin o'zi yuboriladi (Firestore navbati). */
-function save(r,quiet){const id=rid();const doc={...r,qty:+r.qty||0,at:Date.now(),by:db.uid,ts:db.serverTs()};
-  all.push({...doc,id,ts:null});db.doc('reports/'+id).set(doc).catch(()=>toast('Saqlanmadi, qayta urinib ko\'ring'));if(!quiet)celebrate();if(view!=='kirit')render()}
+let pend=0;function pendShow(){const l=$('#live');if(!l)return;const sp=l.querySelector('span');if(pend>0){l.classList.add('off');sp.textContent='⏳ '+pend+' yuborilmoqda'}else{l.classList.toggle('off',!online);sp.textContent=online?'Jonli':'Oflayn'}}
+function save(r,quiet){const id=rid();
+  if(r.t==='qol'||r.t==='yoz')for(const o of live())if(o.t===r.t&&o.date===r.date&&pOf(o)===rn(r.p)){const {id:oid,...od}=o;o.deleted=true;if(oid&&!oid.startsWith('tmp'))db.doc('reports/'+oid).set({...od,deleted:true}).catch(()=>{})}
+  pend++;pendShow();const doc={...r,qty:+r.qty||0,at:Date.now(),by:db.uid,ts:db.serverTs()};
+  all.push({...doc,id,ts:null});db.doc('reports/'+id).set(doc).then(()=>{pend--;pendShow()}).catch(()=>{pend--;pendShow();toast('Saqlanmadi, qayta urinib ko\'ring')});if(!quiet)celebrate();if(view!=='kirit')render()}
 
 /* ---------- ovoz va matndan to'ldirish ---------- */
 const CYR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
@@ -657,7 +665,7 @@ function start(){remember(shop);
     const keep=()=>{try{localStorage.setItem(CK(),JSON.stringify({all:all.map(r=>({...r,ts:null})),settings}))}catch(e){}};
     db.doc('settings/main').onSnapshot(s=>{settings={narx:0,workers:[],...(s.exists?s.data():{})};keep();if(view!=='sozlama')render()},()=>{});
     db.collection('reports').onSnapshot(s=>{all=s.docs.map(d=>({...d.data(),id:d.id}));loaded=true;
-      const l=$('#live');l.classList.toggle('off',s.fromCache);l.querySelector('span').textContent=s.fromCache?'Oflayn':'Jonli';
+      online=!s.fromCache;pendShow();
       keep();if(view!=='kirit')render()},
       ()=>{$('#main').innerHTML='<p class="pad msg bad">Ma\'lumotni o\'qib bo\'lmadi. Seh kodini tekshiring.</p>'});
   })();
