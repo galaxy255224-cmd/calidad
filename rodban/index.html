@@ -95,9 +95,14 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .modes button span{font-size:28px;line-height:1}
 .modes button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
 .totbox{display:flex;justify-content:space-between;align-items:center;background:var(--m);color:#fff;border-radius:18px;padding:14px 18px;margin:14px 0 8px}.totbox span{font-weight:800}.totbox b{font-size:40px;font-weight:900;color:var(--y);line-height:1}
-.wrow{display:grid;grid-template-columns:minmax(0,1fr) 52px 96px 52px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--con);animation:slideIn .45s both}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 48px 84px 48px 40px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--con);animation:slideIn .45s both}
 .wrow .nm{font-weight:800;font-size:18px}.wrow .nm small{display:block;font-size:12px;color:var(--mute);font-weight:600}
-.wrow button{padding:0;min-height:52px;font-size:24px}.wrow input{text-align:center;font-size:24px;font-weight:900;padding:4px}
+.wrow button{padding:0;min-height:52px;font-size:24px}.wrow .x{border:0;font-size:18px;color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;animation:fadeIn .25s}
+.sheet>div{background:var(--bg);width:100%;max-width:560px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));max-height:80vh;overflow:auto;animation:sheetUp .35s cubic-bezier(.2,1.1,.3,1)}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+.sheet .wl{display:grid;gap:8px;margin:12px 0}.sheet .wl button{justify-content:space-between;border-width:2px;border-color:var(--con);font-size:19px}.sheet .wl button[disabled]{opacity:.45}
+.wlist .it{font-size:18px;font-weight:800;padding:10px 0}.wrow input{text-align:center;font-size:24px;font-weight:900;padding:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{min-height:52px;border-width:2px;border-color:var(--con);font-size:17px}
 .chips button[aria-pressed=true]{background:var(--y);color:#1a0d0f;border-color:var(--y)}
@@ -311,7 +316,7 @@ function pchips(withAll,sel){return `<div class="pchips" id="pch">${(withAll?['a
 function pBind(fn){document.querySelectorAll('#pch button').forEach(b=>b.onclick=()=>fn(b.dataset.pp))}
 
 /* ---------- ko'rinishlar ---------- */
-const views={bugun:vBugun,kirit:vKirit,ishchi:vIshchi,tahlil:vTahlil,tarix:vTarix,sozlama:vSozlama};
+const views={royxat:vRoyxat,bugun:vBugun,kirit:vKirit,ishchi:vIshchi,tahlil:vTahlil,tarix:vTarix,sozlama:vSozlama};
 function render(){if(!db&&!loaded)return;const f=views[view]||vBugun;$('#main').innerHTML=f();after()}
 function after(){
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view));
@@ -368,12 +373,11 @@ function vKirit(){
   <label>Mahsulot</label>${pchips(false,kP)}
   <div class="modes"><button data-m="chiq" aria-pressed="${mode==='chiq'}"><span>🏭</span>Chiqardi</button><button data-m="qol" aria-pressed="${mode==='qol'}"><span>📦</span>Qoldiq</button><button data-m="yoz" aria-pressed="${mode==='yoz'}"><span>🧾</span>Sotuv</button></div>
   <h3 style="margin-top:18px">${title}</h3>
-  ${mode==='chiq'?(()=>{const kw=knownW();if(!act)act=new Set(kw);const done=workerSum(kDate,kDate,kP||'none');const tot=[...act].reduce((t,w)=>t+(wq[w]||0),0);
-   return `<button class="yel wide" id="addW">＋ Ishchi qo'shish</button>
-   <div class="chips" id="wchips">${kw.map(w=>`<button data-w="${esc(w)}" aria-pressed="${act.has(w)}">${act.has(w)?'✓ ':''}${esc(w)}</button>`).join('')}</div>
-   ${kw.length?'<p class="sub">Ishchini bosib ro\'yxatga qo\'shing yoki olib tashlang.</p>':'<p class="sub">Avval "＋ Ishchi qo\'shish" ni bosing.</p>'}
-   <div class="totbox"><span>🏭 Chiqarildi (jami)</span><b id="wTot">${fmt(tot)}</b></div>
-   <div id="wrows">${[...act].map(w=>`<div class="wrow"><div class="nm">${esc(w)}${done[w]?`<small>bu kun saqlangan: ${fmt(done[w].q)} ta</small>`:''}</div><button data-dec="${esc(w)}">−</button><input data-q="${esc(w)}" type="number" inputmode="numeric" placeholder="0" value="${wq[w]||''}"><button data-inc="${esc(w)}">＋</button></div>`).join('')}</div>`})():''}
+  ${mode==='chiq'?(()=>{if(!act)act=new Set();const done=workerSum(kDate,kDate,kP||'none');const tot=[...act].reduce((t,w)=>t+(wq[w]||0),0);
+   return `<div class="totbox"><span>🏭 Chiqarildi (jami)</span><b id="wTot">${fmt(tot)}</b></div>
+   <div id="wrows">${[...act].map(w=>`<div class="wrow"><div class="nm">${esc(w)}${done[w]?`<small>bu kun saqlangan: ${fmt(done[w].q)} ta</small>`:''}</div><button data-dec="${esc(w)}">−</button><input data-q="${esc(w)}" type="number" inputmode="numeric" placeholder="0" value="${wq[w]||''}"><button data-inc="${esc(w)}">＋</button><button class="x" data-rm="${esc(w)}" aria-label="Olib tashlash">✕</button></div>`).join('')}</div>
+   <button class="yel wide" id="pickW" style="margin-top:12px">👷 Ishchini tanlash</button>
+   ${act.size?'':'<p class="sub">Tugmani bosing, ishchini tanlang va nechta chiqarganini yozing.</p>'}`})():''}
   ${mode==='qol'?'<p class="sub">Kun oxirida ombordagi qoplarni sanab yozing.</p>':''}
   ${mode==='yoz'?'<p class="sub">Shu kun uchun narigi dasturdagi jami sotuv sonini yozing.</p>':''}
   ${mode!=='chiq'?`<div class="stepper"><button id="sMinus">−</button><input id="sNum" type="number" inputmode="numeric" value="${num||''}" placeholder="0"><button id="sPlus">＋</button></div>
@@ -392,7 +396,7 @@ function vIshchi(){
   const pn={bugun:['bugun','kecha'],hafta:['bu hafta','o\'tgan hafta'],oy:['bu oy','o\'tgan oy'],oy1:['o\'tgan oy','undan oldingi oy']}[wPeriod];
   const dl=d=>{const x=new Date(d+'T12:00:00');return x.getDate()+' '+OY[x.getMonth()]};
   const rows=names.map(n=>({n,w:cur[n]||{q:0,pay:0,byP:{}},o:(old[n]||{q:0}).q})).sort((x,y)=>y.w.q-x.w.q);const mx=Math.max(1,...rows.map(r=>r.w.q));
-  return `<div class="pad"><div class="wrap"><h2>Ishchilar</h2><p class="sub">Jonli: kim nechta chiqardi va qancha ishladi.</p>
+  return `<div class="pad"><div class="wrap"><h2>Ishchilar</h2><p class="sub">Jonli: kim nechta chiqardi va qancha ishladi.</p><button class="yel wide" style="margin-top:12px" onclick="location.hash='royxat'">📋 Ishchilar ro'yxati (qo'shish)</button>
   <div class="seg" id="wseg">${['bugun','hafta','oy','oy1'].map(p=>`<button data-p="${p}" aria-pressed="${p===wPeriod}">${{bugun:'Bugun',hafta:'7 kun',oy:'Bu oy',oy1:'O\'tgan oy'}[p]}</button>`).join('')}</div>
   <p class="sub" style="margin-top:8px">📅 ${dl(a)} – ${dl(b)}. Oylik = chiqargan qopi × 1 qop narxi.</p>
   <div class="figs rv"><div class="fig"><span>Jami chiqarildi</span><b class="n" data-v="${tot}">0</b><span class="d ${tot>=ptot?'up':'down'}">${pn[1]} ${fmt(ptot)}</span></div>
@@ -440,7 +444,7 @@ function vSozlama(){
   ${isOwner?`<h3 style="margin-top:18px">💰 Ishchiga 1 qop uchun to'lov</h3><label for="sNarx1">Hamma mahsulot uchun (so'm)</label><input id="sNarx1" type="number" inputmode="numeric" placeholder="masalan 500" value="${+settings.narx||''}">
   <details style="margin-top:10px"><summary style="font-weight:700;min-height:44px">Mahsulotga qarab boshqa narx (ixtiyoriy)</summary><p class="sub">Bo'sh qoldirsangiz, yuqoridagi narx olinadi.</p>${PRODS().map(p=>`<label>${esc(p)}</label><input data-np="${esc(p)}" type="number" inputmode="numeric" placeholder="${+settings.narx||''}" value="${+((settings.narxP||{})[p])||''}">`).join('')}</details>
   <label for="sP">Mahsulotlar (har biri yangi qatorda)</label><textarea id="sP" rows="4">${esc(PRODS().join('\n'))}</textarea>
-  <label for="sW">Ishchilar (har biri yangi qatorda)</label><textarea id="sW" rows="6">${esc((settings.workers||[]).join('\n'))}</textarea>
+  <p class="sub" style="margin-top:12px">Ishchilarni <a href="#royxat">📋 Ishchilar ro'yxati</a> bo'limida qo'shasiz.</p>
   <button class="primary wide" id="sSave" style="margin-top:14px">Saqlash</button>
   <label for="sPin">Yangi PIN (almashtirish uchun)</label><input id="sPin" type="password" inputmode="numeric"><button class="wide" id="sPinBtn" style="margin-top:8px">PIN'ni almashtirish</button>`
   :`<div class="panel"><h3>🔒 Ega rejimi</h3><p class="sub">Narx va ishchilar ro'yxatini faqat ega o'zgartiradi.</p><label for="oPin">Ega PIN</label><input id="oPin" type="password" inputmode="numeric"><button class="primary wide" id="oBtn" style="margin-top:10px">Kirish</button></div>`}
@@ -458,8 +462,8 @@ const bind={
     const msg=(t,ok)=>{const m=$('#kMsg');m.className='msg '+(ok?'ok':'bad');m.textContent=t};
     if(mode==='chiq'){
       const tot=()=>{$('#wTot').textContent=fmt([...act].reduce((t,w)=>t+(wq[w]||0),0))};
-      $('#addW').onclick=()=>{const n=(prompt('Ishchi ismi')||'').trim();if(!n)return;if(!extraW.includes(n))extraW.push(n);act.add(n);render();setTimeout(()=>{const i=document.querySelector(`[data-q="${CSS.escape(n)}"]`);i&&i.focus()},50)};
-      document.querySelectorAll('#wchips button').forEach(b=>b.onclick=()=>{const w=b.dataset.w;act.has(w)?act.delete(w):act.add(w);render()});
+      $('#pickW').onclick=()=>pickSheet();
+      document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{act.delete(b.dataset.rm);delete wq[b.dataset.rm];render()});
       document.querySelectorAll('[data-q]').forEach(i=>i.oninput=()=>{wq[i.dataset.q]=Math.max(0,+i.value||0);tot()});
       const step=(w,d)=>{wq[w]=Math.max(0,(wq[w]||0)+d);document.querySelector(`[data-q="${CSS.escape(w)}"]`).value=wq[w]||'';tot()};
       document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>step(b.dataset.dec,-1));
@@ -481,6 +485,9 @@ const bind={
     $('#micBtn').onclick=listen;
     $('#vSave').onclick=()=>{const p=parse($('#vTxt').value);if(p.some(x=>!x.p)){toast('Mahsulotni tanlang yoki ayting');return}p.forEach(x=>{const {ok,...y}=x;save({...y,date:kDate})});$('#vTxt').value='';showParse();toast(p.length+' ta yozuv saqlandi')};
   },
+  royxat(){if(!isOwner)return;const add=()=>{const n=$('#nW').value.trim();if(!n)return;const ws=settings.workers||[];if(ws.some(w=>w.toLowerCase()===n.toLowerCase())){$('#rMsg').className='msg bad';$('#rMsg').textContent='Bu ism bor.';return}celebrate();saveWorkers([...ws,n])};
+    $('#addW2').onclick=add;$('#nW').onkeydown=e=>{if(e.key==='Enter')add()};
+    document.querySelectorAll('[data-delw]').forEach(b=>b.onclick=()=>{if(confirm(b.dataset.delw+' ro\'yxatdan o\'chirilsinmi? (Eski yozuvlari qoladi)'))saveWorkers((settings.workers||[]).filter(w=>w!==b.dataset.delw))})},
   ishchi(){document.querySelectorAll('#wseg button').forEach(b=>b.onclick=()=>{wPeriod=b.dataset.p;render()})},tahlil(){segBind();pBind(p=>{curP=p;render()})},
   tarix(){pBind(p=>{curP=p;render()});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('O\'chirilsinmi?'))return;
     const r=all.find(x=>x.id===b.dataset.del);if(!r)return;const {id,...data}=r;
@@ -489,13 +496,31 @@ const bind={
     $('#logout').onclick=()=>{if(!confirm('Seh kodidan chiqilsinmi?'))return;try{localStorage.removeItem('rodban-shop')}catch(e){}location.hash='';location.reload()};
     const m=$('#sMsg');
     if(isOwner){
-      $('#sSave').onclick=async()=>{const ws=[...new Set($('#sW').value.split('\n').map(s=>s.trim()).filter(Boolean))];
+      $('#sSave').onclick=async()=>{const ws=settings.workers||[];
         try{await withT(db.doc('settings/main').set({...settings,narx:+$('#sNarx1').value||0,narxP:Object.fromEntries([...document.querySelectorAll('[data-np]')].map(i=>[i.dataset.np,+i.value||0])),products:[...new Set($('#sP').value.split('\n').map(s=>s.trim()).filter(Boolean))],workers:ws}));m.className='msg ok';m.textContent='Saqlandi';celebrate()}catch(e){m.className='msg bad';m.textContent='Saqlanmadi. Internetni tekshiring.'}};
       $('#sPinBtn').onclick=async()=>{const p=$('#sPin').value.trim();if(p.length<4){m.className='msg bad';m.textContent='PIN kamida 4 raqam.';return}
         try{await withT(db.setPin(p));m.className='msg ok';m.textContent='PIN almashtirildi.'}catch(e){m.className='msg bad';m.textContent='Bo\'lmadi.'}};
     }else $('#oBtn').onclick=async()=>{const p=$('#oPin').value.trim();try{await withT(db.claim(p));isOwner=true;toast('Ega rejimi yoqildi');render()}catch(e){m.className='msg bad';m.textContent='PIN noto\'g\'ri.'}};
   }
 };
+// Ishchini tanlash oynasi (Kiritish → Chiqardi)
+function pickSheet(){const ws=settings.workers||[];const el=document.createElement('div');el.className='sheet';
+  el.innerHTML=`<div><h3>👷 Ishchini tanlang</h3>${ws.length?`<div class="wl">${ws.map(w=>`<button data-pw="${esc(w)}" ${act.has(w)?'disabled':''}><span>${esc(w)}</span><span>${act.has(w)?'✓':'＋'}</span></button>`).join('')}</div>`:'<p class="sub">Ro\'yxat bo\'sh. Avval ishchilarni qo\'shing.</p>'}
+  <button class="wide" id="toRoster">📋 Ishchilar ro'yxati (qo'shish)</button><button class="wide" id="shClose" style="margin-top:8px;border:0">Yopish</button></div>`;
+  document.body.appendChild(el);const close=()=>el.remove();
+  el.onclick=e=>{if(e.target===el)close()};el.querySelector('#shClose').onclick=close;
+  el.querySelector('#toRoster').onclick=()=>{close();location.hash='royxat'};
+  el.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const w=b.dataset.pw;act.add(w);close();render();setTimeout(()=>{const i=document.querySelector(`[data-q="${CSS.escape(w)}"]`);i&&i.focus()},60)})}
+// Ishchilar ro'yxati bo'limi: qo'shish va o'chirish, bazada saqlanadi
+function vRoyxat(){const ws=settings.workers||[];
+  return `<div class="pad"><div class="wrap"><h2>Ishchilar ro'yxati</h2><p class="sub">Bu yerda qo'shilgan ishchilar Kiritish'da tanlash uchun chiqadi.</p>
+  ${isOwner?`<label for="nW">Yangi ishchi ismi</label><input id="nW" placeholder="Masalan: Jasur" autocomplete="off"><button class="yel wide" id="addW2" style="margin-top:10px">＋ Ishchi qo'shish</button>`
+  :`<p class="msg bad">Ishchi qo'shish uchun avval ⚙️ Sozlamada ega PIN'ini kiriting.</p><button class="primary wide" onclick="location.hash='sozlama'">⚙️ Sozlamaga o'tish</button>`}
+  <p class="msg" id="rMsg"></p>
+  <div class="panel wlist"><h3>Saqlangan ishchilar (${ws.length})</h3>${ws.map((w,i)=>`<div class="it"><span>${i+1}. ${esc(w)}</span>${isOwner?`<button data-delw="${esc(w)}">O'chirish</button>`:''}</div>`).join('')||'<p class="sub">Hali ishchi yo\'q.</p>'}</div>
+  </div></div>`}
+async function saveWorkers(ws){const m=$('#rMsg');try{await withT(db.doc('settings/main').set({...settings,workers:ws}));settings.workers=ws;render();const mm=$('#rMsg');if(mm){mm.className='msg ok';mm.textContent='Saqlandi'}}
+  catch(e){if(m){m.className='msg bad';m.textContent='Saqlanmadi. Internetni yoki ega PIN\'ini tekshiring.'}}}
 function segBind(){document.querySelectorAll('#pseg button').forEach(b=>b.onclick=()=>{period=b.dataset.p;render()})}
 const withT=(p,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -590,7 +615,7 @@ function start(){remember(shop);
   if(loaded)render();else $('#main').innerHTML='<p class="pad msg">Yuklanmoqda…</p>';
   (async()=>{
     for(;;){try{const api=await window.fbReady;db=await withT(api.connect(shop),20000);break}catch(e){await new Promise(r=>setTimeout(r,4000))}}
-    db.isOwner().then(v=>{isOwner=v;if(view==='sozlama')render()});
+    db.isOwner().then(v=>{isOwner=v;if(view==='sozlama'||view==='royxat')render()});
     const keep=()=>{try{localStorage.setItem(CK(),JSON.stringify({all:all.map(r=>({...r,ts:null})),settings}))}catch(e){}};
     db.doc('settings/main').onSnapshot(s=>{settings={narx:0,workers:[],...(s.exists?s.data():{})};keep();if(view!=='sozlama')render()},()=>{});
     db.collection('reports').onSnapshot(s=>{all=s.docs.map(d=>({...d.data(),id:d.id}));loaded=true;
