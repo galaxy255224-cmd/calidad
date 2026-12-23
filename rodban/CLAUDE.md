@@ -16,7 +16,7 @@ Ishchilar: kim nechta chiqardi va pul (dona × `settings.narx`), jonli.
 - `settings/main`: `{narx, workers[]}` (faqat ega).
 
 ## Fayllar
-- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v6`).
+- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v7`).
 - Bo'limlar: Bugun, Ishchilar, Kiritish (+ ovoz/matndan, ruscha ovoz, ismlar Levenshtein bilan tuzatiladi), Tahlil, Tarix, Sozlama.
 - Sinash: Playwright (`/opt/node22/lib/node_modules/playwright`) bilan `fb.js` ni soxta (mock) qilib.
 
