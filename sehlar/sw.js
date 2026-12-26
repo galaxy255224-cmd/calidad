@@ -1,6 +1,6 @@
 // Ilova fayllarini telefonda saqlab qo'yadi: internet yo'q bo'lsa ham ochiladi.
-const C='sehlar-v2';
-const FILES=['./','index.html','icon-192.png','icon-512.png','icon-180.png','manifest.webmanifest','img/alebastr.webp','img/rodban.webp','img/kley.webp','img/saten.webp'];
+const C='sehlar-v3';
+const FILES=['./','index.html','kir.js','../config.js','icon-192.png','icon-512.png','icon-180.png','manifest.webmanifest','img/alebastr.webp','img/rodban.webp','img/kley.webp','img/saten.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sehlar-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

@@ -512,9 +512,8 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
 
 <section id="gate" class="pad" hidden><div class="wrap" style="max-width:560px;padding-top:32px">
   <h2>Xush kelibsiz</h2>
-  <p class="sub">Ilovaga kirish uchun do'kon kodini kiriting. Kodni ish beruvchingizdan so'rang. Bu faqat bir marta so'raladi.</p>
-  <form id="gform" novalidate><label for="g-code">Do'kon kodi</label><input id="g-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masalan: CAL-7Q4K-93XF">
-  <div class="acts"><button type="submit" class="primary" id="gsave">Kirish</button></div><p class="msg" id="gmsg" role="status"></p></form>
+  <p class="sub">Endi hamma sehga bitta kod va parol bilan "Sehlar" dasturidan kiriladi.</p>
+  <div class="acts"><a class="btn primary" href="sehlar/">Sehlar dasturiga o'tish</a></div>
 </div></section>
 
 <!-- ASOSIY -->
@@ -687,10 +686,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
     <div class="acts"><button type="submit" class="primary" id="ssave">Saqlash</button></div>
     <p class="msg" id="smsg" role="status"></p>
   </form>
-  <div class="panel" style="margin-top:28px;max-width:720px"><h3 id="own-h">Ega rejimi</h3><p class="sub" id="own-sub"></p>
-    <form id="pform" novalidate><div class="pinrow"><div><label for="p-pin" id="p-lab">PIN kod</label><input id="p-pin" type="password" inputmode="numeric" autocomplete="off"></div><button type="submit" class="primary" id="psave">Kirish</button></div><p class="msg" id="pmsg" role="status"></p></form>
-  </div>
-  <div class="panel" style="margin-top:16px;max-width:720px"><h3>Do'kon kodi</h3><p class="sub">Ishchilar ilovaga shu kod bilan kiradi.</p><p class="code" id="shopcode"></p><div class="acts" style="margin-top:8px"><button type="button" class="sm" id="copycode">Kodni nusxalash</button><button type="button" class="sm" id="logout">Boshqa kod bilan kirish</button></div></div>
+  <div class="panel" id="own-no" style="margin-top:28px;max-width:720px" hidden><h3>Faqat ega uchun</h3><p class="sub">Sozlamalar va ombor sanog'ini ega o'zgartiradi. Ega "Sehlar" dasturiga o'z kodi va paroli bilan kiradi.</p><div class="acts"><a class="btn" href="sehlar/">Sehlar dasturiga o'tish</a></div></div>
 </div></section>
 
 <div id="tip" hidden></div>
@@ -1010,7 +1006,7 @@ $('#cform').addEventListener('submit',async e=>{
   const date=$('#c-date').value,v=$('#c-count').value;
   if(!date||date>today()){msg.textContent='To\'g\'ri sanani tanlang.';return}
   if(v===''){msg.textContent='Sanalgan qop sonini yozing.';return}
-  if(!demo&&!isOwner){msg.textContent='Ombor sanog\'ini faqat ega yoza oladi. Sozlamalarda PIN kodni kiriting.';return}
+  if(!demo&&!isOwner){msg.textContent='Ombor sanog\'ini faqat ega yoza oladi. "Sehlar" dasturiga ega kodi bilan kiring.';return}
   const rec={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,worker:'Ombor tekshiruvi',check:true,made:0,stock:num(v),sales:[],note:'',createdAt:Date.now(),updatedAt:Date.now()};
   $('#csave').disabled=true;msg.className='msg';msg.textContent='Saqlanmoqda…';
   try{await write(rec);msg.textContent=`Saqlandi: ${dl(date)}, ${fmt(rec.stock)} qop sanaldi.`;$('#c-count').value=''}catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi.'}
@@ -1259,7 +1255,7 @@ $('#sform').addEventListener('submit',async e=>{
   const s={price:num($('#s-price').value),pay:num($('#s-pay').value),day:num($('#s-day').value),plan:num($('#s-plan').value),profit:num($('#s-profit').value),rate:num($('#s-rate').value),workers:$('#s-workers').value.split('\n').map(x=>x.trim()).filter(Boolean)};
   if(demo){settings=s;msg.textContent='Namuna rejimida vaqtincha qo\'llandi.';render();return}
   if(!db)return;$('#ssave').disabled=true;msg.textContent='Saqlanmoqda…';
-  if(!isOwner){msg.className='msg bad';msg.textContent='Sozlamalarni faqat ega o\'zgartira oladi. Pastda PIN kodni kiriting.';$('#ssave').disabled=false;return}
+  if(!isOwner){msg.className='msg bad';msg.textContent='Sozlamalarni faqat ega o\'zgartira oladi. "Sehlar" dasturiga ega kodi bilan kiring.';$('#ssave').disabled=false;return}
   try{await Promise.race([db.doc('settings/main').set(s),new Promise(r=>setTimeout(r,2500))]);msg.textContent='Sozlamalar saqlandi.'}catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi. Sozlamalarni faqat egasi o\'zgartira oladi.'}
   $('#ssave').disabled=false;
 });
@@ -1302,29 +1298,7 @@ addEventListener('hashchange',()=>{const v=view(),dir=lastV&&ORDER.indexOf(v)<OR
 function render(){if(!loaded)return;ctl();renderHome();renderPlan();renderProfit();renderGips();renderLost();renderOcard();renderOmbor();renderWorkers();renderCmp();renderBuyers();renderList();renderChips();calc()}
 
 /* ---------- ega rejimi ---------- */
-function renderOwner(){
-  $('#own-h').textContent=isOwner?'Siz egasiz':'Ega rejimi';
-  $('#own-sub').textContent=isOwner?'Sozlamalar, ombor sanog\'i va eski hisobotlarni tuzatish sizga ochiq. Xohlasangiz PIN kodni almashtiring.':'Sozlamalarni o\'zgartirish va omborni sanab yozish uchun ega PIN kodini kiriting.';
-  $('#p-lab').textContent=isOwner?'Yangi PIN kod':'PIN kod';$('#psave').textContent=isOwner?'Almashtirish':'Kirish';
-  $('#shopcode').textContent=shop||'';
-}
-$('#pform').addEventListener('submit',async e=>{
-  e.preventDefault();const m=$('#pmsg'),pin=$('#p-pin').value.trim();m.className='msg bad';
-  if(pin.length<4){m.textContent='PIN kamida 4 ta raqam bo\'lsin.';return}
-  if(!db){m.textContent='Internetga ulaning.';return}
-  $('#psave').disabled=true;m.className='msg';m.textContent='Tekshirilmoqda…';
-  try{
-    if(isOwner){await db.setPin(pin);m.textContent='PIN almashtirildi. Yangi PIN\'ni yodda saqlang.'}
-    else{
-      try{await db.claim(pin)}catch(err){await db.setPin(pin);await db.claim(pin)}
-      isOwner=true;m.textContent='Ega rejimi yoqildi.';render();
-    }
-    $('#p-pin').value='';
-  }catch(err){m.className='msg bad';m.textContent=navigator.onLine?'PIN noto\'g\'ri.':'Internet yo\'q. Ulanib qayta urinib ko\'ring.'}
-  $('#psave').disabled=false;renderOwner();
-});
-$('#copycode').onclick=()=>{navigator.clipboard.writeText(shop).then(()=>{$('#copycode').textContent='Nusxa olindi'}).catch(()=>{})};
-$('#logout').onclick=()=>{try{localStorage.removeItem('calidad-shop')}catch(e){}location.hash='';location.reload()};
+function renderOwner(){$('#own-no').hidden=isOwner}
 
 /* ---------- ishga tushirish ---------- */
 
@@ -1380,7 +1354,7 @@ function renderGips(){const el=$('#gview');if(!el)return;const c=gipsCalc();
 $('#g-date').value=today();
 $('#gform').addEventListener('submit',async e=>{e.preventDefault();const m=$('#gmsg2');m.className='msg bad';const d=$('#g-date').value,t=parseFloat(String($('#g-t').value).replace(',','.'));
   if(!d||d>today()){m.textContent='To\'g\'ri sanani tanlang.';return}if(!(t>0)){m.textContent='Necha tonna kelganini yozing.';return}
-  if(!demo&&!isOwner){m.textContent='Gipsni faqat ega yoza oladi. Sozlamalarda PIN kodni kiriting.';return}
+  if(!demo&&!isOwner){m.textContent='Gipsni faqat ega yoza oladi. "Sehlar" dasturiga ega kodi bilan kiring.';return}
   await write({id:'g'+Date.now().toString(36),date:d,worker:'Gips keldi',check:true,gips:t,made:0,stock:null,sales:[],note:'',createdAt:Date.now(),updatedAt:Date.now()});
   m.className='msg';m.textContent=`Saqlandi: ${dl(d)}, ${t} t gips.`;$('#g-t').value='';render()});
 $('#gend').addEventListener('click',async e=>{const m=$('#gmsg2');m.className='msg bad';if(!demo&&!isOwner){m.textContent='Faqat ega belgilay oladi.';return}
@@ -1475,12 +1449,10 @@ route();
 const status=$('#status');
 const fail=t=>{status.hidden=false;status.className='msg bad pad';status.textContent=t};
 let shop=null;try{shop=localStorage.getItem('calidad-shop')}catch(e){}
-const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(...)(....)(....)$/,'$1-$2-$3');
 let setSeen=false;
-async function connect(code,checkExists){
+async function connect(code){
   const api=await window.fbReady;
   const c=await api.connect(code);
-  if(checkExists){const ok=await c.exists('settings/main');if(!ok)throw new Error('nocode')}
   return c;
 }
 /* Oxirgi ma'lumotlar telefonda saqlanadi: ilova darhol ochiladi, keyin internetdan yangilanadi. */
@@ -1503,7 +1475,7 @@ function start(){
     else fail('Ma\'lumotlar uzoq yuklanmoqda. Internetni tekshiring.')};
   const timer=setTimeout(slow,10000);
   (async()=>{
-    for(let k=0;;k++){try{db=await connect(shop,false);break}catch(e){if(k===1&&!loaded)fail('Internetga ulanib bo\'lmadi. Ilova o\'zi qayta urinib turibdi…');await new Promise(r=>setTimeout(r,4000))}}
+    for(let k=0;;k++){try{db=await connect(shop);break}catch(e){if(k===1&&!loaded)fail('Internetga ulanib bo\'lmadi. Ilova o\'zi qayta urinib turibdi…');await new Promise(r=>setTimeout(r,4000))}}
     flushPend();
     renderOwner();
     db.isOwner().then(v=>{isOwner=v;renderOwner();render()});
@@ -1522,14 +1494,6 @@ function start(){
     },()=>{clearTimeout(timer);if(!loaded)fail('Hisobotlarni o\'qib bo\'lmadi. Do\'kon kodini tekshiring.')});
   })();
 }
-$('#gform').addEventListener('submit',async e=>{
-  e.preventDefault();const m=$('#gmsg'),code=normCode($('#g-code').value);m.className='msg bad';
-  if(code.length<8){m.textContent='Kodni to\'liq yozing.';return}
-  $('#gsave').disabled=true;m.className='msg';m.textContent='Tekshirilmoqda…';
-  try{await connect(code,true);shop=code;try{localStorage.setItem('calidad-shop',code)}catch(err){}start()}
-  catch(err){m.className='msg bad';m.textContent=err.message==='nocode'?'Bunday kod topilmadi. Qayta tekshiring.':'Internetga ulanib bo\'lmadi. Qayta urinib ko\'ring.'}
-  $('#gsave').disabled=false;
-});
 if(shop)start();else{document.body.classList.add('gated');status.hidden=true;$('#gate').hidden=false}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

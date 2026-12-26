@@ -15,7 +15,7 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 ## Fayllar
 - `index.html`: butun ilova (HTML + CSS + JS, bitta fayl).
 - `fb.js`: Firebase ulanishi.
-- `sw.js`: offlayn kesh. Har chiqarishda kesh nomini oshiring (hozir `calidad-v12`).
+- `sw.js`: offlayn kesh. Har chiqarishda kesh nomini oshiring (hozir `calidad-v13`).
 - `tools/telegram.mjs` + `.github/workflows/telegram.yml`: har kuni 21:07 (Toshkent) Telegram'ga xulosa. Secrets: TG_TOKEN, TG_CHAT, CALIDAD_SHOP. TG_CHAT bo'lmasa, bot chat ID ni Telegram'ga yuboradi. Sinash: `DRY_RUN=1 CALIDAD_SHOP=... node tools/telegram.mjs`.
 - `manifest.webmanifest`, ikonkalar, `splash.jpg` (3 soniyalik ochilish rasmi).
 
@@ -27,7 +27,7 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 - **Xaridor**: kim qachon qancha olgan.
 - **Hisobot**: barcha yozuvlar. O'chirish yumshoq (`deleted:true`), Excel (CSV) eksport bor.
 - **Ombor**: kutilgan qoldiq − sanalgan qoldiq = yozilmasdan chiqqan qoplar. Qaysi kun yoki oraliqda bo'lgani kunma-kun jadvalda, shubhali (hisobotsiz) kunlar qizil bilan ko'rsatiladi. Ega o'zi sanagan qoldiqni ham kiritadi (`check:true`).
-- **Sozlama**: narx, ish haqi, ishchilar ro'yxati, ega rejimi (PIN).
+- **Sozlama**: narx, ish haqi, ishchilar ro'yxati (faqat ega).
 - Ishchi hisobotni 2 kun ichida tahrirlay oladi, ega esa istalgan vaqtda.
 
 ## Muhim texnik qarorlar
@@ -60,6 +60,9 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 - `sehlar/`: tanlash oynasi, https://galaxy255224-cmd.github.io/calidad/sehlar/ . Alohida ilova bo'lib o'rnatiladi (manifest `scope` = `../`, shuning uchun sehlar ham shu ilova ichida ochiladi). Ilovalar manzili, seh kodlari va yozuvlar o'zgarmagan.
 - Tanlash oynasi `localStorage['sehlar']='1'` qo'yadi. Shu belgi bor joyda ilovalar tepasida sariq "Sehlar" tugmasi (`.sehb`) chiqadi. Ilovani alohida o'rnatgan ishchilarda belgi yo'q, tugma ham yo'q.
 - Belgi bor bo'lsa ochilish har sehda dastur ochilganda bir marta o'ynaydi (`sessionStorage['sehlar-<id>']`, `__seen`).
-- iPhone'da har o'rnatilgan ilovaning xotirasi alohida: "Sehlar" da kodlar bir marta qayta yoziladi.
+- **Kirish faqat `sehlar/` da** (foydalanuvchi so'ragan): bitta kod va parol. To'rtala ilovada seh kodi, PIN va "yangi seh ochish" oynalari YO'Q, qaytarmang. Kodsiz qurilmada ilovalar "Sehlar dasturiga o'tish" tugmasini ko'rsatadi; oldin ulangan qurilmalar ishlayveradi.
+- `sehlar/kir.js`: seh kodlari va PIN'lar shifrlangan holda `shops/VLT-<hash>/settings/main` da. Manzil va kalit kod+paroldan (PBKDF2). Qoidalar o'zgarmagan. Ega huquqi har ilovaning Firebase nomi (`APPN`, fb.js bilan bir xil bo'lsin) uchun PIN bilan o'zi olinadi. Ishchilar uchun alohida kod/parol (PIN'siz) Sehlar sozlamasida. Parol almashsa eski yozuv `{gone:true}` bo'ladi va eski qurilmalar chiqariladi.
+- iPhone'da har o'rnatilgan ilovaning xotirasi alohida.
+- Kirishni sinash: Firebase emulator (auth+firestore, `firestore.rules` bilan), gstatic SDK'ni npm `firebase@10.12.2` dan berib. Emulatorda bitta host'ga 6 ulanish chegarasi bor: ilovalarga har xil host bering.
 - Ochilish (~2,2 s, foydalanuvchi so'ragan): qoplar o'rtaga saflanadi → CALIDAD yozuvi → har qop o'z kartasiga uchadi. Faqat dastur yangi ochilganda (`sessionStorage['sehlar-kirdi']`), sehdan qaytganda o'ynamaydi. Sehga bosilganda karta ekranga yoyiladi (0,4 s, rangi `data-bg` = seh ochilishi rangi). Faqat transform/opacity. Kadr: `__intro.forEach(a=>{a.pause();a.currentTime=900})`.
 - `sehlar/` o'zgarsa `sehlar/sw.js` keshini oshiring. Har `sw.js` faqat o'z keshlarini o'chirsin.

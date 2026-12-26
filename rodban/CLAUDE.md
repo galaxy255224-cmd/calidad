@@ -10,13 +10,13 @@ Ishchilar: kim nechta chiqardi va pul (dona × `settings.narx`), jonli.
 ## Ilova
 - Havola: https://galaxy255224-cmd.github.io/calidad/rodban/ (CALIDAD repo ichidagi `rodban/` papka, o'sha GitHub Actions bilan joylanadi).
 - Baza: CALIDAD bilan bir xil Firebase (`calidad-858be`) va bir xil qoidalar (`../firestore.rules`). Sex kodi `RDB-XXXX-XXXX`, ma'lumotlar `shops/{KOD}/...` da.
-- Yangi sex ilovaning o'zida ochiladi ("Yangi sex ochish" + ega PIN). Kod va PIN foydalanuvchida, bu yerga yozilmaydi.
+- Kirish va yangi sex ochish faqat `../sehlar/` da (bitta kod va parol). Kodlar foydalanuvchida, bu yerga yozilmaydi.
 - Yozuvlar `reports`: `{t:'chiq'|'qol'|'yoz', date, qty, name?, at, ts, by}`. `qol` va `yoz` kun ichida oxirgisi olinadi. O'chirish: `deleted:true`.
 - Qoldiq kiritilmagan kunlar keyingi qoldiq kunigacha birga hisoblanadi.
 - `settings/main`: `{narx, workers[]}` (faqat ega).
 
 ## Fayllar
-- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v26`).
+- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v27`).
 - Sinash: Playwright (`/opt/node22/lib/node_modules/playwright`) bilan `fb.js` ni soxta (mock) qilib.
 
 ## Uchala ilova BIR XIL (saten, kley, rodban) — foydalanuvchi so'rovi, 2026-12-26
