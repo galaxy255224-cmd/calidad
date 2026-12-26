@@ -52,3 +52,6 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 
 ## Kafel kley sehi ilovasi
 - `kley/` papkada alohida ilova (rodban nusxasi): https://galaxy255224-cmd.github.io/calidad/kley/ . Tafsilot `kley/CLAUDE.md` da.
+
+## Saten sehi ilovasi
+- `saten/` papkada alohida ilova (kley nusxasi): https://galaxy255224-cmd.github.io/calidad/saten/ . Tafsilot `saten/CLAUDE.md` da.
