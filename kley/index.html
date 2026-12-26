@@ -97,9 +97,10 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .modes button span{font-size:28px;line-height:1}
 .modes button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
 .sec{border:2px solid var(--con);border-radius:20px;padding:14px 16px;margin-top:14px}.sec h3{font-size:20px}
+.soldsec{background:var(--y);border-color:var(--y);color:#1a0d0f}#soldBox b{display:block;font-size:40px;font-weight:900;line-height:1.1}#soldBox p{margin:4px 0 0;font-size:15px;font-weight:600}#soldBox .down{color:#a3182f}#soldBox .mute{color:inherit;opacity:.4}
 .bign{text-align:center;font-size:34px;font-weight:900;min-height:70px;margin-top:8px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--y);margin-left:4px;vertical-align:2px}
-.htab .hh,.htab .hr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:4px;text-align:end;padding:9px 0;border-top:1px solid var(--con);font-size:15px}
+.htab .hh,.htab .hr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:4px;text-align:end;padding:9px 0;border-top:1px solid var(--con);font-size:15px}
 .htab .hh{border:0;color:var(--mute);font-size:13px;font-weight:700}.htab span:first-child{text-align:start;font-weight:800}.htab .hr b{font-size:17px}.htab .tot{background:var(--con2);border-radius:10px;padding-inline:8px;font-weight:900}
 .dscroll{overflow-x:auto;margin:0 -4px}.dt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .dt th{color:var(--mute);font-size:12px;font-weight:700;text-align:end;padding:6px 5px;white-space:nowrap}.dt th:first-child,.dt td:first-child{text-align:start;white-space:nowrap}
@@ -130,6 +131,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .mic.on{animation:mic 1s infinite;background:var(--bad);border-color:var(--bad)}
 @keyframes mic{50%{box-shadow:0 0 0 10px rgba(192,23,47,.25)}}
 .prev{margin:10px 0 0;padding:0;list-style:none}.prev li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--con);font-weight:700}
+.prev li.vs{background:var(--y);color:#1a0d0f;border-radius:10px;padding:10px 12px;margin-top:6px;gap:10px;font-weight:900}
 .prev li.warn span:first-child{color:var(--bad)}
 /* tarix */
 .day{border:2px solid var(--con);border-radius:18px;padding:14px 16px;margin-top:12px}
@@ -141,7 +143,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .pchips button{flex:none;min-height:46px;border-width:2px;border-color:var(--con);font-size:15px;padding:0 14px;white-space:nowrap}
 .hero .pchips button{border-color:rgba(0,0,0,.25);color:#1a0d0f}
 .pchips button[aria-pressed=true]{background:var(--m);color:#fff!important;border-color:var(--m)!important}
-.ptab .ph,.ptab .pr{display:grid;grid-template-columns:minmax(0,1.8fr) repeat(4,minmax(0,1fr));gap:4px;align-items:center;text-align:end;font-size:14px}
+.ptab .ph,.ptab .pr{display:grid;grid-template-columns:minmax(0,1.8fr) repeat(3,minmax(0,1fr));gap:4px;align-items:center;text-align:end;font-size:14px}
 .ptab .ph{color:var(--mute);font-weight:700;padding:4px 0}
 .ptab .pr{width:100%;min-height:52px;border:0;border-top:1px solid var(--con);border-radius:0;padding:0;font-weight:800;font-size:15px}
 .ptab .pr span:first-child,.ptab .ph span:first-child{text-align:start;font-size:14px}
@@ -274,41 +276,45 @@ const ms=t=>t&&t.toMillis?t.toMillis():(t&&t.seconds?t.seconds*1000:0);
 
 let db=null,shop=null,all=[],settings={narx:0,workers:[]},isOwner=false,view='bugun',selDate=today(),period='hafta',online=false;
 try{shop=localStorage.getItem('kley-shop')}catch(e){}
-const live=()=>all.filter(r=>!r.deleted);
+const live=()=>all.filter(r=>!r.deleted&&r.t!=='yoz'); // 'yoz' (narigi dasturdagi sotuv) endi ishlatilmaydi
 
 /* ---------- hisob-kitob: sotildi = oldingi qoldiq + chiqdi − hozirgi qoldiq ---------- */
-const DEFP=['ODDIY','EKONOM','USILENNIY','NALIVNOY POL','GRANIT KLEY'];
-const PRODS=()=>{const l=[...new Set((settings.products&&settings.products.length?settings.products:DEFP))];return DEFP.every(x=>l.includes(x))&&l.length===DEFP.length?DEFP:l};
+const DEFP=['ODDIY','EKONOM','USILENNIY','NALIVNOY POL','GRANIT KLEY','NAVAL 40 KG'];
+// Keyin qo'shilgan turlar: ro'yxati oldin saqlangan sehlarga ham chiqadi. Ega ro'yxatni qayta saqlasa (pv), o'chirgani qaytib kelmaydi.
+const PV=2,ADDP=['NAVAL 40 KG'];
+const PRODS=()=>{const sp=settings.products,l=[...new Set(sp&&sp.length?((settings.pv||1)<PV?[...sp,...ADDP]:sp):DEFP)];return DEFP.every(x=>l.includes(x))&&l.length===DEFP.length?DEFP:l};
 const pOf=r=>r.p||PRODS()[0];
 let curP='all',kP=null;try{kP=localStorage.getItem('kley-kp')}catch(e){}
 function calcP(p){
   const days={};
-  const D=d=>days[d]||(days[d]={date:d,chiq:0,by:{},qol:null,qolAt:0,yoz:null,yozAt:0,items:[]});
+  const D=d=>days[d]||(days[d]={date:d,chiq:0,by:{},qol:null,qolAt:0,items:[]});
   for(const r of live()){if(pOf(r)!==p)continue;const d=D(r.date);d.items.push(r);const at=r.at||ms(r.ts);
     if(r.t==='chiq'){d.chiq+=+r.qty||0;d.by[r.name]=(d.by[r.name]||0)+(+r.qty||0)}
-    else if(r.t==='qol'&&at>=d.qolAt){d.qol=+r.qty;d.qolAt=at}
-    else if(r.t==='yoz'&&at>=d.yozAt){d.yoz=+r.qty;d.yozAt=at}}
+    else if(r.t==='qol'&&at>=d.qolAt){d.qol=+r.qty;d.qolAt=at}}
   const list=Object.values(days).sort((a,b)=>a.date<b.date?-1:1);
-  let last=null,lastDate=null,acc=0,accY=0,hasY=false;
+  let last=null,lastDate=null,acc=0;
   for(const d of list){
-    acc+=d.chiq;if(d.yoz!=null){accY+=d.yoz;hasY=true}
-    d.start=last;d.startDate=lastDate;d.chiqSpan=acc;d.yozSpan=hasY?accY:null;
+    acc+=d.chiq;
+    d.start=last;d.startDate=lastDate;d.chiqSpan=acc;
     if(d.qol!=null){
-      if(last!=null){d.sold=last+acc-d.qol;d.farq=d.yozSpan!=null?d.sold-d.yozSpan:null}else d.first=true;
-      last=d.qol;lastDate=d.date;acc=0;accY=0;hasY=false;
-    }else{d.expect=last!=null?last+acc-(hasY?accY:0):null}
+      if(last!=null)d.sold=last+acc-d.qol;else d.first=true;
+      last=d.qol;lastDate=d.date;acc=0;
+    }else{d.expect=last!=null?last+acc:null}
   }
   return {days,list};
 }
 function dayInfoP(date,p,c){c=c||calcP(p);if(c.days[date])return c.days[date];
   // bu kunga hali yozuv yo'q: oldingi holatdan davom
-  const prev=c.list.filter(d=>d.date<date);let last=null,lastDate=null,acc=0,accY=0,hasY=false;
-  for(const d of prev){acc+=d.chiq;if(d.yoz!=null){accY+=d.yoz;hasY=true}if(d.qol!=null){last=d.qol;lastDate=d.date;acc=0;accY=0;hasY=false}}
-  return {date,chiq:0,by:{},qol:null,yoz:null,items:[],start:last,startDate:lastDate,chiqSpan:acc,yozSpan:hasY?accY:null,expect:last!=null?last+acc-(hasY?accY:0):null}}
+  const prev=c.list.filter(d=>d.date<date);let last=null,lastDate=null,acc=0;
+  for(const d of prev){acc+=d.chiq;if(d.qol!=null){last=d.qol;lastDate=d.date;acc=0}}
+  return {date,chiq:0,by:{},qol:null,items:[],start:last,startDate:lastDate,chiqSpan:acc,expect:last!=null?last+acc:null}}
 // "Hammasi": har bir mahsulot alohida hisoblanib, keyin qo'shiladi
 function mergeDays(date,arr){const S=k=>{const v=arr.map(d=>d[k]).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0):null};
   const by={};arr.forEach(d=>{for(const n in d.by)by[n]=(by[n]||0)+d.by[n]});const sd=arr.map(d=>d.startDate).filter(Boolean).sort();
-  return {date,chiq:S('chiq')||0,by,qol:S('qol'),yoz:S('yoz'),sold:S('sold'),farq:S('farq'),yozSpan:S('yozSpan'),start:S('start'),startDate:sd[0]||null,chiqSpan:S('chiqSpan')||0,expect:S('expect'),first:arr.some(d=>d.first)&&S('sold')==null,items:arr.flatMap(d=>d.items||[])}}
+  return {date,chiq:S('chiq')||0,by,qol:S('qol'),sold:S('sold'),start:S('start'),startDate:sd[0]||null,chiqSpan:S('chiqSpan')||0,expect:S('expect'),first:arr.some(d=>d.first)&&S('sold')==null,items:arr.flatMap(d=>d.items||[])}}
+// Kiritilayotgan (hali saqlanmagan) sonlar bilan sotilganini darhol hisoblash
+function soldNow(p,date,x){const d=dayInfoP(date,p),och=x.och??null,start=och??d.start,chiq=(och!=null?d.chiq:d.chiqSpan)+(x.chiq||0),qol=x.qol??d.qol;
+  return {start,chiq,qol,sold:start!=null&&qol!=null?start+chiq-qol:null}}
 function calc(p=curP){if(p!=='all')return calcP(p);
   const ps=PRODS(),cs=ps.map(calcP),dates=[...new Set(cs.flatMap(c=>Object.keys(c.days)))].sort();const days={};
   for(const dt of dates)days[dt]=mergeDays(dt,cs.map((c,i)=>dayInfoP(dt,ps[i],c)));
@@ -340,13 +346,11 @@ $('#gearBtn').onclick=()=>{location.hash='sozlama'};
 
 function verdict(d){
   if(d.sold==null){
-    if(d.first)return `<div class="verdict unk"><div class="ic">📦</div><div><b>Boshlang'ich qoldiq: ${fmt(d.qol)} ta</b><p>Ertadan boshlab sotilgan son hisoblanadi.</p></div></div>`;
+    if(d.first)return `<div class="verdict unk"><div class="ic">📦</div><div><b>Boshlang'ich qoldiq: ${fmt(d.qol)} ta</b><p>Sotilganini bugunoq bilish uchun <a href="#kirit">Kiritish</a> bo'limida <b style="display:inline;font-size:inherit">kechagi qoldiqni</b> ham yozing.</p></div></div>`;
     if(d.start==null)return `<div class="verdict unk"><div class="ic">📦</div><div><b>Avval qoldiqni kiriting</b><p>Ombordagi qoplarni sanab, "Kiritish → Qoldiq" ga yozing. Shundan keyin hisob boshlanadi.</p></div></div>`;
     return `<div class="verdict unk"><div class="ic">⏳</div><div><b>Kun oxirida qoldiqni kiriting</b><p>Omborda hozir <span class="n" data-v="${d.expect}">0</span> ta bo'lishi kerak. Sanab ko'ring.</p></div></div>`}
-  if(d.farq==null)return `<div class="verdict unk"><div class="ic">✍️</div><div><b>Sotildi: ${fmt(d.sold)} ta</b><p>Narigi dasturdagi sotuv sonini kiriting, solishtiraman.</p></div></div>`;
-  if(d.farq>0)return `<div class="verdict bad"><div class="ic">⚠️</div><div><b>${fmt(d.farq)} ta qop yozilmagan!</b><p>Haqiqatda ${fmt(d.sold)} ta sotilgan, narigi dasturda ${fmt(d.yozSpan)} ta yozilgan.</p></div></div>`;
-  if(d.farq<0)return `<div class="verdict bad"><div class="ic">❓</div><div><b>${fmt(-d.farq)} ta ortiqcha yozilgan</b><p>Narigi dasturda ${fmt(d.yozSpan)} ta, haqiqatda ${fmt(d.sold)} ta sotilgan. Qoldiq yoki chiqqan son xato kiritilgan bo'lishi mumkin.</p></div></div>`;
-  return `<div class="verdict good"><div class="ic">✅</div><div><b>Hammasi to'g'ri</b><p>Sotilgan ${fmt(d.sold)} ta, yozilgan ham ${fmt(d.yozSpan)} ta.</p></div></div>`}
+  if(d.sold<0)return `<div class="verdict bad"><div class="ic">⚠️</div><div><b>Sonlar to'g'ri kelmayapti</b><p>Qoldiq omborda bo'lishi mumkin bo'lganidan ${fmt(-d.sold)} ta ko'p. Chiqarilgan yoki qoldiq sonini tekshiring.</p></div></div>`;
+  return `<div class="verdict good"><div class="ic">✅</div><div><b>Sotildi: ${fmt(d.sold)} ta</b><p>Oldingi qoldiq + chiqarildi − hozirgi qoldiq.</p></div></div>`}
 
 function leader(ws){const arr=Object.entries(ws).sort((a,b)=>b[1].q-a[1].q);if(!arr.length)return '<p class="sub">Hali hech kim chiqarmagan.</p>';const mx=arr[0][1].q||1;
   return arr.map(([n,w],i)=>`<div class="lb"><div class="r">${i+1}</div><div><div class="n">${esc(n)}</div><div class="t"><i style="width:${w.q/mx*100}%;animation-delay:${i*.08}s"></i></div></div><div class="v"><span class="n" data-v="${w.q}">0</span> ta${w.pay?`<small><span class="n" data-v="${w.pay}">0</span> so'm</small>`:''}</div></div>`).join('')}
@@ -355,21 +359,21 @@ function vBugun(){
   const d=dayInfo(selDate),y=dayInfo(addDays(selDate,-1));const isT=selDate===today();
   const cmp=(a,b)=>b==null||a==null?'':`<span class="d ${a>=b?'up':'down'}">${isT?'kecha':'oldingi kun'} ${fmt(b)}</span>`;
   const ws=workerSum(selDate,selDate,curP),pay=Object.values(ws).reduce((a,w)=>a+w.pay,0);
-  const ptab=curP!=='all'?'':`<div class="panel rv"><h3>Mahsulotlar bo'yicha</h3><div class="ptab"><div class="ph"><span></span><span>Chiqdi</span><span>Qoldiq</span><span>Sotildi</span><span>Farq</span></div>${PRODS().map(p=>{const x=dayInfoP(selDate,p);return `<button class="pr" data-go="${esc(p)}"><span>${esc(p)}</span><span>${fmt(x.chiq)}</span><span>${x.qol!=null?fmt(x.qol):'—'}</span><span>${x.sold!=null?fmt(x.sold):'—'}</span><span class="${x.farq>0||x.farq<0?'down':x.farq===0?'up':''}">${x.farq==null?'—':x.farq===0?'✓':(x.farq>0?'−':'+')+fmt(Math.abs(x.farq))}</span></button>`}).join('')}</div></div>`;
+  const ptab=curP!=='all'?'':`<div class="panel rv"><h3>Mahsulotlar bo'yicha</h3><div class="ptab"><div class="ph"><span></span><span>Chiqdi</span><span>Qoldiq</span><span>Sotildi</span></div>${PRODS().map(p=>{const x=dayInfoP(selDate,p);return `<button class="pr" data-go="${esc(p)}"><span>${esc(p)}</span><span>${fmt(x.chiq)}</span><span>${x.qol!=null?fmt(x.qol):'—'}</span><span>${x.sold!=null?fmt(x.sold):'—'}</span></button>`}).join('')}</div></div>`;
   const span=d.startDate&&d.startDate!==addDays(d.date,-1)?` (${dname(d.startDate)}dan beri)`:'';
   return `<section class="hero pad"><div class="wrap">
   ${pchips(true,curP)}<div class="dnav"><button id="dPrev" aria-label="Oldingi kun">‹</button><strong>${dname(selDate)}</strong><button id="dNext" aria-label="Keyingi kun" ${isT?'disabled':''}>›</button></div>
-  <div class="h2c"><div><p class="k">Sotildi</p><div class="big">${d.sold!=null?`<span class="n" data-v="${d.sold}">0</span>`:'<span style="opacity:.3">—</span>'}</div><p class="k">${d.sold!=null?'qop':d.first?'ertadan hisoblanadi':d.start==null?'avval qoldiqni kiriting':'kun oxirida qoldiqni kiriting'}</p></div>
+  <div class="h2c"><div><p class="k">Sotildi</p><div class="big">${d.sold!=null?`<span class="n" data-v="${d.sold}">0</span>`:'<span style="opacity:.3">—</span>'}</div><p class="k">${d.sold!=null?'qop':d.first?'kechagi qoldiqni yozing':d.start==null?'avval qoldiqni kiriting':'kun oxirida qoldiqni kiriting'}</p></div>
   <div class="rq"><p class="k">Qoldiq</p><div class="big">${d.qol!=null?`<span class="n" data-v="${d.qol}">0</span>`:'<span style="opacity:.3">—</span>'}</div><p class="k">${d.qol!=null?'qop omborda':d.expect!=null?'bo\'lishi kerak: '+fmt(d.expect):'kiritilmagan'}</p></div></div>
   <p class="k" style="margin-top:6px">Chiqarildi: <b>${fmt(d.chiq)}</b> ta</p></div></section>
   <div class="pad"><div class="wrap">${verdict(d)}
   <div class="figs rv">
+   <div class="fig"><span>Oldingi qoldiq</span><b>${d.start!=null?`<span class="n" data-v="${d.start}">0</span>`:'—'}</b></div>
    <div class="fig"><span>Chiqarildi</span><b class="n" data-v="${d.chiq}">0</b>${cmp(d.chiq,y.chiq||null)}</div>
    <div class="fig"><span>Qoldiq</span><b>${d.qol!=null?`<span class="n" data-v="${d.qol}">0</span>`:'—'}</b>${cmp(d.qol,y.qol)}</div>
    <div class="fig"><span>Sotildi (hisob)</span><b>${d.sold!=null?`<span class="n" data-v="${d.sold}">0</span>`:'—'}</b>${cmp(d.sold,y.sold)}</div>
-   <div class="fig"><span>Narigi dasturda</span><b>${d.yoz!=null?`<span class="n" data-v="${d.yoz}">0</span>`:'—'}</b>${cmp(d.yoz,y.yoz)}</div>
   </div>
-  ${ptab}${d.start!=null?`<div class="eq rv"><div><span>Oldingi qoldiq${span}</span><b>${fmt(d.start)}</b></div><div><span>+ Chiqarildi</span><b>${fmt(d.chiqSpan)}</b></div><div><span>− Hozirgi qoldiq</span><b>${d.qol!=null?fmt(d.qol):'—'}</b></div><div class="res"><span>= Sotildi</span><b>${d.sold!=null?fmt(d.sold):'—'}</b></div>${d.yozSpan!=null?`<div><span>Narigi dasturda yozilgan</span><b>${fmt(d.yozSpan)}</b></div>`:''}</div>`:''}
+  ${ptab}${d.start!=null?`<div class="eq rv"><div><span>Oldingi qoldiq${span}</span><b>${fmt(d.start)}</b></div><div><span>+ Chiqarildi</span><b>${fmt(d.chiqSpan)}</b></div><div><span>− Hozirgi qoldiq</span><b>${d.qol!=null?fmt(d.qol):'—'}</b></div><div class="res"><span>= Sotildi</span><b>${d.sold!=null?fmt(d.sold):'—'}</b></div></div>`:''}
   <div class="panel rv"><h3>👷 Kim nechta chiqardi</h3>${leader(ws)}${narx()?`<p class="sub" style="margin-top:8px">Jami ish haqi: <b>${fmt(pay)} so'm</b></p>`:'<p class="sub">Ish haqini ko\'rish uchun ⚙️ Sozlamada 1 dona narxini yozing.</p>'}</div>
   <button class="primary wide" style="margin-top:16px" onclick="location.hash='kirit'">＋ Kiritish</button>
   </div></div>`}
@@ -379,8 +383,12 @@ let kDate=today(),act=new Set(),wq={},extraW=[];
 const knownW=()=>[...new Set([...(settings.workers||[]),...live().filter(r=>r.t==='chiq'&&r.date>=addDays(today(),-30)).map(r=>r.name),...extraW])];
 // Kiritish: chiqardi + qoldiq + sotuv bitta sahifada, har mahsulot uchun qoralama saqlanadi, bitta "Saqlash"
 let drafts={},cur=null,kMsgT=null;
-function loadDraft(p){cur=drafts[p]||(drafts[p]={act:new Set(),wq:{},qol:'',yoz:'',tot:''});act=cur.act;wq=cur.wq}
-const hasDraft=p=>{const d=drafts[p];return !!d&&([...d.act].some(w=>d.wq[w]>0)||d.qol!==''||d.yoz!==''||(!d.act.size&&d.tot!==''))};
+function loadDraft(p){cur=drafts[p]||(drafts[p]={act:new Set(),wq:{},qol:'',och:'',tot:''});act=cur.act;wq=cur.wq}
+const hasDraft=p=>{const d=drafts[p];return !!d&&([...d.act].some(w=>d.wq[w]>0)||d.qol!==''||d.och!==''||(!d.act.size&&d.tot!==''))};
+const draftChiq=d=>d.act.size?[...d.act].reduce((t,w)=>t+(d.wq[w]||0),0):+d.tot||0;
+function soldBox(){const no=dayInfoP(kDate,kP).start==null,v=x=>x===''?null:+x||0,x=soldNow(kP,kDate,{chiq:draftChiq(cur),qol:v(cur.qol),och:no?v(cur.och):null});
+  if(x.sold==null)return `<b class="mute">—</b><p>${x.start==null?(x.qol==null?'Kechagi va hozirgi qoldiqni yozing, sotilgani shu yerda chiqadi.':'Yuqorida kechagi qoldiqni ham yozing, shunda sotilgani chiqadi.'):`Qoldiqni yozing. Hech narsa sotilmagan bo'lsa, omborda ${fmt(x.start+x.chiq)} ta bo'ladi.`}</p>`;
+  return `<b class="${x.sold<0?'down':''}">${fmt(x.sold)} ta</b><p>Oldingi qoldiq ${fmt(x.start)} + chiqarildi ${fmt(x.chiq)} − qoldiq ${fmt(x.qol)}</p>${x.sold<0?'<p class="down">⚠️ Qoldiq ko\'p chiqdi. Sonlarni tekshiring.</p>':''}`}
 function vKirit(){
   if(kP)loadDraft(kP);
   const done=kP?workerSum(kDate,kDate,kP):{},di=kP?dayInfoP(kDate,kP):null;const tot=kP?[...act].reduce((t,w)=>t+(wq[w]||0),0):0;
@@ -392,14 +400,15 @@ function vKirit(){
    ${act.size?`<div class="totbox"><span>Chiqarildi (jami)</span><b id="wTot">${fmt(tot)}</b></div>`:`<div class="totbox"><span>Chiqarildi (jami)</span><input id="totIn" type="number" inputmode="numeric" placeholder="0" value="${cur.tot}" aria-label="Chiqarildi jami"></div><p class="sub">Jamini shu yerga yozsangiz bo'ladi. Ishchilar bo'yicha yozish uchun pastdagi tugmani bosing (shunda jami o'zi hisoblanadi).</p>`}
    <div id="wrows">${[...act].map(w=>`<div class="wrow"><div class="nm">${esc(w)}${done[w]?`<small>bu kun saqlangan: ${fmt(done[w].q)} ta</small>`:''}</div><button data-dec="${esc(w)}">−</button><input data-q="${esc(w)}" type="number" inputmode="numeric" placeholder="0" value="${wq[w]||''}"><button data-inc="${esc(w)}">＋</button><button class="x" data-rm="${esc(w)}" aria-label="Olib tashlash">✕</button></div>`).join('')}</div>
    <button class="yel wide" id="pickW" style="margin-top:12px">👷 Ishchini tanlash</button></div>
+  ${di.start==null?`<div class="sec"><h3>📦 Kechagi qoldiq</h3><p class="sub">Faqat birinchi marta: ${dname(kDate)} ish boshlanishidan oldin omborda nechta qop bor edi?</p>
+   <input class="bign" id="ochIn" type="number" inputmode="numeric" placeholder="—" value="${cur.och}" aria-label="Kechagi qoldiq"></div>`:''}
   <div class="sec"><h3>📦 2. Qoldiq</h3><p class="sub">Kun oxirida ombordagi qoplarni sanab yozing.${di&&di.qol!=null?` Bu kun saqlangan: <b>${fmt(di.qol)}</b>`:''}</p>
    <input class="bign" id="qolIn" type="number" inputmode="numeric" placeholder="—" value="${cur.qol}"></div>
-  <div class="sec"><h3>🧾 3. Sotuv (narigi dasturda)</h3><p class="sub">Shu kun narigi dasturda yozilgan jami sotuv.${di&&di.yoz!=null?` Bu kun saqlangan: <b>${fmt(di.yoz)}</b>`:''}</p>
-   <input class="bign" id="yozIn" type="number" inputmode="numeric" placeholder="—" value="${cur.yoz}"></div>
+  <div class="sec soldsec"><h3>💰 Sotildi (o'zi hisoblaydi)</h3><div id="soldBox" aria-live="polite">${soldBox()}</div></div>
   <p class="sub">Bo'sh qoldirilgan joy saqlanmaydi. Boshqa mahsulotga o'tsangiz, yozganlaringiz turadi.</p>`}
   <button class="primary wide" id="kSave" style="margin-top:12px">💾 Hammasini saqlash</button>
   <p class="msg ${kMsgT&&kMsgT.ok?'ok':'bad'}" id="kMsg">${kMsgT?esc(kMsgT.t):''}</p>
-  <div class="voice"><h3>🎤 Ovoz yoki matndan</h3><p class="sub">Masalan: "Ekonom: Ali 120, Vali 95, qoldiq 340, sotuv 410. Nalivnoy pol: Ali 50. Granit kley: Vali 30". Mahsulot nomini aytmasangiz, yuqorida tanlangani olinadi. Ruscha gapirsangiz aniqroq taniydi.</p>
+  <div class="voice"><h3>🎤 Ovoz yoki matndan</h3><p class="sub">Masalan: "Ekonom: Ali 120, Vali 95, qoldiq 340. Naval 40 kg: Ali 50, kechagi qoldiq 200, qoldiq 180". Nechta sotilgani o'zi chiqadi. Mahsulot nomini aytmasangiz, yuqorida tanlangani olinadi. Ruscha gapirsangiz aniqroq taniydi.</p>
   <div class="row"><textarea id="vTxt" placeholder="Ali 120, Vali 95, qoldiq 340"></textarea><button class="mic" id="micBtn" aria-label="Gapirish">🎤</button></div>
   <ul class="prev" id="vPrev"></ul><button class="yel wide" id="vSave" style="margin-top:10px" hidden>Hammasini saqlash</button></div>
   </div></div>`}
@@ -423,27 +432,24 @@ function vIshchi(){
   </div></div>`}
 
 function chart(days){
-  const W=640,H=240,P=28,n=days.length,gw=(W-P)/n,bw=Math.max(3,gw/4);
-  const mx=Math.max(1,...days.flatMap(d=>[d.chiq,d.sold||0,d.yoz||0]));const y=v=>H-24-(v/mx)*(H-44);
+  const W=640,H=240,P=28,n=days.length,gw=(W-P)/n,bw=Math.max(3,gw/3);
+  const mx=Math.max(1,...days.flatMap(d=>[d.chiq,d.sold||0]));const y=v=>H-24-(v/mx)*(H-44);
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kunlik diagramma">`;
   for(let k=0;k<=2;k++){const v=mx*k/2;s+=`<line x1="${P}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--con)"/><text x="0" y="${y(v)+4}">${v>=1000?Math.round(v/100)/10+'k':Math.round(v)}</text>`}
-  days.forEach((d,i)=>{const x=P+i*gw+gw/2-bw*1.5;
-    [[d.chiq,'var(--c2)'],[d.sold,'var(--c1)'],[d.yoz,'var(--c3)']].forEach(([v,c],j)=>{if(v!=null&&v>0)s+=`<rect class="bar" style="animation-delay:${i*.03}s" x="${x+j*bw}" y="${y(v)}" width="${bw-1}" height="${H-24-y(v)}" rx="2" fill="${c}"><title>${dname(d.date)}: ${fmt(v)}</title></rect>`});
-    if(d.farq)s+=`<circle cx="${x+bw*1.5}" cy="${y(Math.max(d.chiq,d.sold||0,d.yoz||0))-8}" r="5" fill="var(--bad)"/>`;
-    if(n<=14||i%3===0)s+=`<text x="${x+bw*1.5}" y="${H-6}" text-anchor="middle">${+d.date.slice(8)}</text>`});
+  days.forEach((d,i)=>{const x=P+i*gw+gw/2-bw;
+    [[d.chiq,'var(--c2)'],[d.sold,'var(--c1)']].forEach(([v,c],j)=>{if(v!=null&&v>0)s+=`<rect class="bar" style="animation-delay:${i*.03}s" x="${x+j*bw}" y="${y(v)}" width="${bw-1}" height="${H-24-y(v)}" rx="2" fill="${c}"><title>${dname(d.date)}: ${fmt(v)}</title></rect>`});
+    if(n<=14||i%3===0)s+=`<text x="${x+bw}" y="${H-6}" text-anchor="middle">${+d.date.slice(8)}</text>`});
   return s+'</svg>'}
 function vTahlil(){
   const c=calc(),N=period==='oy'?30:period==='hafta'?14:7;const days=[];
-  for(let i=N-1;i>=0;i--){const dt=addDays(today(),-i);days.push(c.days[dt]||{date:dt,chiq:0,yoz:null,sold:null})}
-  const half=x=>x.reduce((a,d)=>({chiq:a.chiq+d.chiq,sold:a.sold+(d.sold||0),farq:a.farq+(d.farq>0?d.farq:0)}),{chiq:0,sold:0,farq:0});
+  for(let i=N-1;i>=0;i--){const dt=addDays(today(),-i);days.push(c.days[dt]||{date:dt,chiq:0,sold:null})}
+  const half=x=>x.reduce((a,d)=>({chiq:a.chiq+d.chiq,sold:a.sold+(d.sold||0)}),{chiq:0,sold:0});
   const h=Math.floor(N/2),A=half(days.slice(0,N-h)),B=half(days.slice(N-h));
-  const allF=c.list.filter(d=>d.farq>0),totF=allF.reduce((s,d)=>s+d.farq,0);
-  const line=(nm,a,b,inv)=>`<p>${nm}: o'tgan ${N-h} kunda <b>${fmt(a)}</b> edi, oxirgi ${h} kunda <b>${fmt(b)}</b> ${b>a?`<span class="${inv?'down':'up'}">▲ ${fmt(b-a)}</span>`:b<a?`<span class="${inv?'up':'down'}">▼ ${fmt(a-b)}</span>`:''}</p>`;
+  const line=(nm,a,b)=>`<p>${nm}: o'tgan ${N-h} kunda <b>${fmt(a)}</b> edi, oxirgi ${h} kunda <b>${fmt(b)}</b> ${b>a?`<span class="up">▲ ${fmt(b-a)}</span>`:b<a?`<span class="down">▼ ${fmt(a-b)}</span>`:''}</p>`;
   return `<div class="pad"><div class="wrap"><h2>Tahlil</h2>${pchips(true,curP)}
   <div class="seg" id="pseg">${[['bugun','7 kun'],['hafta','14 kun'],['oy','30 kun']].map(([p,t])=>`<button data-p="${p}" aria-pressed="${p===period}">${t}</button>`).join('')}</div>
-  <div class="panel rv"><h3>Kunlar bo'yicha</h3><div class="legend"><span><i style="background:var(--c2)"></i>Chiqarildi</span><span><i style="background:var(--c1)"></i>Sotildi (hisob)</span><span><i style="background:var(--c3)"></i>Narigi dasturda</span><span><i style="background:var(--bad);border-radius:50%"></i>Farq bor</span></div><div class="chart">${chart(days)}</div></div>
-  <div class="say rv">${line('Chiqarildi',A.chiq,B.chiq)}${line('Sotildi',A.sold,B.sold)}${line('Yozilmagan qoplar',A.farq,B.farq,1)}</div>
-  <div class="panel rv"><h3>⚠️ Farq chiqqan kunlar</h3>${allF.length?`<p class="sub">Jami <b style="color:var(--bad)">${fmt(totF)}</b> ta qop narigi dasturga yozilmagan.</p>`+allF.slice(-10).reverse().map(d=>`<div class="it"><span>${dname(d.date)}</span><b style="color:var(--bad)">${fmt(d.farq)} ta</b></div>`).join(''):'<p class="sub">Hozircha farq yo\'q 👍</p>'}</div>
+  <div class="panel rv"><h3>Kunlar bo'yicha</h3><div class="legend"><span><i style="background:var(--c2)"></i>Chiqarildi</span><span><i style="background:var(--c1)"></i>Sotildi (hisob)</span></div><div class="chart">${chart(days)}</div></div>
+  <div class="say rv">${line('Chiqarildi',A.chiq,B.chiq)}${line('Sotildi',A.sold,B.sold)}</div>
   </div></div>`}
 
 // Hisobot: tepada oylik (har mahsulot qancha sotilgan), pastda kunma-kun jadval
@@ -452,27 +458,27 @@ function vHisobot(){
   const ps=PRODS(),cs=ps.map(calcP),[y,mo]=hMonth.split('-').map(Number),last=new Date(y,mo,0).getDate(),t=today();
   const days=[];for(let d=1;d<=last;d++){const ds=hMonth+'-'+String(d).padStart(2,'0');if(ds>t)break;days.push(ds)}
   const cell=(c,ds)=>c.days[ds]||null;
-  const sum=(c,k,pos)=>days.reduce((a,ds)=>{const x=cell(c,ds);const v=x?x[k]:null;return v==null?a:a+(pos?Math.max(0,v):v)},0);
-  const M=ps.map((p,i)=>({p,chiq:sum(cs[i],'chiq'),sold:sum(cs[i],'sold'),yoz:sum(cs[i],'yoz'),farq:sum(cs[i],'farq',1),has:days.some(ds=>cell(cs[i],ds)&&cell(cs[i],ds).sold!=null)}));
-  const T=M.reduce((a,x)=>({chiq:a.chiq+x.chiq,sold:a.sold+x.sold,yoz:a.yoz+x.yoz,farq:a.farq+x.farq}),{chiq:0,sold:0,yoz:0,farq:0});
+  const sum=(c,k)=>days.reduce((a,ds)=>{const x=cell(c,ds);const v=x?x[k]:null;return v==null?a:a+v},0);
+  const M=ps.map((p,i)=>({p,chiq:sum(cs[i],'chiq'),sold:sum(cs[i],'sold'),has:days.some(ds=>cell(cs[i],ds)&&cell(cs[i],ds).sold!=null)}));
+  const T=M.reduce((a,x)=>({chiq:a.chiq+x.chiq,sold:a.sold+x.sold}),{chiq:0,sold:0});
   const isCur=hMonth===t.slice(0,7);
   return `<div class="pad"><div class="wrap"><h2>Hisobot</h2>
   <div class="dnav mnav"><button id="mPrev" aria-label="Oldingi oy">‹</button><strong>${OY[mo-1][0].toUpperCase()+OY[mo-1].slice(1)} ${y}</strong><button id="mNext" aria-label="Keyingi oy" ${isCur?'disabled':''}>›</button></div>
   <div class="panel rv"><h3>📅 Oylik hisobot</h3>
-   <div class="htab"><div class="hh"><span>Mahsulot</span><span>Chiqdi</span><span>Sotildi</span><span>Yozilgan</span><span>Farq</span></div>
-   ${M.map(x=>`<div class="hr"><span>${esc(x.p)}</span><span>${fmt(x.chiq)}</span><span><b>${x.has?fmt(x.sold):'—'}</b></span><span>${x.yoz?fmt(x.yoz):'—'}</span><span class="${x.farq?'down':''}">${x.farq?'−'+fmt(x.farq):'—'}</span></div>`).join('')}
-   <div class="hr tot"><span>Jami</span><span>${fmt(T.chiq)}</span><span><b>${fmt(T.sold)}</b></span><span>${T.yoz?fmt(T.yoz):'—'}</span><span class="${T.farq?'down':''}">${T.farq?'−'+fmt(T.farq):'—'}</span></div></div>
-   <p class="sub" style="margin-top:8px">Sotildi = oldingi qoldiq + chiqdi − qoldiq. Farq = narigi dasturga yozilmagan qoplar.</p></div>
-  <div class="panel rv"><h3>📋 Kunlik hisobot (sotildi)</h3><div class="dscroll"><table class="dt"><thead><tr><th>Sana</th>${ps.map(p=>`<th>${esc(p)}</th>`).join('')}<th>Jami</th></tr></thead><tbody>
-   ${days.filter(ds=>cs.some(c=>c.days[ds])).map(ds=>{let tot=0,any=false,bad=false;const tds=cs.map(c=>{const x=cell(c,ds);if(x&&x.sold!=null){tot+=x.sold;any=true;if(x.farq)bad=true;return `<td class="${x.farq?'down':''}" title="${x.farq?'farq '+fmt(x.farq):''}">${fmt(x.sold)}${x.farq?'<i>!</i>':''}</td>`}return `<td class="mute">${x&&x.chiq?'<small>+'+fmt(x.chiq)+'</small>':'—'}</td>`}).join('');
-     return `<tr class="${bad?'bad':''}"><td>${+ds.slice(8)} ${OY[mo-1].slice(0,3)}</td>${tds}<td><b>${any?fmt(tot):'—'}</b></td></tr>`}).join('')}
-   </tbody></table>${days.some(ds=>cs.some(c=>c.days[ds]))?'':'<p class="sub">Bu oyda hali yozuv yo\'q.</p>'}</div><p class="sub" style="margin-top:8px">"—" = shu kuni qoldiq kiritilmagan. Kichik "+son" = chiqarilgan, lekin hali sotilgan hisoblanmagan. Qizil = farq bor.</p></div>
+   <div class="htab"><div class="hh"><span>Mahsulot</span><span>Chiqdi</span><span>Sotildi</span></div>
+   ${M.map(x=>`<div class="hr"><span>${esc(x.p)}</span><span>${fmt(x.chiq)}</span><span><b>${x.has?fmt(x.sold):'—'}</b></span></div>`).join('')}
+   <div class="hr tot"><span>Jami</span><span>${fmt(T.chiq)}</span><span><b>${fmt(T.sold)}</b></span></div></div>
+   <p class="sub" style="margin-top:8px">Sotildi = oldingi qoldiq + chiqdi − qoldiq.</p></div>
+  <div class="panel rv"><h3>📋 Kunlik hisobot (sotildi)</h3><div class="dscroll"><table class="dt"><thead><tr><th>Sana</th><th>Jami</th>${ps.map(p=>`<th>${esc(p)}</th>`).join('')}</tr></thead><tbody>
+   ${days.filter(ds=>cs.some(c=>c.days[ds])).map(ds=>{let tot=0,any=false,bad=false;const tds=cs.map(c=>{const x=cell(c,ds);if(x&&x.sold!=null){tot+=x.sold;any=true;if(x.sold<0)bad=true;return `<td class="${x.sold<0?'down':''}">${fmt(x.sold)}</td>`}return `<td class="mute">${x&&x.chiq?'<small>+'+fmt(x.chiq)+'</small>':'—'}</td>`}).join('');
+     return `<tr class="${bad?'bad':''}"><td>${+ds.slice(8)} ${OY[mo-1].slice(0,3)}</td><td><b>${any?fmt(tot):'—'}</b></td>${tds}</tr>`}).join('')}
+   </tbody></table>${days.some(ds=>cs.some(c=>c.days[ds]))?'':'<p class="sub">Bu oyda hali yozuv yo\'q.</p>'}</div><p class="sub" style="margin-top:8px">Hamma turni ko'rish uchun jadvalni chapga suring. "—" = shu kuni qoldiq kiritilmagan. Kichik "+son" = chiqarilgan, lekin hali sotilgan hisoblanmagan. Qizil = sonlar to'g'ri kelmagan, tekshiring.</p></div>
   </div></div>`}
 function vTarix(){
   const c=calc();const list=c.list.slice().reverse().slice(0,60);
-  const lbl={chiq:'🏭',qol:'📦 Qoldiq',yoz:'🧾 Sotuv'};
-  return `<div class="pad"><div class="wrap"><h2>Tarix</h2>${pchips(true,curP)}${list.map(d=>`<div class="day rv"><div class="h"><span>${dname(d.date)}</span>${d.farq!=null?`<span class="f ${d.farq?'bad':'good'}">${d.farq?(d.farq>0?'−'+fmt(d.farq)+' yozilmagan':'+'+fmt(-d.farq)+' ortiq'):'✓ to\'g\'ri'}</span>`:d.sold!=null?`<span class="f">sotildi ${fmt(d.sold)}</span>`:''}</div>
-  <p class="sub">Chiqdi ${fmt(d.chiq)} · Qoldiq ${d.qol!=null?fmt(d.qol):'—'} · Sotildi ${d.sold!=null?fmt(d.sold):'—'} · Yozilgan ${d.yoz!=null?fmt(d.yoz):'—'}</p>
+  const lbl={chiq:'🏭',qol:'📦 Qoldiq'};
+  return `<div class="pad"><div class="wrap"><h2>Tarix</h2>${pchips(true,curP)}${list.map(d=>`<div class="day rv"><div class="h"><span>${dname(d.date)}</span>${d.sold!=null?`<span class="f">sotildi ${fmt(d.sold)}</span>`:''}</div>
+  <p class="sub">Chiqdi ${fmt(d.chiq)} · Qoldiq ${d.qol!=null?fmt(d.qol):'—'} · Sotildi ${d.sold!=null?fmt(d.sold):'—'}</p>
   ${d.items.sort((a,b)=>(b.at||0)-(a.at||0)).map(r=>`<div class="it"><span>${lbl[r.t]} ${r.t==='chiq'?(r.name?esc(r.name):'<i class="mute">jami</i>'):''} <b>${fmt(r.qty)}</b> <small class="mute">${esc(pshort(pOf(r)))}</small></span><button data-del="${esc(r.id)}">O'chirish</button></div>`).join('')}</div>`).join('')||'<p class="sub">Hali yozuv yo\'q.</p>'}</div></div>`}
 
 function vSozlama(){
@@ -480,7 +486,7 @@ function vSozlama(){
   <p class="sub" style="margin-top:10px">Seh kodi (ishchilar shu kod bilan kiradi):</p><div class="codebox">${esc(shop)}</div>${codeActs(shop)}
   ${isOwner?`<h3 style="margin-top:18px">💰 Ishchiga 1 qop uchun to'lov</h3><label for="sNarx1">Hamma mahsulot uchun (so'm)</label><input id="sNarx1" type="number" inputmode="numeric" placeholder="masalan 500" value="${+settings.narx||''}">
   <details style="margin-top:10px"><summary style="font-weight:700;min-height:44px">Mahsulotga qarab boshqa narx (ixtiyoriy)</summary><p class="sub">Bo'sh qoldirsangiz, yuqoridagi narx olinadi.</p>${PRODS().map(p=>`<label>${esc(p)}</label><input data-np="${esc(p)}" type="number" inputmode="numeric" placeholder="${+settings.narx||''}" value="${+((settings.narxP||{})[p])||''}">`).join('')}</details>
-  <label for="sP">Mahsulotlar (har biri yangi qatorda)</label><textarea id="sP" rows="6">${esc(PRODS().join('\n'))}</textarea>
+  <label for="sP">Mahsulotlar (har biri yangi qatorda)</label><textarea id="sP" rows="7">${esc(PRODS().join('\n'))}</textarea>
   <p class="sub" style="margin-top:12px">Ishchilarni <a href="#royxat">📋 Ishchilar ro'yxati</a> bo'limida qo'shasiz.</p>
   <button class="primary wide" id="sSave" style="margin-top:14px">Saqlash</button>
   <label for="sPin">Yangi PIN (almashtirish uchun)</label><input id="sPin" type="password" inputmode="numeric"><button class="wide" id="sPinBtn" style="margin-top:8px">PIN'ni almashtirish</button>`
@@ -498,16 +504,17 @@ const bind={
     $('#kDate').onchange=e=>{kDate=e.target.value||today();render()};
     const msg=(t,ok)=>{const m=$('#kMsg');m.className='msg '+(ok?'ok':'bad');m.textContent=t};
     if(kP){
-      const tot=()=>{if($('#wTot'))$('#wTot').textContent=fmt([...act].reduce((t,w)=>t+(wq[w]||0),0))};
+      const sb=()=>{$('#soldBox').innerHTML=soldBox()};
+      const tot=()=>{if($('#wTot'))$('#wTot').textContent=fmt(draftChiq(cur));sb()};
       $('#pickW').onclick=()=>pickSheet();
       document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{act.delete(b.dataset.rm);delete wq[b.dataset.rm];render()});
       document.querySelectorAll('[data-q]').forEach(i=>i.oninput=()=>{wq[i.dataset.q]=Math.max(0,+i.value||0);tot()});
       const step=(w,d)=>{wq[w]=Math.max(0,(wq[w]||0)+d);document.querySelector(`[data-q="${CSS.escape(w)}"]`).value=wq[w]||'';tot()};
       document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>step(b.dataset.dec,-1));
       document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>step(b.dataset.inc,1));
-      if($('#totIn'))$('#totIn').oninput=e=>{cur.tot=e.target.value.trim()};
-      $('#qolIn').oninput=e=>{cur.qol=e.target.value.trim()};
-      $('#yozIn').oninput=e=>{cur.yoz=e.target.value.trim()};
+      if($('#totIn'))$('#totIn').oninput=e=>{cur.tot=e.target.value.trim();sb()};
+      $('#qolIn').oninput=e=>{cur.qol=e.target.value.trim();sb()};
+      if($('#ochIn'))$('#ochIn').oninput=e=>{cur.och=e.target.value.trim();sb()};
     }
     $('#kSave').onclick=()=>{
       const ps=PRODS().filter(hasDraft);if(!ps.length){msg('Hech narsa yozilmagan.');return}
@@ -519,13 +526,15 @@ const bind={
         else if(d.tot!==''&&+d.tot>0){save({t:'chiq',p,date:kDate,qty:+d.tot,name:''},1);parts.push('chiqdi '+fmt(+d.tot))}
         else warn.push(p+': chiqarilgan saqlanmadi (yozilmagan)');
         if(d.qol!==''){save({t:'qol',p,date:kDate,qty:+d.qol||0},1);parts.push('qoldiq '+fmt(+d.qol||0))}
-        if(d.yoz!==''){save({t:'yoz',p,date:kDate,qty:+d.yoz||0},1);parts.push('sotuv '+fmt(+d.yoz||0))}
+        if(d.och!==''&&dayInfoP(kDate,p).start==null){save({t:'qol',p,date:addDays(kDate,-1),qty:+d.och||0},1);parts.push('kechagi qoldiq '+fmt(+d.och||0))}
+        const sl=dayInfoP(kDate,p).sold;if(sl!=null)parts.push('SOTILDI '+fmt(sl)+' ta');
         lines.push(p+': '+parts.join(', '))}
       drafts={};curP=ps.length===1?ps[0]:'all';celebrate();
       render();kMsgT={t:'✓ Saqlandi. '+lines.join('; ')+(warn.length?'. ⚠️ '+warn.join('; '):''),ok:1};const m=$('#kMsg');m.className='msg ok';m.textContent=kMsgT.t};
     $('#vTxt').oninput=()=>showParse();
     $('#micBtn').onclick=listen;
-    $('#vSave').onclick=()=>{const p=parse($('#vTxt').value);if(p.some(x=>!x.p)){toast('Mahsulotni tanlang yoki ayting');return}p.forEach(x=>{const {ok,...y}=x;save({...y,date:kDate})});$('#vTxt').value='';showParse();toast(p.length+' ta yozuv saqlandi')};
+    $('#vSave').onclick=()=>{const p=parse($('#vTxt').value);if(p.some(x=>!x.p)){toast('Mahsulotni tanlang yoki ayting');return}p.forEach(x=>{const {ok,...y}=x;save(y.t==='och'?{...y,t:'qol',date:addDays(kDate,-1)}:{...y,date:kDate},1)});celebrate();render();
+      const t='✓ '+p.length+' ta yozuv saqlandi. '+[...new Set(p.map(x=>x.p))].map(q=>{const sl=dayInfoP(kDate,q).sold;return q+(sl!=null?': SOTILDI '+fmt(sl)+' ta':': sotilgani hali hisoblanmadi')}).join('; ');const m=$('#kMsg');m.className='msg ok';m.textContent=t;toast('Saqlandi')};
   },
   royxat(){if(!isOwner)return;const add=()=>{const n=$('#nW').value.trim();if(!n)return;const ws=settings.workers||[];if(ws.some(w=>w.toLowerCase()===n.toLowerCase())){$('#rMsg').className='msg bad';$('#rMsg').textContent='Bu ism bor.';return}celebrate();saveWorkers([...ws,n])};
     $('#addW2').onclick=add;$('#nW').onkeydown=e=>{if(e.key==='Enter')add()};
@@ -540,7 +549,7 @@ const bind={
     const m=$('#sMsg');
     if(isOwner){
       $('#sSave').onclick=async()=>{const ws=settings.workers||[];
-        try{await withT(db.doc('settings/main').set({...settings,narx:+$('#sNarx1').value||0,narxP:Object.fromEntries([...document.querySelectorAll('[data-np]')].map(i=>[i.dataset.np,+i.value||0])),products:[...new Set($('#sP').value.split('\n').map(s=>s.trim()).filter(Boolean))],workers:ws}));m.className='msg ok';m.textContent='Saqlandi';celebrate()}catch(e){m.className='msg bad';m.textContent='Saqlanmadi. Internetni tekshiring.'}};
+        try{await withT(db.doc('settings/main').set({...settings,narx:+$('#sNarx1').value||0,narxP:Object.fromEntries([...document.querySelectorAll('[data-np]')].map(i=>[i.dataset.np,+i.value||0])),pv:PV,products:[...new Set($('#sP').value.split('\n').map(s=>s.trim()).filter(Boolean))],workers:ws}));m.className='msg ok';m.textContent='Saqlandi';celebrate()}catch(e){m.className='msg bad';m.textContent='Saqlanmadi. Internetni tekshiring.'}};
       $('#sPinBtn').onclick=async()=>{const p=$('#sPin').value.trim();if(p.length<4){m.className='msg bad';m.textContent='PIN kamida 4 raqam.';return}
         try{await withT(db.setPin(p));m.className='msg ok';m.textContent='PIN almashtirildi.'}catch(e){m.className='msg bad';m.textContent='Bo\'lmadi.'}};
     }else $('#oBtn').onclick=async()=>{const p=$('#oPin').value.trim();try{await withT(db.claim(p));isOwner=true;toast('Ega rejimi yoqildi');render()}catch(e){m.className='msg bad';m.textContent='PIN noto\'g\'ri.'}};
@@ -571,7 +580,7 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 /* Saqlash: internet bo'lmasa ham telefonda turadi va keyin o'zi yuboriladi (Firestore navbati). */
 let pend=0;function pendShow(){const l=$('#live');if(!l)return;const sp=l.querySelector('span');if(pend>0){l.classList.add('off');sp.textContent='⏳ '+pend+' yuborilmoqda'}else{l.classList.toggle('off',!online);sp.textContent=online?'Jonli':'Oflayn'}}
 function save(r,quiet){const id=rid();
-  if(r.t==='qol'||r.t==='yoz')for(const o of live())if(o.t===r.t&&o.date===r.date&&pOf(o)===r.p){const {id:oid,...od}=o;o.deleted=true;if(oid&&!oid.startsWith('tmp'))db.doc('reports/'+oid).set({...od,deleted:true}).catch(()=>{})}
+  if(r.t==='qol')for(const o of live())if(o.t===r.t&&o.date===r.date&&pOf(o)===r.p){const {id:oid,...od}=o;o.deleted=true;if(oid&&!oid.startsWith('tmp'))db.doc('reports/'+oid).set({...od,deleted:true}).catch(()=>{})}
   pend++;pendShow();const doc={...r,qty:+r.qty||0,at:Date.now(),by:db.uid,ts:db.serverTs()};
   all.push({...doc,id,ts:null});db.doc('reports/'+id).set(doc).then(()=>{pend--;pendShow()}).catch(()=>{pend--;pendShow();toast('Saqlanmadi, qayta urinib ko\'ring')});if(!quiet)celebrate();if(view!=='kirit')render()}
 
@@ -583,21 +592,22 @@ function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
 function matchW(name){const k=key(name);let best=null,bd=99;for(const w of settings.workers||[]){const kw=key(w);const dd=kw.startsWith(k)||k.startsWith(kw)?Math.abs(kw.length-k.length)*.5:lev(k,kw);if(dd<bd){bd=dd;best=w}}
   return best&&bd<=Math.max(2,k.length/3)?{name:best,ok:true}:{name:name.charAt(0).toUpperCase()+name.slice(1),ok:false}}
-const QOL=/^(qoldi|qolgan|qoldiq|ostat|остат|осталос|qoldik)/,YOZ=/^(sotuv|sotil|sotdi|prodan|продан|продаж|prodaj|yozil|savdo)/,SKIP=/^(ta|dona|shtuk|штук|штуки|qop|мешк|meshk|chiqardi|chiqar|сделал|qildi|i|va|и|bugun|сегодня|kun|eto|это|vsego|всего|pol|kley|kafel)$/;
+const QOL=/^(qoldi|qolgan|qoldiq|ostat|остат|осталос|qoldik)/,YOZ=/^(sotuv|sotil|sotdi|prodan|продан|продаж|prodaj|yozil|savdo)/,SKIP=/^(ta|dona|shtuk|штук|штуки|qop|мешк|meshk|chiqardi|chiqar|сделал|qildi|i|va|и|bugun|сегодня|kun|eto|это|vsego|всего|pol|kley|kafel|kg|kilo|kilogramm?|kilogrammov|kilogrammoviy)$/,OCH=/^(kecha|vchera|oldingi|boshlan)/;
 const RUNUM={один:1,два:2,три:3,четыре:4,пять:5,шесть:6,семь:7,восемь:8,девять:9,десять:10};
-const PKW=[[/^(ekonom|эконом|ekanom|econom)/,'EKONOM'],[/^(oddiy|обычн|oddi|одди|prost|прост)/,'ODDIY'],[/^(usil|усил|ucil|useel)/,'USILENNIY'],[/^(naliv|налив|naval|навал)/,'NALIVNOY POL'],[/^(granit|гранит)/,'GRANIT KLEY']];
+const PKW=[[/^(ekonom|эконом|ekanom|econom)/,'EKONOM'],[/^(oddiy|обычн|oddi|одди|prost|прост)/,'ODDIY'],[/^(usil|усил|ucil|useel)/,'USILENNIY'],[/^(naliv|налив)/,'NALIVNOY POL'],[/^(naval|навал)/,'NAVAL 40 KG'],[/^(granit|гранит)/,'GRANIT KLEY']];
 function prodKw(w){const lw=w.toLowerCase();for(const [re,k] of PKW)if(re.test(lw)||re.test(lat(lw))){const ps=PRODS();return ps.find(p=>p===k)||ps.find(p=>key(p).includes(key(k)))}return null}
 function parse(txt){const out=[];let buf=[],cp=kP;
-  for(let w of txt.replace(/(\d)\s+(?=\d{3}\b)/g,'$1').split(/[\s,;.:!?—-]+/)){if(!w)continue;const lw=w.toLowerCase();const pk=prodKw(w);if(pk){cp=pk;continue}
+  for(let w of txt.replace(/(?:naval|навал)[a-zа-яё]*\s+(?:pol|пол)(?![a-zа-яё])/gi,'nalivnoy pol').replace(/((?:naval|навал)[a-zа-яё]*)[\s-]*(?:40|сорок|qirq)(?!\d)/gi,'$1 ').replace(/(\d)\s+(?=\d{3}\b)/g,'$1').split(/[\s,;.:!?—-]+/)){if(!w)continue;const lw=w.toLowerCase();const pk=prodKw(w);if(pk){cp=pk;continue}
     const n=/^\d+$/.test(w)?+w:RUNUM[lw];
     if(n!=null){const words=buf.filter(x=>!SKIP.test(lat(x)));const ph=words.map(lat).join(' ');
-      if(words.some(x=>QOL.test(lat(x))||QOL.test(x.toLowerCase())))out.push({t:'qol',p:cp,qty:n});
-      else if(words.some(x=>YOZ.test(lat(x))||YOZ.test(x.toLowerCase())))out.push({t:'yoz',p:cp,qty:n});
+      if(words.some(x=>QOL.test(lat(x))||QOL.test(x.toLowerCase())))out.push({t:words.some(x=>OCH.test(lat(x)))?'och':'qol',p:cp,qty:n});
+      else if(words.some(x=>YOZ.test(lat(x))||YOZ.test(x.toLowerCase()))); // sotuv aytilsa ham olinmaydi: ilova o'zi hisoblaydi
       else if(words.length){const mw=matchW(words[0]);out.push({t:'chiq',p:cp,name:mw.name,qty:n,ok:mw.ok})}
       buf=[]}else buf.push(w)}
   return out}
 function showParse(){const p=parse($('#vTxt').value);
-  $('#vPrev').innerHTML=p.map(x=>`<li class="${x.t==='chiq'&&!x.ok?'warn':''}"><span>${x.t==='qol'?'📦 Qoldiq':x.t==='yoz'?'🧾 Sotuv':'🏭 '+esc(x.name)+(x.ok?'':' (yangi ism)')}</span><span>${x.p?esc(pshort(x.p)):'<b style="color:var(--bad)">mahsulot?</b>'} · ${fmt(x.qty)} ta</span></li>`).join('');
+  $('#vPrev').innerHTML=p.map(x=>`<li class="${x.t==='chiq'&&!x.ok?'warn':''}"><span>${x.t==='qol'?'📦 Qoldiq':x.t==='och'?'📦 Kechagi qoldiq':'🏭 '+esc(x.name)+(x.ok?'':' (yangi ism)')}</span><span>${x.p?esc(pshort(x.p)):'<b style="color:var(--bad)">mahsulot?</b>'} · ${fmt(x.qty)} ta</span></li>`).join('')+[...new Set(p.filter(x=>x.p).map(x=>x.p))].map(q=>{const g=p.filter(x=>x.p===q),l=t=>g.filter(x=>x.t===t).at(-1)?.qty??null,x=soldNow(q,kDate,{chiq:g.reduce((a,x)=>a+(x.t==='chiq'?x.qty:0),0),qol:l('qol'),och:l('och')});
+    return `<li class="vs"><span>💰 ${esc(pshort(q))}</span><span>${x.sold!=null?`Sotildi: ${fmt(x.sold)} ta${x.sold<0?' ⚠️':''}`:x.start==null?'kechagi qoldiqni ham ayting':'qoldiqni ayting'}</span></li>`}).join('');
   $('#vSave').hidden=!p.length}
 let rec=null;
 function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Bu telefonda ovoz ishlamaydi. Klaviaturadagi 🎤 tugmasidan foydalaning.');$('#vTxt').focus();return}

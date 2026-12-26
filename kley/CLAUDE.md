@@ -5,13 +5,19 @@ Foydalanuvchi o'zbekcha (lotin), sodda va qisqa javob kutadi. Dasturchi emas. Ko
 ## Nima bu
 - `../rodban/` ilovasining kafel kley sehi uchun alohida nusxasi (2026-12-26 dagi rodban-v14 dan). Hisob-kitob va bo'limlar bir xil: `../rodban/CLAUDE.md` ga qarang.
 - Havola: https://galaxy255224-cmd.github.io/calidad/kley/
-- Mahsulotlar (`DEFP`): ODDIY, EKONOM, USILENNIY, NALIVNOY POL, GRANIT KLEY. Har biri alohida hisoblanadi.
+- Mahsulotlar (`DEFP`): ODDIY, EKONOM, USILENNIY, NALIVNOY POL, GRANIT KLEY, NAVAL 40 KG. Har biri alohida hisoblanadi.
 
 ## Rodbandan farqi (ma'lumotlar aralashmasligi uchun)
 - Seh kodi `KLY-XXXX-XXXX`; boshqa boshlanishli kod qabul qilinmaydi. Kod va PIN foydalanuvchida, bu yerga yozilmaydi.
-- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v1` (`sw.js`, har chiqarishda oshiring).
+- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v2` (`sw.js`, har chiqarishda oshiring).
 - `sw.js` faqat `kley-` bilan boshlanadigan eski keshlarni o'chiradi: bitta domenda boshqa ilovalar ham bor.
 - Asosiy rang ko'k `#0f3f66`, sariq `#ffd400`. Qop rasmi (`window.BAG`) va ikonkalar o'ziniki.
+
+## Rodbandan farqi (ishlashi)
+- "Narigi dasturdagi sotuv" va farq YO'Q (foydalanuvchi so'rovi bilan olib tashlangan). Eski `t:'yoz'` yozuvlar bazada qoladi, lekin `live()` ularni chiqarib tashlaydi.
+- Kiritish'da "Sotildi" darhol hisoblanadi (`soldNow`, `soldBox`), ovoz/matn natijasida ham.
+- Oldingi qoldiq bo'lmasa, "Kechagi qoldiq" so'raladi va kecha sanasi bilan oddiy `qol` yozuvi bo'lib saqlanadi. Ovozda: "kechagi qoldiq 500".
+- Yangi tur qo'shilsa: `DEFP` va `ADDP` ga yozing, `PV` ni oshiring (ro'yxati saqlangan sehlarga ham chiqishi uchun).
 
 ## Sinash
 Playwright bilan `fb.js` ni soxta (mock) qilib.
