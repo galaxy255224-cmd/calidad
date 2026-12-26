@@ -641,6 +641,7 @@ const bind={
       const t='✓ '+p.length+' ta yozuv saqlandi. '+[...new Set(p.map(x=>x.p))].map(q=>{const sl=dayInfoP(kDate,q).sold;return q+(sl!=null?': SOTILDI '+fmt(sl)+' ta':': sotilgani hali hisoblanmadi')}).join('; ');const m=$('#kMsg');m.className='msg ok';m.textContent=t;toast('Saqlandi')};
   },
   royxat(){if(!isOwner)return;const add=()=>{const n=$('#nW').value.trim();if(!n)return;const ws=settings.workers||[];if(ws.some(w=>w.toLowerCase()===n.toLowerCase())){$('#rMsg').className='msg bad';$('#rMsg').textContent='Bu ism bor.';return}celebrate();saveWorkers([...ws,n])};
+    if($('#fromR'))$('#fromR').onclick=fromRodban;
     $('#addW2').onclick=add;$('#nW').onkeydown=e=>{if(e.key==='Enter')add()};
     document.querySelectorAll('[data-delw]').forEach(b=>b.onclick=()=>{if(confirm(b.dataset.delw+' ro\'yxatdan o\'chirilsinmi? (Eski yozuvlari qoladi)'))saveWorkers((settings.workers||[]).filter(w=>w!==b.dataset.delw))})},
   ishchi(){document.querySelectorAll('#wseg button').forEach(b=>b.onclick=()=>{wPeriod=b.dataset.p;render()})},
@@ -672,13 +673,30 @@ function pickSheet(){const ws=settings.workers||[];const el=document.createEleme
 // Ishchilar ro'yxati bo'limi: qo'shish va o'chirish, bazada saqlanadi
 function vRoyxat(){const ws=settings.workers||[];
   return `<div class="pad"><div class="wrap"><h2>Ishchilar ro'yxati</h2><p class="sub">Bu yerda qo'shilgan ishchilar Kiritish'da tanlash uchun chiqadi.</p>
-  ${isOwner?`<label for="nW">Yangi ishchi ismi</label><input id="nW" placeholder="Masalan: Jasur" autocomplete="off"><button class="yel wide" id="addW2" style="margin-top:10px">＋ Ishchi qo'shish</button>`
+  ${isOwner?`<label for="nW">Yangi ishchi ismi</label><input id="nW" placeholder="Masalan: Jasur" autocomplete="off"><button class="yel wide" id="addW2" style="margin-top:10px">＋ Ishchi qo'shish</button>${APP.id!=='rodban'?'<button class="wide" id="fromR" style="margin-top:10px">⬇️ Rodbandagi ishchilarni qo\'shish</button>':''}`
   :`<p class="msg bad">Ishchi qo'shish uchun avval ⚙️ Sozlamada ega PIN'ini kiriting.</p><button class="primary wide" onclick="location.hash='sozlama'">⚙️ Sozlamaga o'tish</button>`}
   <p class="msg" id="rMsg"></p>
   <div class="panel wlist"><h3>Saqlangan ishchilar (${ws.length})</h3>${ws.map((w,i)=>`<div class="it"><span>${i+1}. ${esc(w)}</span>${isOwner?`<button data-delw="${esc(w)}">O'chirish</button>`:''}</div>`).join('')||'<p class="sub">Hali ishchi yo\'q.</p>'}</div>
   </div></div>`}
 async function saveWorkers(ws){const m=$('#rMsg');try{await withT(db.doc('settings/main').set({...settings,workers:ws}));settings.workers=ws;render();const mm=$('#rMsg');if(mm){mm.className='msg ok';mm.textContent='Saqlandi'}}
   catch(e){if(m){m.className='msg bad';m.textContent='Saqlanmadi. Internetni yoki ega PIN\'ini tekshiring.'}}}
+// Rodban ro'yxatidan ismlarni olish: faqat ismlar, to'lov narxi olinmaydi. Rodban bazasidan faqat o'qiladi.
+// Rodban kodi shu brauzerda saqlangan bo'lsa o'zi topadi, bo'lmasa so'raydi. Kod hech qayerga yozilmaydi.
+const sameW=w=>w.toLowerCase().replace(/[`'ʻʼ‘’]/g,'').replace(/\s+/g,' ').trim();
+async function fromRodban(){let codes=[];try{codes=[localStorage.getItem('rodban-shop'),...JSON.parse(localStorage.getItem('rodban-codes')||'[]')].filter(Boolean)}catch(e){}
+  const m=$('#rMsg');if(codes[0]){m.className='msg';m.textContent='Olinmoqda…';$('#fromR').disabled=true;const x=await takeWorkers(codes[0]);const mm=$('#rMsg'),b=$('#fromR');if(b)b.disabled=false;if(mm){mm.className='msg '+(x.ok?'ok':'bad');mm.textContent=x.t}if(x.code!==0)return}
+  const el=document.createElement('div');el.className='sheet';el.innerHTML=`<div><h3>Rodban seh kodi</h3><p class="sub">Rodban ilovasida ⚙️ ni ochib, "Nusxalash" ni bosing va kodni shu yerga qo'ying.</p><input id="rCode" autocapitalize="characters" autocomplete="off" placeholder="RDB-XXXX-XXXX" style="margin-top:10px"><p class="msg" id="rcMsg"></p><button class="yel wide" id="rGo" style="margin-top:10px">Ishchilarni qo'shish</button><button class="wide" id="rX" style="margin-top:8px;border:0">Yopish</button></div>`;
+  document.body.appendChild(el);const q=i=>el.querySelector(i);q('#rX').onclick=()=>el.remove();el.onclick=e=>{if(e.target===el)el.remove()};
+  q('#rGo').onclick=async()=>{const c=normCode(q('#rCode').value),e=q('#rcMsg');if(!/^RDB-.{4}-.{4}$/.test(c)){e.className='msg bad';e.textContent='Rodban kodi RDB-XXXX-XXXX ko\'rinishida bo\'ladi.';return}
+    e.className='msg';e.textContent='Olinmoqda…';q('#rGo').disabled=true;const x=await takeWorkers(c);if(!x.ok){e.className='msg bad';e.textContent=x.t;q('#rGo').disabled=false;return}
+    el.remove();const mm=$('#rMsg');if(mm){mm.className='msg ok';mm.textContent=x.t}}}
+async function takeWorkers(code){try{const s=await withT((await withT((await window.fbReady).connect(code),20000)).doc('settings/main').get());if(!s.exists)return {code:0,t:'Bunday rodban kodi topilmadi.'};
+    const list=(s.data().workers||[]).map(w=>String(w).trim()).filter(Boolean);if(!list.length)return {t:'Rodbanda ishchilar ro\'yxati bo\'sh.'};
+    const mine=await withT(db.doc('settings/main').get());if(!mine.exists)throw new Error('own'); // eng yangi sozlama ustiga qo'shiladi
+    const own=mine.data(),ws=[...(own.workers||[])],add=[];for(const w of list)if(!ws.some(x=>sameW(x)===sameW(w))){ws.push(w);add.push(w)}
+    if(!add.length)return {ok:1,t:'Rodbandagi hamma ishchi bu yerda bor.'};
+    await withT(db.doc('settings/main').set({...own,workers:ws}));settings={...settings,...own,workers:ws};render();return {ok:1,t:`${add.length} ta ishchi qo'shildi: ${add.join(', ')}`}}
+  catch(e){return {t:'Bo\'lmadi. Internetni tekshirib, qayta bosing.'}}}
 const withT=(p,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 

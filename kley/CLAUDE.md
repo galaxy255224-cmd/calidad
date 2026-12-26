@@ -9,7 +9,7 @@ Foydalanuvchi o'zbekcha (lotin), sodda va qisqa javob kutadi. Dasturchi emas. Ko
 
 ## Rodbandan farqi (ma'lumotlar aralashmasligi uchun)
 - Seh kodi `KLY-XXXX-XXXX`; boshqa boshlanishli kod qabul qilinmaydi. Kod va PIN foydalanuvchida, bu yerga yozilmaydi.
-- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v9` (`sw.js`, har chiqarishda oshiring).
+- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v10` (`sw.js`, har chiqarishda oshiring).
 - `sw.js` faqat `kley-` bilan boshlanadigan eski keshlarni o'chiradi: bitta domenda boshqa ilovalar ham bor.
 - Asosiy rang ko'k `#0f3f66`, sariq `#ffd400`. Qop rasmi (`window.BAG`) va ikonkalar o'ziniki.
 - `img/`: qop.webp, kafel.webp (marmar, kirish ekranida) — Google Gemini yasagan (ElevenLabs konnektori orqali). taroq.webp: o'sha Gemini yelim suratidan to'g'rilangan, takrorlanadigan 7 qirra. shpatel.webp: dastasi `../saten/img/shpatel.webp` dan, tishli tig'i kod bilan. devor.webp: saten'dan. Rasm almashsa `sw.js` keshini oshiring: rasmlar avval keshdan olinadi.
@@ -22,6 +22,7 @@ Foydalanuvchi o'zbekcha (lotin), sodda va qisqa javob kutadi. Dasturchi emas. Ko
 - Yangi mahsulot: `prods` va `addp` ga yozing, `pv` ni oshiring, `pkw` ga qo'shing.
 - Tushum = sotildi × `settings.sotP[tur]` (Sozlama'da yoziladi). Ish haqi = qop × (`narxP[tur]` yoki `narx`).
 - `farq` ("narigi dasturdagi sotuv", `t:'yoz'`): faqat rodbanda yoqilgan. Kley'da foydalanuvchi olib tashlatgan, eski yozuvlari bazada turadi.
+- Ishchilar ro'yxatida (saten, kley) "Rodbandagi ishchilarni qo'shish" (`fromRodban`): rodban `settings/main` dan faqat ismlarni o'qiydi, takrorini qo'shmaydi, narxni olmaydi.
 - Tekshirish: eski va yangi `index.html` ni bir xil soxta yozuvlar bilan ochib, `calcP`/`workerSum` natijalarini solishtiring.
 
 ## Eslatma

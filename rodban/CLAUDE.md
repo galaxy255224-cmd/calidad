@@ -16,7 +16,7 @@ Ishchilar: kim nechta chiqardi va pul (dona × `settings.narx`), jonli.
 - `settings/main`: `{narx, workers[]}` (faqat ega).
 
 ## Fayllar
-- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v23`).
+- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v24`).
 - Sinash: Playwright (`/opt/node22/lib/node_modules/playwright`) bilan `fb.js` ni soxta (mock) qilib.
 
 ## Uchala ilova BIR XIL (saten, kley, rodban) — foydalanuvchi so'rovi, 2026-12-26
@@ -26,6 +26,7 @@ Ishchilar: kim nechta chiqardi va pul (dona × `settings.narx`), jonli.
 - Yangi mahsulot: `prods` va `addp` ga yozing, `pv` ni oshiring, `pkw` ga qo'shing.
 - Tushum = sotildi × `settings.sotP[tur]` (Sozlama'da yoziladi). Ish haqi = qop × (`narxP[tur]` yoki `narx`).
 - `farq` ("narigi dasturdagi sotuv", `t:'yoz'`): faqat rodbanda yoqilgan. Kley'da foydalanuvchi olib tashlatgan, eski yozuvlari bazada turadi.
+- Ishchilar ro'yxatida (saten, kley) "Rodbandagi ishchilarni qo'shish" (`fromRodban`): rodban `settings/main` dan faqat ismlarni o'qiydi, takrorini qo'shmaydi, narxni olmaydi.
 - Tekshirish: eski va yangi `index.html` ni bir xil soxta yozuvlar bilan ochib, `calcP`/`workerSum` natijalarini solishtiring.
 
 ## Keyin qo'shish mumkin
