@@ -194,7 +194,7 @@ main{view-transition-name:main}
 #splash{position:fixed;inset:0;z-index:100;background:radial-gradient(90% 60% at 50% 42%,#a3182f 0%,#7a1222 45%,#3d0810 100%);display:grid;place-items:center;color:#fff;text-align:center}
 #splash.out{animation:spOut .8s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes spOut{to{opacity:0;transform:scale(1.15);visibility:hidden}}
-.sstage{position:relative;width:180px;height:250px;margin:0 auto 14px}
+.sstage{position:relative;width:180px;height:290px;margin:0 auto 14px}
 .srays{animation-delay:0s,1.3s!important;position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(rgba(255,212,0,.13) 0 10deg,transparent 10deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:spin 14s linear infinite,fadeIn 1s .6s both}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeIn{from{opacity:0}}
 #spc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -208,10 +208,13 @@ main{view-transition-name:main}
 @keyframes land{0%{transform:scale(1.12,.84)}45%{transform:scale(.94,1.08) translateY(-14px)}100%{transform:none}}
 .dust{position:absolute;bottom:0;left:50%;width:14px;height:14px;border-radius:50%;background:#fff;opacity:0;animation:dust .9s 1.08s ease-out both}
 @keyframes dust{0%{opacity:.9;transform:translate(-50%,0) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(2.4)}}
+.bagimg{display:block;position:relative;margin:auto}.bagimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.bagimg .shn{position:absolute;inset:0;-webkit-mask:url(rodban-bag.webp) center/100% 100% no-repeat;mask:url(rodban-bag.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);background-size:300% 100%;background-position:120% 0;animation:shn 3.2s 2s ease-in-out infinite}
+@keyframes shn{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
 .bagsvg .shine{animation:shine 2.6s 1.4s ease-in-out infinite}
 @keyframes shine{0%{transform:translateX(-120px)}55%,100%{transform:translateX(260px)}}
 .stitle{color:transparent;background:linear-gradient(90deg,#fff 40%,#ffd400 50%,#fff 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
-.ghero{position:relative;height:250px;display:grid;place-items:center;margin:4px 0 6px}
+.ghero{position:relative;height:290px;display:grid;place-items:center;margin:4px 0 6px}
 .ghero::before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,212,0,.55),transparent);animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{transform:scale(1.15);opacity:.6}}
 .ghero .bagsvg{position:relative;width:170px;animation:pop .9s cubic-bezier(.3,1.6,.5,1) both,bob 3.2s .9s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
@@ -235,39 +238,8 @@ main{view-transition-name:main}
 <div id="splash"><canvas id="spc"></canvas><div class="sx"><div class="sstage"><div class="srays"></div><i class="sring"></i><div id="sbag"></div></div><div class="stitle">CALIDAD <b>RODBAN</b></div><div class="ssub">Seh hisoboti</div><div class="sbar"><i id="spb"></i></div><div id="spn">0%</div></div></div>
 <script>
 // Rodban qopi rasmi (SVG): splash, kirish ekrani va Bugun bo'limida
-window.BAG=(c='')=>{const u='b'+Math.random().toString(36).slice(2,7),F='Montserrat,Arial,sans-serif';
-const zig=(y0,y1,x0,x1,n)=>{let d=`M${x0} ${y0}`;const w=(x1-x0)/n;for(let i=0;i<n;i++)d+=` L${x0+w*(i+.5)} ${y1} L${x0+w*(i+1)} ${y0}`;return d};
-const body='M30 30C80 21 160 21 210 30C223 110 227 220 218 292C160 305 80 305 22 292C13 220 17 110 30 30Z';
-return `<svg class="bagsvg ${c}" viewBox="0 0 240 320" aria-hidden="true"><defs>
-<linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#a87400"/><stop offset=".12" stop-color="#e6b200"/><stop offset=".36" stop-color="#ffe45c"/><stop offset=".55" stop-color="#ffd61a"/><stop offset=".8" stop-color="#e4aa00"/><stop offset="1" stop-color="#946400"/></linearGradient>
-<linearGradient id="${u}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
-<radialGradient id="${u}h" cx=".35" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="${u}s" x1="0" x2="1"><stop offset="0" stop-color="#6d7a82"/><stop offset=".5" stop-color="#e8eef2"/><stop offset="1" stop-color="#8a979e"/></linearGradient>
-<radialGradient id="${u}p" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f3efe6"/><stop offset="1" stop-color="#d9d2c4"/></radialGradient>
-<filter id="${u}t" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<filter id="${u}b"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="${u}sh" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-<clipPath id="${u}c"><path d="${body}"/></clipPath></defs>
-<ellipse cx="120" cy="304" rx="98" ry="11" fill="#000" opacity=".45" filter="url(#${u}sh)"/>
-<path d="${body}" fill="url(#${u}g)"/>
-<g clip-path="url(#${u}c)">
-<rect width="240" height="320" fill="#fff" filter="url(#${u}t)"/>
-<path d="${zig(22,38,24,216,24)}V18H24Z" fill="#b98800"/><path d="M28 41Q120 30 212 41" stroke="#7a5600" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity=".7"/>
-<path d="${zig(300,284,18,222,26)}V310H18Z" fill="#b98800"/><path d="M22 281Q120 292 218 281" stroke="#7a5600" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity=".7"/>
-<circle cx="56" cy="68" r="16" fill="none" stroke="#7a1222" stroke-width="4"/><path d="M62 60a10 10 0 1 0 0 16M52 58v20" stroke="#7a1222" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-<text x="78" y="66" font-size="19" font-weight="900" fill="#7a1222" font-family="${F}" letter-spacing=".5">CALIDAD</text>
-<text x="79" y="79" font-size="7" font-weight="700" fill="#7a1222" font-family="${F}" letter-spacing="1.4">BUILDING MATERIALS</text>
-<path d="M2 116L30 108L60 112L95 104L130 106L170 98L205 100L238 94L238 160L208 166L172 163L140 170L100 168L64 175L30 171L2 178Z" fill="#4a0a14" transform="translate(3 4)" opacity=".55"/>
-<path d="M2 116L30 108L60 112L95 104L130 106L170 98L205 100L238 94L238 160L208 166L172 163L140 170L100 168L64 175L30 171L2 178Z" fill="#7a1222"/>
-<path d="M2 116L30 108L60 112L95 104L130 106L170 98L205 100L238 94L238 104L200 110L150 112L90 116L40 120L2 126Z" fill="#a3182f"/>
-<g transform="rotate(-4 120 140) skewX(-7)"><text x="137" y="154" font-size="46" font-weight="900" text-anchor="middle" fill="#2a0408" opacity=".55" font-family="${F}">RODBAN</text><text x="135" y="151" font-size="46" font-weight="900" text-anchor="middle" fill="#fff" font-family="${F}">RODBAN</text></g>
-<text x="120" y="194" font-size="11.5" font-weight="800" text-anchor="middle" fill="#7a1222" font-family="${F}" letter-spacing=".6">ГИПСОВАЯ ШТУКАТУРКА</text>
-<g font-family="${F}" font-size="8" font-weight="700" fill="#5a0d19">${['Высокое качество','Ручное нанесение','Гладкая поверхность'].map((t,i)=>`<circle cx="34" cy="${214+i*14}" r="4.2" fill="#7a1222"/><path d="M32 ${214+i*14}l1.6 1.6 3-3.2" stroke="#ffd400" stroke-width="1.3" fill="none"/><text x="42" y="${217+i*14}">${t}</text>`).join('')}</g>
-<path d="M140 236q36-26 74-4q14 26-12 40q-40 12-66-10q-8-14 4-26z" fill="url(#${u}p)"/><path d="M150 246q24-10 46 0" stroke="#cfc7b6" stroke-width="2" fill="none"/>
-<path d="M158 238l42-12 6 12-42 12z" fill="url(#${u}s)" stroke="#5c676d" stroke-width=".8"/><path d="M201 228l10-10 4 4" stroke="#444" stroke-width="2.5" fill="none"/><path d="M209 216l14-16 6 5-14 16z" fill="#1d1d1d"/><path d="M211 214l12-13" stroke="#ffd400" stroke-width="1.4"/>
-<rect x="28" y="258" width="74" height="20" rx="5" fill="#7a1222"/><text x="65" y="272" font-size="11" font-weight="900" text-anchor="middle" fill="#ffd400" font-family="${F}" letter-spacing="1">PLASTER</text>
-<g filter="url(#${u}b)" fill="none" stroke-linecap="round"><path d="M40 50Q70 90 52 140" stroke="#000" stroke-opacity=".14" stroke-width="5"/><path d="M200 46Q176 120 196 210" stroke="#000" stroke-opacity=".16" stroke-width="6"/><path d="M60 230Q90 250 80 288" stroke="#000" stroke-opacity=".12" stroke-width="5"/><path d="M48 52Q78 92 60 142" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M190 50Q168 122 186 208" stroke="#fff" stroke-opacity=".3" stroke-width="3"/><path d="M120 30Q110 70 126 96" stroke="#fff" stroke-opacity=".25" stroke-width="4"/></g>
-<rect width="240" height="320" fill="url(#${u}v)"/><rect width="240" height="320" fill="url(#${u}h)"/>
-<path class="shine" d="M40 0H78L30 320H-8Z" fill="#fff" opacity=".22"/></g></svg>`};
+// Rodban qopi: haqiqiy ko'rinishdagi rasm (Gemini'da yaratilgan), ustidan yaltiroq nur o'tadi
+window.BAG=(c='')=>`<span class="bagsvg bagimg ${c}" aria-hidden="true"><img src="rodban-bag.webp" alt="" draggable="false"><i class="shn"></i></span>`;
 (function(){document.getElementById('sbag').outerHTML=BAG();
 // Gips kukuni zarralari: avval "RODBAN" yozuviga yig'iladi, keyin portlab qop paydo bo'ladi
 const cv=document.getElementById('spc');if(!cv||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
