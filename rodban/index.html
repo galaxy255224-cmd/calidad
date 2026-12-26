@@ -217,6 +217,14 @@ main{view-transition-name:main}
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.bento .bc{border:2px solid var(--con);border-radius:18px;padding:14px}.bento .bc i{display:block;width:26px;height:5px;border-radius:3px;margin-bottom:10px}
 .bento .bc b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em}.bento .bc span{font-weight:600;color:var(--mute);font-size:14px}.bento .bc em{display:block;font-style:normal;font-size:12px;margin-top:4px}
 .ksec{margin:22px 0 0;font-size:20px}
+.ahero>div:first-child{grid-column:1;grid-row:1;align-self:start}.ahero .pcol{grid-column:2;grid-row:1;width:clamp(130px,42vw,330px);align-self:end}
+.pile{position:relative;width:100%}.pile img{position:absolute;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));animation:drop .5s cubic-bezier(.3,1.2,.5,1) both}
+.pile::before{content:'';position:absolute;left:-2%;right:-2%;bottom:-3%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+@keyframes drop{from{transform:translateY(-46px);opacity:0}}
+.pnote{margin:0 0 8px;text-align:end;font-size:12px;font-weight:600;color:rgba(255,255,255,.7)}
+.hday{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.hday div{background:rgba(255,255,255,.1);border-radius:16px;padding:10px 14px}
+.hday span{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}.hday b{display:block;white-space:nowrap;font-size:clamp(22px,7.4vw,30px);font-weight:900;line-height:1.15}.hday b span{display:inline;font:inherit;color:inherit}
+.hday small{display:block;font-size:12px;color:rgba(255,255,255,.75)}.ahero>.ab{grid-column:1/-1;justify-self:start}
 .lastd{display:block;width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:0;background:rgba(122,18,34,.12);color:#3a0a12;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .bagimg{display:block;position:relative;margin:auto}.bagimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .bagimg .shn{position:absolute;inset:0;-webkit-mask:url(rodban-bag.webp) center/100% 100% no-repeat;mask:url(rodban-bag.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);background-size:300% 100%;background-position:120% 0;animation:shn 3.2s 2s ease-in-out infinite}
@@ -419,15 +427,23 @@ const MN=d=>['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sent
 function aSum(a,b,c){let chiq=0,sold=0,farq=0;for(const d of c.list){if(d.date<a||d.date>b)continue;chiq+=d.chiq||0;sold+=d.sold||0;if(d.farq>0)farq+=d.farq}
   const pay=Object.values(workerSum(a,b,curP)).reduce((x,w)=>x+w.pay,0);return {chiq,sold,farq,pay}}
 function pct(a,b,inv){if(!b)return '';const v=Math.round((a-b)/b*100);const good=inv?v<=0:v>=0;return `<em style="color:var(--${good?'good':'bad'})">${v>=0?'▲':'▼'} ${Math.abs(v)}% <span>o'tgan safarga nisbatan</span></em>`}
+function pile(v){if(!(v>0))return {h:'',step:0};
+  const MX=15,raw=v/MX,step=raw<=1?1:[2,5,10,20,25,50,100,200,250,500,1000,2000,5000].find(x=>x>=raw)||Math.ceil(raw);
+  let n=Math.min(MX,Math.ceil(v/step)),base=1;while(base*(base+1)/2<n)base++;
+  const w=100/5,H=242/160,rows=[];for(let c=base;n>0;c--){rows.push(Math.min(c,n));n-=c}
+  const tall=(H+(rows.length-1)*.98)*w;let h='',i=0;rows.forEach((c,r)=>{for(let j=0;j<c;j++)h+=`<img src="rodban-bag-s.webp" alt="" width="160" height="242" style="width:${w*1.04}%;height:auto;left:${50-c*w/2+j*w}%;bottom:${r*.98*w/tall*100}%;z-index:${9-r};animation-delay:${i++*35}ms">`});
+  return {h:`<div class="pile" role="img" aria-label="Ombordagi qoplar" style="aspect-ratio:100/${tall}">${h}</div>`,step}}
 function vAsosiy(){
   const ps=curP==='all'?PRODS():[curP];let tot=0,any=false;const pl=[];
   for(const p of ps){const d=dayInfoP(today(),p);const v=d.qol!=null?d.qol:d.expect;if(v!=null){tot+=v;any=true;if(ps.length>1)pl.push(`<span>${esc(p)}: ${fmt(v)}</span>`)}}
   const lr=live().filter(r=>!r.check&&ps.includes(pOf(r))).sort((x,y)=>x.date!==y.date?(x.date<y.date?1:-1):(y.at||ms(y.ts))-(x.at||ms(x.ts)))[0];
-  const c=calc(),[a,b,lbl]=aRange(aP,aS),[pa,pb]=aRange(aP,aS+1),A=aSum(a,b,c),B=aSum(pa,pb,c);
+  const pi=pile(any?tot:0),td=dayInfo(today());const c=calc(),[a,b,lbl]=aRange(aP,aS),[pa,pb]=aRange(aP,aS+1),A=aSum(a,b,c),B=aSum(pa,pb,c);
   return `<div class="pad"><div class="wrap">${pchips(true,curP)}
   <div class="ahero rv"><div><p class="k">Omborda hozir</p><div class="bn"><span class="n" data-v="${any?tot:0}">0</span><small>qop</small></div>
-  ${pl.length?`<div class="pl">${pl.join('')}</div>`:''}<p class="ls">${lr?`Oxirgi yozuv: ${dname(lr.date)}${lr.name?', '+esc(lr.name):''}`:'Hali yozuv yo\'q'}</p>
-  <button class="ab" onclick="location.hash='kirit'">Bugungi hisobotni yozish</button></div>${BAG()}</div>
+  ${pl.length?`<div class="pl">${pl.join('')}</div>`:''}<p class="ls">${lr?`Oxirgi yozuv: ${dname(lr.date)}${lr.name?', '+esc(lr.name):''}`:'Hali yozuv yo\'q'}</p></div>
+  <div class="pcol">${pi.step>1?`<p class="pnote">1 ta rasm ≈ ${fmt(pi.step)} qop</p>`:''}${pi.h||BAG()}</div>
+  <div class="hday"><div><span>Bugun sotildi</span><b>${td.sold!=null?`<span class="n" data-v="${td.sold}">0</span>`:'—'}</b>${td.sold==null?'<small>qoldiq yozilsa chiqadi</small>':''}</div><div><span>Bugun chiqarildi</span><b><span class="n" data-v="${td.chiq||0}">0</span></b></div></div>
+  <button class="ab" onclick="location.hash='kirit'">Bugungi hisobotni yozish</button></div>
   <div class="aper"><div class="seg" id="aseg">${[['15','15 kunlik'],['oy','Oylik'],['yil','Yillik']].map(([k,t])=>`<button data-a="${k}" aria-pressed="${k===aP}">${t}</button>`).join('')}</div>
   <div class="nv"><button id="aPrev">‹</button>${lbl}<button id="aNext" ${aS?'':'disabled'}>›</button></div></div>
   <div class="bento">
