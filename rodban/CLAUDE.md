@@ -16,9 +16,17 @@ Ishchilar: kim nechta chiqardi va pul (dona × `settings.narx`), jonli.
 - `settings/main`: `{narx, workers[]}` (faqat ega).
 
 ## Fayllar
-- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v22`).
-- Bo'limlar: Asosiy (view kaliti hali `bugun`; tepada "Omborda hozir", 15 kunlik/oylik/yillik kartalar, pastda kunlik ko'rinish; bugun yozuv yo'q bo'lsa oxirgi kunga o'tish tugmasi), Ishchilar, Kiritish (+ ovoz/matndan, ruscha ovoz, ismlar Levenshtein bilan tuzatiladi), Tahlil, Tarix, Sozlama.
+- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v23`).
 - Sinash: Playwright (`/opt/node22/lib/node_modules/playwright`) bilan `fb.js` ni soxta (mock) qilib.
+
+## Uchala ilova BIR XIL (saten, kley, rodban) — foydalanuvchi so'rovi, 2026-12-26
+- `index.html` dagi `UMUMIY-CSS` va `UMUMIY` bo'laklari uchala ilovada bir xil. Birida o'zgartirsangiz: `node tools/bir-xil.mjs <ilova>` qolganlariga ko'chiradi, `node tools/bir-xil.mjs` tekshiradi. Uchalasining `sw.js` keshini oshiring.
+- Ilovaga xos narsalar faqat `const APP={...}` da (kod boshi, mahsulotlar `prods`/`addp`/`pv`, eski nomlar `oldp`, ovoz so'zlari `pkw`, qop rasmi, `farq`), rang o'zgaruvchilarida va ochilishda.
+- Bo'limlar: Asosiy, Ishchilar, Kiritish, Hisobot, Tarix (+ Sozlama). Foydalanuvchi soddalashtirishni so'rab olib tashlatgan, QAYTARMANG: Tahlil, Asosiy'dagi takror "Sotildi" qutisi/4 katak/tenglama/"Kim nechta chiqardi", ishchining o'tgan oy qatori, Sozlama'dagi mahsulot nomlari oynasi, chiqarilganni ishchisiz "jami" yozish (eski shunday yozuvlar hisobda qoladi).
+- Yangi mahsulot: `prods` va `addp` ga yozing, `pv` ni oshiring, `pkw` ga qo'shing.
+- Tushum = sotildi × `settings.sotP[tur]` (Sozlama'da yoziladi). Ish haqi = qop × (`narxP[tur]` yoki `narx`).
+- `farq` ("narigi dasturdagi sotuv", `t:'yoz'`): faqat rodbanda yoqilgan. Kley'da foydalanuvchi olib tashlatgan, eski yozuvlari bazada turadi.
+- Tekshirish: eski va yangi `index.html` ni bir xil soxta yozuvlar bilan ochib, `calcP`/`workerSum` natijalarini solishtiring.
 
 ## Keyin qo'shish mumkin
 - Narigi sotuv dasturidan sonni avtomatik olish, Telegram xulosa, ishchi bo'yicha alohida narx.
