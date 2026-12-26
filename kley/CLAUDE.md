@@ -9,7 +9,7 @@ Foydalanuvchi o'zbekcha (lotin), sodda va qisqa javob kutadi. Dasturchi emas. Ko
 
 ## Rodbandan farqi (ma'lumotlar aralashmasligi uchun)
 - Seh kodi `KLY-XXXX-XXXX`; boshqa boshlanishli kod qabul qilinmaydi. Kod va PIN foydalanuvchida, bu yerga yozilmaydi.
-- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v7` (`sw.js`, har chiqarishda oshiring).
+- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v8` (`sw.js`, har chiqarishda oshiring).
 - `sw.js` faqat `kley-` bilan boshlanadigan eski keshlarni o'chiradi: bitta domenda boshqa ilovalar ham bor.
 - Asosiy rang ko'k `#0f3f66`, sariq `#ffd400`. Qop rasmi (`window.BAG`) va ikonkalar o'ziniki.
 - `img/`: qop.webp, kafel.webp (marmar, kirish ekranida) — Google Gemini yasagan (ElevenLabs konnektori orqali). taroq.webp: o'sha Gemini yelim suratidan to'g'rilangan, takrorlanadigan 7 qirra. shpatel.webp: dastasi `../saten/img/shpatel.webp` dan, tishli tig'i kod bilan. devor.webp: saten'dan. Rasm almashsa `sw.js` keshini oshiring: rasmlar avval keshdan olinadi.

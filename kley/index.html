@@ -61,7 +61,8 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .pile{position:relative;width:100%}
 .pile img{position:absolute;display:block;filter:none}
 .pile::before{content:'';position:absolute;left:-2%;right:-2%;bottom:-3%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
-.pcol{align-self:end;justify-self:end;width:100%;max-width:330px}.pnote{margin:0 0 8px;text-align:end;font-size:12px;font-weight:600;color:rgba(255,255,255,.7)}
+.pcol{align-self:end;justify-self:end;width:100%;max-width:330px}.pile.no{opacity:.3}.big .nt{display:block;font-size:clamp(24px,6.6vw,44px);line-height:1.1;letter-spacing:-.02em;white-space:normal}.hday b .nt{font-size:17px;font-weight:800;line-height:2}
+.pnote{margin:0 0 8px;text-align:end;font-size:12px;font-weight:600;color:rgba(255,255,255,.7)}
 .pile:not(.st) img{animation:drop .5s cubic-bezier(.3,1.2,.5,1) both}
 @keyframes drop{from{transform:translateY(-46px);opacity:0}}
 .hday{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -424,13 +425,13 @@ function perSum(a,b,p,c){let chiq=0,sold=0,n=0;for(const d of c.list)if(d.date>=
   return {chiq,sold,avg:n?sold/n:0,pay:Object.values(workerSum(a,b,p)).reduce((t,w)=>t+w.pay,0)}}
 // Hozir omborda: oxirgi sanalgan qoldiq + undan keyin chiqarilgani. Har mahsulot alohida, keyin qo'shiladi
 function stockNow(){const ps=curP==='all'?PRODS():[curP],v=ps.map(p=>{const d=dayInfoP(today(),p);return d.qol??d.expect}),k=v.filter(x=>x!=null);return {v:k.length?k.reduce((a,b)=>a+b,0):null,miss:ps.length-k.length,all:ps.length}}
-function pile(v){if(!(v>0))return {h:'',step:0};
+function pile(v){const no=!(v>0),key=curP+v;if(no)v=10; // qoldiq yo'q yoki 0: xira uyum, haqiqiy qoldiq bilan adashmasin
   const MX=15,raw=v/MX,step=raw<=1?1:[2,5,10,20,25,50,100,200,250,500,1000,2000,5000].find(x=>x>=raw)||Math.ceil(raw);
   let n=Math.min(MX,Math.ceil(v/step)),base=1;while(base*(base+1)/2<n)base++;
   // eng pastki qator oldinda turadi, yuqoridagilari orqasidan ko'rinadi
   const w=100/5,H=298/180,rows=[];for(let c=base;n>0;c--){rows.push(Math.min(c,n));n-=c}
   const tall=(H+(rows.length-1)*.98)*w;let h='',i=0;rows.forEach((c,r)=>{for(let j=0;j<c;j++)h+=`<img src="img/qop-s.webp" alt="" width="180" height="298" style="width:${w*1.04}%;height:auto;left:${50-c*w/2+j*w}%;bottom:${r*.98*w/tall*100}%;z-index:${9-r};animation-delay:${i++*35}ms">`});
-  return {h:`<div class="pile${pileV===curP+v?' st':''}" role="img" aria-label="Ombordagi qoplar" style="aspect-ratio:100/${tall}">${h}</div>`,step}}
+  return {h:`<div class="pile${no?' no':''}${no||pileV===key?' st':''}" role="img" aria-label="${no?'Qoplar yo\'q':'Ombordagi qoplar'}" style="aspect-ratio:100/${tall}">${h}</div>`,step:no?0:step}}
 let pileV=null;
 const chg=(v,o,cur)=>{if(!o)return `<span class="d mute">oldingi davrda yozuv yo'q</span>`;const q=Math.round((v-o)/Math.abs(o)*100);
   return `<span class="d"><b class="${q>0?'up':q<0?'down':'mute'}">${q>0?'▲ +'+q+'%':q<0?'▼ −'+-q+'%':'o\'zgarmadi'}</b> <span class="mute">${cur?'o\'tgan davrning shu kuniga':'oldingi davrga'} nisbatan</span></span>`};
@@ -445,10 +446,10 @@ function vAsosiy(){
   const ptab=curP!=='all'?'':`<div class="panel rv"><h3>Mahsulotlar bo'yicha</h3><div class="ptab"><div class="ph"><span></span><span>Chiqdi</span><span>Qoldiq</span><span>Sotildi</span></div>${PRODS().map(p=>{const x=dayInfoP(selDate,p);return `<button class="pr" data-go="${esc(p)}"><span>${esc(p)}</span><span>${fmt(x.chiq)}</span><span>${x.qol!=null?fmt(x.qol):'—'}</span><span>${x.sold!=null?fmt(x.sold):'—'}</span></button>`}).join('')}</div></div>`;
   const jump=lastD&&lastD<selDate&&!d.items.length?`<button class="wide" id="dLast" style="margin-top:12px">Oxirgi yozuv: ${dname(lastD)} ›</button>`:'';
   const html=`<div class="hero pad"><div class="wrap">${pchips(true,curP)}
-  <div class="hcard"><div><p class="k">Omborda hozir</p><div class="big${Math.abs(st.v||0)>9999?' long':''}">${st.v!=null?nm(st.v)+' <small>qop</small>':'—'}</div>
+  <div class="hcard"><div><p class="k">Omborda hozir</p><div class="big${Math.abs(st.v||0)>9999?' long':''}">${st.v!=null?nm(st.v)+' <small>qop</small>':'<span class="nt">Qoldiq yozilmagan</span>'}</div>
    <p class="sub">${lastD?`Oxirgi hisobot: ${+lastD.slice(8)} ${OY[+lastD.slice(5,7)-1].slice(0,3)}${lastW?', '+esc(lastW.name):''}`:'Hali hisobot yozilmagan'}${st.v!=null&&st.miss?`<br>${st.miss} ta turda qoldiq hali yozilmagan`:''}</p></div>
-   <div class="pcol">${pl.step>1?`<p class="pnote">1 ta rasm ≈ ${fmt(pl.step)} qop</p>`:''}${pl.h}</div>
-   <div class="hday"><div><span>Bugun sotildi</span><b>${t.sold!=null?nm(t.sold):'—'}</b>${t.sold==null?'<small>qoldiq yozilsa chiqadi</small>':''}</div><div><span>Bugun chiqarildi</span><b>${nm(t.chiq)}</b></div></div>
+   <div class="pcol">${pl.step>1?`<p class="pnote">1 ta rasm ≈ ${fmt(pl.step)} qop</p>`:st.v==null?'<p class="pnote">Qoldiq yozilsa, qoplar to\'ladi</p>':st.v<=0?'<p class="pnote">Ombor bo\'sh</p>':''}${pl.h}</div>
+   <div class="hday"><div><span>Bugun sotildi</span><b>${t.sold!=null?nm(t.sold):'<span class="nt">Hali noma\'lum</span>'}</b>${t.sold==null?'<small>qoldiq yozilsa chiqadi</small>':''}</div><div><span>Bugun chiqarildi</span><b>${nm(t.chiq)}</b></div></div>
    <a class="btn yel" href="#kirit">Bugungi hisobotni yozish</a></div></div></div>
   <div class="pad"><div class="wrap">
   <div class="ctl"><div class="seg" id="kseg">${[['h','15 kunlik'],['m','Oylik'],['y','Yillik']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===per.k}">${n}</button>`).join('')}</div>
