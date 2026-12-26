@@ -208,6 +208,7 @@ main{view-transition-name:main}
 @keyframes land{0%{transform:scale(1.12,.84)}45%{transform:scale(.94,1.08) translateY(-14px)}100%{transform:none}}
 .dust{position:absolute;bottom:0;left:50%;width:14px;height:14px;border-radius:50%;background:#fff;opacity:0;animation:dust .9s 1.08s ease-out both}
 @keyframes dust{0%{opacity:.9;transform:translate(-50%,0) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(2.4)}}
+.lastd{display:block;width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:0;background:rgba(122,18,34,.12);color:#3a0a12;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .bagimg{display:block;position:relative;margin:auto}.bagimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .bagimg .shn{position:absolute;inset:0;-webkit-mask:url(rodban-bag.webp) center/100% 100% no-repeat;mask:url(rodban-bag.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);background-size:300% 100%;background-position:120% 0;animation:shn 3.2s 2s ease-in-out infinite}
 @keyframes shn{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
@@ -378,12 +379,13 @@ function vBugun(){
   const cmp=(a,b)=>b==null||a==null?'':`<span class="d ${a>=b?'up':'down'}">${isT?'kecha':'oldingi kun'} ${fmt(b)}</span>`;
   const ws=workerSum(selDate,selDate,curP),pay=Object.values(ws).reduce((a,w)=>a+w.pay,0);
   const ptab=curP!=='all'?'':`<div class="panel rv"><h3>Mahsulotlar bo'yicha</h3><div class="ptab"><div class="ph"><span></span><span>Chiqdi</span><span>Qoldiq</span><span>Sotildi</span><span>Farq</span></div>${PRODS().map(p=>{const x=dayInfoP(selDate,p);return `<button class="pr" data-go="${esc(p)}"><span>${esc(p)}</span><span>${fmt(x.chiq)}</span><span>${x.qol!=null?fmt(x.qol):'—'}</span><span>${x.sold!=null?fmt(x.sold):'—'}</span><span class="${x.farq>0||x.farq<0?'down':x.farq===0?'up':''}">${x.farq==null?'—':x.farq===0?'✓':(x.farq>0?'−':'+')+fmt(Math.abs(x.farq))}</span></button>`}).join('')}</div></div>`;
+  const hasD=x=>live().some(r=>r.date===x&&!r.check&&(curP==='all'||rn(r.p)===curP));const lastD=hasD(selDate)?null:(live().filter(r=>!r.check&&r.date<selDate&&(curP==='all'||rn(r.p)===curP)).map(r=>r.date).sort().pop()||null);
   const span=d.startDate&&d.startDate!==addDays(d.date,-1)?` (${dname(d.startDate)}dan beri)`:'';
   return `<section class="hero pad"><div class="wrap">
   ${pchips(true,curP)}<div class="dnav"><button id="dPrev" aria-label="Oldingi kun">‹</button><strong>${dname(selDate)}</strong><button id="dNext" aria-label="Keyingi kun" ${isT?'disabled':''}>›</button></div>
   <div class="h2c"><div><p class="k">Sotildi</p><div class="big">${d.sold!=null?`<span class="n" data-v="${d.sold}">0</span>`:'<span style="opacity:.3">—</span>'}</div><p class="k">${d.sold!=null?'qop':d.first?'ertadan hisoblanadi':d.start==null?'avval qoldiqni kiriting':'kun oxirida qoldiqni kiriting'}</p></div>
-  <div class="rq"><p class="k">Qoldiq</p><div class="big">${d.qol!=null?`<span class="n" data-v="${d.qol}">0</span>`:'<span style="opacity:.3">—</span>'}</div><p class="k">${d.qol!=null?'qop omborda':d.expect!=null?'bo\'lishi kerak: '+fmt(d.expect):'kiritilmagan'}</p></div></div>
-  <p class="k" style="margin-top:6px">Chiqarildi: <b>${fmt(d.chiq)}</b> ta</p></div></section>
+  <div class="rq"><p class="k">Qoldiq</p><div class="big">${d.qol!=null?`<span class="n" data-v="${d.qol}">0</span>`:d.expect!=null?`<span style="opacity:.45" class="n" data-v="${d.expect}">0</span>`:'<span style="opacity:.3">—</span>'}</div><p class="k">${d.qol!=null?'qop omborda':d.expect!=null?'hozir bo\'lishi kerak'+(d.startDate?' ('+dname(d.startDate)+'dan)':''):'kiritilmagan'}</p></div></div>
+  <p class="k" style="margin-top:6px">Chiqarildi: <b>${fmt(d.chiq)}</b> ta</p>${lastD&&lastD<selDate?`<button class="lastd" id="dLast">📅 ${dname(selDate)} hali yozilmagan. Oxirgi yozuv: <b>${dname(lastD)}</b> ›</button>`:''}</div></section>
   <div class="pad"><div class="wrap">${verdict(d)}
   <div class="figs rv">
    <div class="fig"><span>Chiqarildi</span><b class="n" data-v="${d.chiq}">0</b>${cmp(d.chiq,y.chiq||null)}</div>
@@ -513,7 +515,7 @@ function vSozlama(){
 
 /* ---------- tugmalar ---------- */
 const bind={
-  bugun(){pBind(p=>{curP=p;render()});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{curP=b.dataset.go;render();scrollTo(0,0)});$('#dPrev').onclick=()=>{selDate=addDays(selDate,-1);render()};$('#dNext').onclick=()=>{if(selDate<today()){selDate=addDays(selDate,1);render()}}},
+  bugun(){pBind(p=>{curP=p;render()});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{curP=b.dataset.go;render();scrollTo(0,0)});$('#dPrev').onclick=()=>{selDate=addDays(selDate,-1);render()};const dl=$('#dLast');if(dl)dl.onclick=()=>{selDate=live().filter(r=>!r.check&&r.date<selDate&&(curP==='all'||rn(r.p)===curP)).map(r=>r.date).sort().pop();render()};$('#dNext').onclick=()=>{if(selDate<today()){selDate=addDays(selDate,1);render()}}},
   kirit(){
     kMsgT=null;
     pBind(p=>{kP=p;try{localStorage.setItem('rodban-kp',p)}catch(e){}render()});
