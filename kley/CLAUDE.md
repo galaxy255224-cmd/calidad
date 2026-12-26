@@ -9,11 +9,11 @@ Foydalanuvchi o'zbekcha (lotin), sodda va qisqa javob kutadi. Dasturchi emas. Ko
 
 ## Rodbandan farqi (ma'lumotlar aralashmasligi uchun)
 - Seh kodi `KLY-XXXX-XXXX`; boshqa boshlanishli kod qabul qilinmaydi. Kod va PIN foydalanuvchida, bu yerga yozilmaydi.
-- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v5` (`sw.js`, har chiqarishda oshiring).
+- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v6` (`sw.js`, har chiqarishda oshiring).
 - `sw.js` faqat `kley-` bilan boshlanadigan eski keshlarni o'chiradi: bitta domenda boshqa ilovalar ham bor.
 - Asosiy rang ko'k `#0f3f66`, sariq `#ffd400`. Qop rasmi (`window.BAG`) va ikonkalar o'ziniki.
-- `img/`: qop.webp, kafel.webp (marmar), kley.webp (yelim) — Google Gemini (Nano Banana 3, ElevenLabs konnektori orqali) yasagan. Rasm almashsa `sw.js` keshini oshiring: rasmlar avval keshdan olinadi.
-- Ochilish (motion dizayn, ~3,1 s): `index.html` dagi bitta vaqt chizig'i (Web Animations). Birinchi varianti telefon va kompyuterda qotgan, sababi: clip-path/letter-spacing/50 ta 3D qatlam har kadrda qayta chizilgan va ilova ostida ma'lumot chizilgan. Shuning uchun: **faqat transform va opacity**, ilova `FREE` gacha chizilmaydi (`__introBusy`), rasmlar decode bo'lgach boshlanadi, 2,5 s da kelmasa ochilishsiz kiradi. Yengil variant: `localStorage['kley-intro']='lite'` (kuchsiz yoki notekis o'ynagan qurilmada o'zi yoqiladi). Kadrni tekshirish: `__intro.forEach(a=>{a.pause();a.currentTime=1300})`. Undan oldingi (plitkali) ochilish: `d4e7dfc`.
+- `img/`: qop.webp, kafel.webp (marmar, kirish ekranida) — Google Gemini yasagan (ElevenLabs konnektori orqali). taroq.webp: o'sha Gemini yelim suratidan to'g'rilangan, takrorlanadigan 7 qirra. shpatel.webp: dastasi `../saten/img/shpatel.webp` dan, tishli tig'i kod bilan. devor.webp: saten'dan. Rasm almashsa `sw.js` keshini oshiring: rasmlar avval keshdan olinadi.
+- Ochilish (~3,8 s) ataylab TINCH, foydalanuvchi shunday so'ragan (saten ochilishi namuna): tishli shpatel kleyni bir marta sekin taraydi → yumshoq almashib qop va yozuv → ilova. Silkinish, zarba, uchadigan bo'lak qo'shmang. Faqat transform va opacity: boshqa usul telefonda va kompyuterda qotgan. Ilova `FREE` gacha chizilmaydi (`__introBusy`), rasmlar 2,5 s da kelmasa ochilishsiz kiradi. Kadrni tekshirish: `__intro.forEach(a=>{a.pause();a.currentTime=900})`. Eski variantlar: harakatli `0c86447`, plitkali `d4e7dfc`.
 
 ## Rodbandan farqi (ishlashi)
 - "Narigi dasturdagi sotuv" va farq YO'Q (foydalanuvchi so'rovi bilan olib tashlangan). Eski `t:'yoz'` yozuvlar bazada qoladi, lekin `live()` ularni chiqarib tashlaydi.
