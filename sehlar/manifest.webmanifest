@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "CALIDAD sehlar",
+  "short_name": "Sehlar",
+  "description": "Alebastr, rodban, kafel kley va saten sehlari bitta dasturda",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#1c1012",
+  "theme_color": "#1c1012",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

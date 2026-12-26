@@ -14,6 +14,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preload" as="image" href="img/qop.webp"><link rel="preload" as="image" href="img/taroq.webp"><link rel="preload" as="image" href="img/shpatel.webp"><link rel="preload" as="image" href="img/devor.webp">
 <script>window.fbReady=new Promise(r=>{window.__fbResolve=r});</script>
+<script>/* "Sehlar" (../sehlar/) dan kirilganmi: qaytish tugmasi chiqadi, ochilish esa har sehda bir marta o'ynaydi */
+try{if(localStorage.getItem('sehlar')){document.documentElement.classList.add('ulangan');window.__seen=!!sessionStorage.getItem('sehlar-kley');sessionStorage.setItem('sehlar-kley','1')}}catch(e){}</script>
 <script type="module" src="fb.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -204,6 +206,9 @@ main{view-transition-name:main}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 .toast{position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;z-index:60;animation:tin .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-20px)}}
+/* "Sehlar" ilovasidan kirilgan bo'lsa: tepada qaytish tugmasi */
+.sehb{display:none}.ulangan .sehb{flex:none;display:grid;justify-items:center;align-content:center;gap:2px;width:52px;height:46px;border-radius:12px;background:var(--y);color:#1a0d0f;text-decoration:none;font-weight:800;font-size:11px;line-height:1.1}.sehb svg{width:20px;height:20px}
+@media (max-width:420px){.ulangan .top .brand,.ulangan .topbar .brand{font-size:16px;line-height:1.15}}
 /* /UMUMIY-CSS */
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff;background:#0f3f66;touch-action:manipulation;will-change:opacity}
@@ -248,7 +253,7 @@ html.intro main,html.intro .tabs{display:none!important}html.intro .live i{anima
 window.BAG=()=>'<span class="bag"><img src="img/qop.webp" width="460" height="762" alt="Kafel kley qopi"></span>';
 // Ochilish (tinch, ~3,8 s): tishli shpatel kleyni bir marta sekin taraydi → sahna yumshoq almashib qop va yozuv chiqadi → ilova.
 // Silkinish, zarba, uchadigan bo'laklar yo'q (foydalanuvchi so'rovi). Faqat transform va opacity: telefonda qotmasligi uchun.
-(function(){const sp=document.getElementById('splash'),H=document.documentElement,FREE=2900,EXIT=3250,END=3800;
+(function(){if(window.__seen){document.getElementById('splash').remove();return}const sp=document.getElementById('splash'),H=document.documentElement,FREE=2900,EXIT=3250,END=3800;
 H.classList.add('intro');window.__introBusy=1;let skip=()=>{skip=null}; // bosilsa: hali boshlanmagan bo'lsa eslab qoladi, boshlangan bo'lsa oxiriga o'tadi
 sp.onclick=()=>skip&&skip();
 const free=()=>{if(!window.__introBusy)return;window.__introBusy=0;H.classList.remove('intro');if(window.__introPend){window.__introPend=0;render()}};
@@ -287,7 +292,7 @@ Promise.all([dom,imgs,font]).then(([,im])=>{if(!im||calm){gone();return}
   requestAnimationFrame(()=>requestAnimationFrame(()=>{A.forEach(a=>a.play());tf=setTimeout(free,FREE);skip=jump;if(early)jump();setTimeout(gone,END+2000)}));
 })})()</script>
 
-<header class="top pad"><div class="wrap"><div class="brand">KAFEL <b>KLEY</b></div><div class="live off" id="live"><i></i><span>…</span></div>
+<header class="top pad"><div class="wrap"><a class="sehb" href="../sehlar/" aria-label="Barcha sehlar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Sehlar</a><div class="brand">KAFEL <b>KLEY</b></div><div class="live off" id="live"><i></i><span>…</span></div>
 <button class="gear" id="gearBtn" aria-label="Sozlama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
 
 <main id="main"></main>
