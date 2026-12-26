@@ -195,36 +195,33 @@ main{view-transition-name:main}
 .toast{position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;z-index:60;animation:tin .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-20px)}}
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;background:#07233a}
-#splash .glue{position:absolute;inset:0;background:#77726a url(img/kley.webp) center/cover}
-#splash .glue::after{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,transparent,rgba(4,16,28,.75))}
-#splash.wait *{animation-play-state:paused!important}
-#swall{position:absolute;inset:0;perspective:900px}
-#swall i{position:absolute;background:#0f3f66 url(img/kafel.webp);border-radius:2px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),inset -1px -1px 0 rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.6);animation:tileIn .62s var(--d) cubic-bezier(.2,.85,.3,1) both;backface-visibility:hidden}
-@keyframes tileIn{0%{opacity:0;transform:translate3d(var(--x),var(--y),420px) rotateX(var(--rx)) rotateY(var(--ry))}35%{opacity:1}78%{transform:translateZ(0) scale(.965)}100%{opacity:1;transform:none}}
-#swall::after{content:'';position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.3) 50%,transparent 58%);transform:translateX(-90%);animation:gloss 1.1s 1.75s ease-in-out both;pointer-events:none}
-@keyframes gloss{to{transform:translateX(90%)}}
-.sbox{position:relative;z-index:2;animation:thud .32s 1.62s ease-out both}
-@keyframes thud{25%{transform:translateY(7px)}60%{transform:translateY(-3px)}}
-.sbox::before{content:'';position:absolute;left:50%;top:40%;width:440px;height:440px;margin:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,170,230,.45),transparent);animation:fadeIn .6s 1.5s both}
-.sstage{position:relative;width:min(58vw,250px,32vh);margin:0 auto 26px}
+#splash{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff;touch-action:manipulation}
+#splash *{will-change:transform}
+#sfx{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 40%,#0f3f66,#04111d)}
+#splash.wait #sfx>*,#splash.wait #sttl{visibility:hidden}
+.sper{position:absolute;inset:0;perspective:1000px}
+#cam,#shake{position:absolute;inset:0;transform-style:preserve-3d}
+#glue{position:absolute;inset:-55% -110%;background:#77726a url(img/kley.webp) center/640px}
+#edge{position:absolute;top:-55%;bottom:-55%;left:-110%;width:26px;background:#ffd400;box-shadow:0 0 60px 14px rgba(255,212,0,.55)}
+#cam i{position:absolute;background:#0f3f66 url(img/kafel.webp);border-radius:3px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.25),inset -2px -2px 0 rgba(0,0,0,.5);backface-visibility:hidden}
+#fog{position:absolute;inset:0;background:linear-gradient(#04111d 4%,rgba(4,17,29,.55) 32%,transparent 60%)}
+#vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 42%,transparent 30%,rgba(3,12,22,.72))}
+#beam{position:absolute;inset:-30%;background:linear-gradient(112deg,transparent 44%,rgba(255,255,255,.26) 50%,transparent 56%)}
+#ring{position:absolute;left:50%;top:41%;width:240px;height:240px;margin:-120px;border-radius:50%;border:7px solid #ffd400}
+#sbag{position:absolute;left:50%;top:41%;width:min(56vw,250px,31vh);transform:translate(-50%,-50%);perspective:900px}
+#sbag img{display:block;width:100%;height:auto}#sbag .gh{position:absolute;inset:0}
+#sbag .bsh{position:absolute;left:4%;right:4%;bottom:-9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+#sbag .chip{position:absolute;left:50%;top:72%;background:#1b5a8c url(img/kafel.webp) 40% 40%/300px}
+#sbag .puff{position:absolute;left:50%;top:92%;width:70px;height:70px;margin:-35px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,220,208,.8),transparent)}
+#sttl{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;font-size:min(13.2vw,64px);line-height:1.15;transform-origin:0 0}
+#sttl u{display:inline-block;overflow:hidden;vertical-align:top;text-decoration:none}#sttl u b{display:inline-block;font-weight:900}
+#sline{position:absolute;height:5px;border-radius:3px;background:#ffd400;transform-origin:0 50%}
+#ssub{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:16px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase}
+#sband{position:absolute;left:-10%;width:120%;height:16px;background:#ffd400;box-shadow:0 0 34px rgba(255,212,0,.6)}
+@keyframes fadeIn{from{opacity:0}}
 .bag{position:relative;display:block}.bag img{display:block;width:100%;height:auto}
-.bag::after{content:'';position:absolute;inset:0;-webkit-mask:url(img/qop.webp) 0 0/100% 100%;mask:url(img/qop.webp) 0 0/100% 100%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat 200% 0/260% 100%;animation:bagShine 4s 2s ease-in-out infinite}
+.bag::after{content:'';position:absolute;inset:0;-webkit-mask:url(img/qop.webp) 0 0/100% 100%;mask:url(img/qop.webp) 0 0/100% 100%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat 200% 0/260% 100%;animation:bagShine 4s 1s ease-in-out infinite}
 @keyframes bagShine{0%{background-position:130% 0}45%,100%{background-position:-60% 0}}
-.sstage .bag{transform-origin:50% 100%;animation:drop .62s 1s cubic-bezier(.55,0,.9,.55) both,land .5s 1.62s ease-out;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
-@keyframes drop{from{transform:translateY(-105vh) rotate(-16deg) scale(1.15)}to{transform:none}}
-@keyframes land{0%{transform:scale(1.1,.87)}45%{transform:scale(.96,1.05) translateY(-12px)}75%{transform:scale(1.02,.985)}100%{transform:none}}
-.dust{position:absolute;bottom:-6px;left:50%;width:46px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(225,220,210,.85),transparent);opacity:0;animation:dust 1.1s 1.6s cubic-bezier(.1,.7,.3,1)}
-@keyframes dust{0%{opacity:1;transform:translate(-50%,0) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(3)}}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeIn{from{opacity:0}}
-/* yopilish: plitkalar to'kilib, ilova ochiladi */
-#splash.out{background:none;pointer-events:none}
-#splash.out .glue,#splash.out #swall::after{display:none}
-#splash.out .sbox{animation:boxOut .4s ease-in forwards}
-@keyframes boxOut{to{opacity:0;transform:scale(1.25)}}
-#splash.out #swall i{animation:tileOut .6s var(--o) cubic-bezier(.5,0,.9,.5) forwards}
-@keyframes tileOut{to{opacity:0;transform:translate3d(0,46vh,160px) rotateX(-75deg) rotateZ(var(--rz))}}
-.stitle{background:linear-gradient(90deg,#fff 40%,#ffd400 50%,#fff 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
 .ghero{position:relative;height:290px;display:grid;place-items:center;margin:4px 0 18px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,rgba(3,14,24,.9) 3px,transparent 3px) -1px 0/25% 100%,linear-gradient(rgba(3,14,24,.9) 3px,transparent 3px) 0 -1px/100% 33.4%,#0f3f66 url(img/kafel.webp) center/cover;box-shadow:0 14px 30px rgba(7,35,58,.35)}
 .ghero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,170,230,.55),transparent);animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{transform:scale(1.15);opacity:.6}}
@@ -233,35 +230,79 @@ main{view-transition-name:main}
 @keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
 .gate h2,.gate>.sub,.gate label,.gate input,.gate>button,.gate .or,.gate .panel{animation:up .6s both}
 .gate h2{animation-delay:.3s}.gate>.sub{animation-delay:.38s}.gate label{animation-delay:.45s}.gate input{animation-delay:.5s}.gate>button{animation-delay:.58s}.gate .or{animation-delay:.66s}.gate .panel{animation-delay:.74s}
-.stitle{font-size:34px;font-weight:900;letter-spacing:.08em;animation:up .6s 1.75s both}
-.stitle b{color:var(--y)}
-.ssub{font-weight:700;animation:up .6s 1.9s both}.stitle,.ssub,#spn{filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
-.sbar{width:220px;height:8px;background:rgba(255,255,255,.2);border-radius:4px;margin:22px auto 8px;overflow:hidden}
-.sbar i{display:block;height:100%;width:0;background:var(--y);border-radius:4px}
-@media(max-height:560px){.sstage{margin-bottom:8px}.sbar{margin-top:8px}}
-#spn{font-weight:900;font-size:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="splash" class="wait"><div class="glue"></div><div id="swall"></div><div class="sbox"><div class="sstage" id="sbag"></div><div class="stitle">KAFEL <b>KLEY</b></div><div class="ssub">Seh hisoboti</div><div class="sbar"><i id="spb"></i></div><div id="spn">0%</div></div></div>
+<div id="splash" class="wait" aria-hidden="true"><div id="sfx"><div class="sper"><div id="shake"><div id="cam"><div id="glue"></div><div id="edge"></div></div></div></div><div id="fog"></div><div id="vig"></div><div id="beam"></div><div id="ring"></div><div id="sbag"></div><div id="sline"></div><div id="ssub">Seh hisoboti</div></div><div id="sband" hidden></div><div id="sttl"></div></div>
 <script>
 // Qop rasmi (Google Gemini'da yasalgan): ochilish va kirish ekranida
 window.BAG=()=>'<span class="bag"><img src="img/qop.webp" width="460" height="762" alt="Kafel kley qopi"></span>';
-// Ochilish: yelim ustiga plitkalar terilib devor bo'ladi, keyin qop tushadi; yopilishda plitkalar to'kiladi
-(function(){const $=i=>document.getElementById(i),sp=$('splash'),w=innerWidth,h=innerHeight,cols=w<600?4:8,s=w/cols,rows=Math.ceil(h/s),H=rows*s,k=Math.max(w/600,H/1067),bw=600*k,bh=1067*k,R=(a)=>(Math.random()-.5)*a;
-$('sbag').innerHTML=BAG()+Array.from({length:12},(_,i)=>`<i class="dust" style="--dx:${(i-5.5)*26}px;--dy:${-8-(i%3)*18}px"></i>`).join('');
-let t='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const q=(r/rows+c/cols)/2;
-t+=`<i style="left:${c*s}px;top:${r*s}px;width:${s-3}px;height:${s-3}px;background-size:${bw}px ${bh}px;background-position:${(w-bw)/2-c*s}px ${(H-bh)/2-r*s}px;--d:${(.05+q*.85+Math.random()*.12).toFixed(2)}s;--o:${(q*.4+Math.random()*.08).toFixed(2)}s;--x:${R(240)|0}px;--y:${(80+Math.random()*160)|0}px;--rx:${R(150)|0}deg;--ry:${R(150)|0}deg;--rz:${R(50)|0}deg"></i>`}
-$('swall').innerHTML=t;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,D=calm?900:3000,n=$('spn'),b=$('spb');let done=0;
-const close=()=>{if(done)return;done=1;sp.classList.remove('wait');sp.classList.add('out');setTimeout(()=>sp.remove(),calm?0:1150)};
-sp.onclick=close; // bosilsa, kutmasdan ochiladi
+// Ochilish (motion dizayn, ~3,5 s). Bitta vaqt chizig'i: hamma harakat ms da, shu yerda.
+// 0 yelim surtiladi, kamera past va yaqin → 350 plitkalar to'lqin bo'lib tushadi, kamera ko'tariladi → 1650 qop uriladi,
+// zarba plitkalardan o'tadi → 1800 harflar chiqadi → EXIT ekran yuqoriga yig'iladi, yozuv ilova sarlavhasiga borib o'tiradi
+(function(){const $=i=>document.getElementById(i),sp=$('splash'),EXIT=2850,END=3500,HIT=1650;
 const load=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u});
+const dom=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r,{once:true}):r());
+$('sttl').innerHTML=[...'KAFEL KLEY'].map((c,i)=>c===' '?'<u>&nbsp;</u>':`<u><b${i>5?' style="color:#ffd400"':''}>${c}</b></u>`).join('');
 // Rasmlar kelguncha kutadi, lekin sekin internetda 1,5 soniyadan ko'p emas
-Promise.race([Promise.all(['img/kafel.webp','img/qop.webp','img/kley.webp'].map(load)),new Promise(r=>setTimeout(r,1500))]).then(()=>{sp.classList.remove('wait');const t0=performance.now();
-const f=t=>{const q=Math.max(0,Math.min(1,(t-t0)/(D-150))),e=1-(1-q)**2;n.textContent=Math.round(e*100)+'%';b.style.width=e*100+'%';if(q<1&&!done)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(close,D)})})()</script>
+Promise.all([dom,Promise.race([Promise.all(['img/kafel.webp','img/qop.webp','img/kley.webp'].map(load)),new Promise(r=>setTimeout(r,1500))])]).then(()=>{
+  const w=innerWidth,h=innerHeight,gone=()=>{sp.remove();document.querySelector('.top .brand').style.visibility=''};
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!sp.animate;
+  // yozuv joyi: qop ostida, markazda
+  const T=$('sttl'),tr=T.getBoundingClientRect(),tx=(w-tr.width)/2,ty=Math.min(h*.41+Math.min(w*.56,250,h*.31)*.83+h*.035,h-tr.height-70);
+  $('sline').style.cssText=`left:${tx}px;top:${ty+tr.height+4}px;width:${tr.width}px`;$('ssub').style.top=ty+tr.height+20+'px';
+  const img='<img src="img/qop.webp" alt="">',B=$('sbag');B.innerHTML='<div class="bsh"></div>'+(calm?img:'<div class="gh">'+img+'</div><div class="gh">'+img+'</div><div id="bagm">'+img+'</div>');
+  if(calm){T.style.transform=`translate(${tx}px,${ty}px)`;['ring','beam','edge','fog'].forEach(i=>$(i).remove());sp.classList.remove('wait');sp.onclick=gone;setTimeout(gone,900);return}
+  const A=[],go=(el,kf,at,dur,ease='linear',fill='both')=>{const a=el.animate(kf,{delay:at,duration:dur,easing:ease,fill});a.pause();A.push(a);return a};
+  const OUT='cubic-bezier(.16,1,.3,1)',INOUT='cubic-bezier(.7,0,.2,1)',IN='cubic-bezier(.6,0,.9,.4)',R=a=>(Math.random()-.5)*a;
+  /* 1. yelim: sariq chiziq ortidan ochiladi */
+  const gw=w*3.2;go($('glue'),[{clipPath:'inset(0 72% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],0,620,'cubic-bezier(.5,0,.2,1)');
+  go($('edge'),[{transform:`translateX(${gw*.28}px)`},{transform:`translateX(${gw}px)`}],0,620,'cubic-bezier(.5,0,.2,1)');go($('edge'),[{opacity:1},{opacity:0}],560,80);
+  /* 2. plitkalar: bitta to'lqin; ekrandan tashqarida ham bor, kamera qiya turganda chet ko'rinmasin */
+  const phone=w<600,cols=phone?3:7,s=w/cols,mr=2,mc=phone?1:1,rows=Math.ceil(h/s),k=Math.max(w*(1+2*mc/cols)/600,(rows+2*mr)*s/1067),bw=600*k,bh=1067*k,cx=w/2,cy=h*.41,cam=$('cam');
+  const far=Math.hypot(w,h);
+  for(let r=-mr;r<rows+mr;r++)for(let c=-mc;c<cols+mc;c++){const x=c*s,y=r*s,e=document.createElement('i');
+    e.style.cssText=`left:${x}px;top:${y}px;width:${s-4}px;height:${s-4}px;background-size:${bw}px ${bh}px;background-position:${(w-bw)/2-x}px ${(rows*s-bh)/2-y}px`;cam.appendChild(e);
+    const q=((r+mr)/(rows+2*mr)*.65+(c+mc)/(cols+2*mc)*.35),at=1100-q*760+R(70); // pastdan (yaqindan) uzoqqa
+    go(e,[{transform:`translate3d(${R(60)}px,${R(60)}px,${560+R(200)}px) rotateX(${60+R(60)}deg) rotateY(${R(80)}deg)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],at,560,'cubic-bezier(.3,.75,.25,1)');
+    const d=Math.hypot(x+s/2-cx,y+s/2-cy)/far,amp=Math.max(0,1-d*1.15);
+    if(amp>.05)go(e,[{scale:'1',translate:'0 0 0'},{scale:String(1-.13*amp),translate:'0 0 0',offset:.3},{scale:String(1+.05*amp),translate:`0 0 ${34*amp}px`,offset:.62},{scale:'1',translate:'0 0 0'}],HIT+d*520,480,'ease-out')}
+  /* kamera: past-yaqin → ko'tarilib to'g'ri → sekin yaqinlashadi */
+  go(cam,[{transform:'translate3d(0,6vh,330px) rotateX(62deg) rotateZ(-34deg)',easing:'cubic-bezier(.35,0,.5,1)'},{transform:'translate3d(0,2vh,90px) rotateX(44deg) rotateZ(-15deg)',offset:.33,easing:'cubic-bezier(.6,0,.15,1)'},{transform:'translate3d(0,0,0) rotateX(0deg) rotateZ(0deg)',offset:.56,easing:'cubic-bezier(.3,0,.7,1)'},{transform:'translate3d(0,0,70px) rotateX(0deg) rotateZ(0deg)'}],0,EXIT+150);
+  go($('fog'),[{opacity:1},{opacity:0}],850,650);
+  go($('shake'),[{transform:'none'},{transform:'translate(-7px,13px) rotate(-.7deg)',offset:.14},{transform:'translate(6px,-9px) rotate(.5deg)',offset:.32},{transform:'translate(-4px,5px)',offset:.52},{transform:'translate(2px,-2px)',offset:.74},{transform:'none'}],HIT,420);
+  /* 3. qop kamera ortidan uchib kelib uriladi; ikkita iz = harakat xiralashuvi */
+  const fly=[{transform:'translate3d(46vw,72vh,520px) rotateZ(38deg) rotateY(-50deg)',opacity:0},{opacity:1,offset:.12},{transform:'translate3d(0,0,0) rotateZ(0deg) rotateY(0deg)',opacity:1}],FE='cubic-bezier(.45,.05,.55,.95)';
+  const gh=B.querySelectorAll('.gh');[...gh].forEach((g,i)=>{go(g,fly,HIT-560+(2-i)*38,560,FE);go(g,[{opacity:.28-.1*(1-i)},{opacity:0}],HIT-10,60)});
+  const bm=$('bagm');go(bm,fly,HIT-560,560,FE);
+  go(bm,[{scale:'1.09 .88',translate:'0 6%'},{scale:'.965 1.05',translate:'0 -3%',offset:.35},{scale:'1.015 .985',translate:'0 0',offset:.66},{scale:'1',translate:'0 0'}],HIT,560,'ease-out','forwards');
+  go(B.querySelector('.bsh'),[{opacity:0,transform:'scale(2.2)'},{opacity:1,transform:'none'}],HIT-230,230,IN);
+  go($('ring'),[{transform:'scale(.35)',opacity:0},{opacity:.95,offset:.04},{transform:`scale(${Math.max(3.4,w/200)})`,opacity:0}],HIT,680,OUT);
+  for(let i=0;i<16;i++){const e=document.createElement('div'),z=9+Math.random()*20,a=Math.PI*(1.04+.92*i/15),v=130+Math.random()*190;e.className='chip';e.style.cssText=`width:${z}px;height:${z}px;clip-path:polygon(${R(30)+20}% 0,100% ${20+R(30)}%,${70+R(40)}% 100%,0 ${70+R(40)}%)`;B.insertBefore(e,bm);
+    const X=Math.cos(a)*v,Y=Math.sin(a)*v;go(e,[{transform:'translate3d(0,0,0)',opacity:0},{opacity:1,offset:.02},{transform:`translate3d(${X*.8}px,${Y}px,120px) rotate3d(1,1,0,${200+R(200)}deg)`,offset:.45,opacity:1,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate3d(${X*1.25}px,${h*.55}px,190px) rotate3d(1,1,0,${520+R(200)}deg)`,opacity:0}],HIT,980,'cubic-bezier(.1,.7,.4,1)')}
+  for(let i=0;i<8;i++){const e=document.createElement('div');e.className='puff';B.appendChild(e);go(e,[{transform:'scale(.4)',opacity:0},{opacity:.9,offset:.05},{transform:`translate(${(i-3.5)*46}px,${-6-(i%3)*16}px) scale(2.8)`,opacity:0}],HIT,900,OUT)}
+  go($('beam'),[{transform:'translateX(-70%)'},{transform:'translateX(70%)'}],1950,800,INOUT);
+  /* 4. harflar niqob ichidan bittalab, chiziq, kichik yozuv */
+  T.querySelectorAll('b').forEach((b,i)=>go(b,[{transform:'translateY(115%) rotate(14deg)'},{transform:'none'}],1780+i*42,520,OUT));
+  go($('sline'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],2020,560,INOUT);
+  go($('ssub'),[{opacity:0,letterSpacing:'.8em'},{opacity:1,letterSpacing:'.34em'}],2150,560,OUT);
+  /* 5. o'tish: sariq chiziq ekranni yuqoriga yig'adi, yozuv sarlavhaga borib o'tiradi */
+  const br=document.querySelector('.top .brand'),rg=document.createRange();rg.selectNodeContents(br);const b=rg.getBoundingClientRect(),sc=b.width/tr.width;
+  go(T,[{transform:`translate(${tx}px,${ty}px) scale(1)`},{transform:`translate(${b.left}px,${b.top+(b.height-tr.height*sc)/2}px) scale(${sc})`}],EXIT,470,INOUT);
+  br.style.visibility='hidden'; // yozuv yetib kelguncha sarlavhadagi asli ko'rinmaydi
+  const D=Math.max(70,w*.2),sx=$('sfx'),band=$('sband');
+  const P=y=>`polygon(0 -10px,${w}px -10px,${w}px ${y-D}px,0 ${y}px)`;
+  go(sx,[{clipPath:P(h+D+20)},{clipPath:P(-10)}],EXIT,END-EXIT,INOUT);
+  band.hidden=false;const rot=`rotate(${-Math.atan2(D,w)}rad)`,Y=y=>y-D/2-8;go(band,[{transform:`translateY(${Y(h+D+20)}px) ${rot}`},{transform:`translateY(${Y(-10)}px) ${rot}`}],EXIT,END-EXIT,INOUT);
+  go(B,[{scale:'1',opacity:1},{scale:'1.05',opacity:1,offset:.3,easing:'ease-in'},{scale:'.55',opacity:0}],EXIT-60,300);
+  ['sline','ssub'].forEach(i=>go($(i),[{opacity:1},{opacity:0}],EXIT-10,150,'linear','forwards'));
+  sp.classList.remove('wait');const last=go(sp,[{opacity:1},{opacity:1}],0,END);last.onfinish=gone;
+  A.forEach(a=>a.play());window.__intro=A;setTimeout(gone,END+2500);
+  // bosilsa, darhol oxirgi o'tishga sakraydi
+  sp.onclick=()=>{if((last.currentTime||0)<EXIT)A.forEach(a=>{a.currentTime=EXIT})};
+})})()</script>
 
 <header class="top pad"><div class="wrap"><div class="brand">KAFEL <b>KLEY</b></div><div class="live off" id="live"><i></i><span>…</span></div>
 <button class="gear" id="gearBtn" aria-label="Sozlama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
