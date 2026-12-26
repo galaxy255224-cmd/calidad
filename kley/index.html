@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preload" as="image" href="img/kafel.webp"><link rel="preload" as="image" href="img/qop.webp"><link rel="preload" as="image" href="img/kley.webp">
 <script>window.fbReady=new Promise(r=>{window.__fbResolve=r});</script>
 <script type="module" src="fb.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,57 +195,73 @@ main{view-transition-name:main}
 .toast{position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;z-index:60;animation:tin .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-20px)}}
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(90% 60% at 50% 42%,#1b6aa5 0%,#0f3f66 45%,#07233a 100%);display:grid;place-items:center;color:#fff;text-align:center}
-#splash.out{animation:spOut .8s cubic-bezier(.7,0,.2,1) forwards}
-@keyframes spOut{to{opacity:0;transform:scale(1.15);visibility:hidden}}
-.sstage{position:relative;width:170px;height:220px;margin:0 auto 18px}
-.srays{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(rgba(255,212,0,.13) 0 10deg,transparent 10deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:spin 14s linear infinite,fadeIn 1s .6s both}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;background:#07233a}
+#splash .glue{position:absolute;inset:0;background:#77726a url(img/kley.webp) center/cover}
+#splash .glue::after{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,transparent,rgba(4,16,28,.75))}
+#splash.wait *{animation-play-state:paused!important}
+#swall{position:absolute;inset:0;perspective:900px}
+#swall i{position:absolute;background:#0f3f66 url(img/kafel.webp);border-radius:2px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),inset -1px -1px 0 rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.6);animation:tileIn .62s var(--d) cubic-bezier(.2,.85,.3,1) both;backface-visibility:hidden}
+@keyframes tileIn{0%{opacity:0;transform:translate3d(var(--x),var(--y),420px) rotateX(var(--rx)) rotateY(var(--ry))}35%{opacity:1}78%{transform:translateZ(0) scale(.965)}100%{opacity:1;transform:none}}
+#swall::after{content:'';position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.3) 50%,transparent 58%);transform:translateX(-90%);animation:gloss 1.1s 1.75s ease-in-out both;pointer-events:none}
+@keyframes gloss{to{transform:translateX(90%)}}
+.sbox{position:relative;z-index:2;animation:thud .32s 1.62s ease-out both}
+@keyframes thud{25%{transform:translateY(7px)}60%{transform:translateY(-3px)}}
+.sbox::before{content:'';position:absolute;left:50%;top:40%;width:440px;height:440px;margin:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,170,230,.45),transparent);animation:fadeIn .6s 1.5s both}
+.sstage{position:relative;width:min(58vw,250px,32vh);margin:0 auto 26px}
+.bag{position:relative;display:block}.bag img{display:block;width:100%;height:auto}
+.bag::after{content:'';position:absolute;inset:0;-webkit-mask:url(img/qop.webp) 0 0/100% 100%;mask:url(img/qop.webp) 0 0/100% 100%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat 200% 0/260% 100%;animation:bagShine 4s 2s ease-in-out infinite}
+@keyframes bagShine{0%{background-position:130% 0}45%,100%{background-position:-60% 0}}
+.sstage .bag{transform-origin:50% 100%;animation:drop .62s 1s cubic-bezier(.55,0,.9,.55) both,land .5s 1.62s ease-out;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
+@keyframes drop{from{transform:translateY(-105vh) rotate(-16deg) scale(1.15)}to{transform:none}}
+@keyframes land{0%{transform:scale(1.1,.87)}45%{transform:scale(.96,1.05) translateY(-12px)}75%{transform:scale(1.02,.985)}100%{transform:none}}
+.dust{position:absolute;bottom:-6px;left:50%;width:46px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(225,220,210,.85),transparent);opacity:0;animation:dust 1.1s 1.6s cubic-bezier(.1,.7,.3,1)}
+@keyframes dust{0%{opacity:1;transform:translate(-50%,0) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(3)}}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeIn{from{opacity:0}}
-.sstage .bagsvg{position:relative;width:170px;animation:drop 1.1s cubic-bezier(.5,0,.75,0) both,land .5s 1.1s ease-out both;transform-origin:50% 100%;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
-@keyframes drop{0%{transform:translateY(-110vh) rotate(-30deg)}100%{transform:translateY(0) rotate(0)}}
-@keyframes land{0%{transform:scale(1.12,.84)}45%{transform:scale(.94,1.08) translateY(-14px)}100%{transform:none}}
-.dust{position:absolute;bottom:0;left:50%;width:14px;height:14px;border-radius:50%;background:#fff;opacity:0;animation:dust .9s 1.08s ease-out both}
-@keyframes dust{0%{opacity:.9;transform:translate(-50%,0) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(2.4)}}
-.bagsvg .shine{animation:shine 2.6s 1.4s ease-in-out infinite}
-@keyframes shine{0%{transform:translateX(-120px)}55%,100%{transform:translateX(260px)}}
+/* yopilish: plitkalar to'kilib, ilova ochiladi */
+#splash.out{background:none;pointer-events:none}
+#splash.out .glue,#splash.out #swall::after{display:none}
+#splash.out .sbox{animation:boxOut .4s ease-in forwards}
+@keyframes boxOut{to{opacity:0;transform:scale(1.25)}}
+#splash.out #swall i{animation:tileOut .6s var(--o) cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes tileOut{to{opacity:0;transform:translate3d(0,46vh,160px) rotateX(-75deg) rotateZ(var(--rz))}}
 .stitle{background:linear-gradient(90deg,#fff 40%,#ffd400 50%,#fff 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
-.ghero{position:relative;height:250px;display:grid;place-items:center;margin:4px 0 6px}
-.ghero::before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,212,0,.55),transparent);animation:glow 3s ease-in-out infinite}
+.ghero{position:relative;height:290px;display:grid;place-items:center;margin:4px 0 18px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,rgba(3,14,24,.9) 3px,transparent 3px) -1px 0/25% 100%,linear-gradient(rgba(3,14,24,.9) 3px,transparent 3px) 0 -1px/100% 33.4%,#0f3f66 url(img/kafel.webp) center/cover;box-shadow:0 14px 30px rgba(7,35,58,.35)}
+.ghero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,170,230,.55),transparent);animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{transform:scale(1.15);opacity:.6}}
-.ghero .bagsvg{position:relative;width:170px;animation:pop .9s cubic-bezier(.3,1.6,.5,1) both,bob 3.2s .9s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.ghero .bag{width:150px;animation:pop .9s cubic-bezier(.3,1.6,.5,1) both,bob 3.2s .9s ease-in-out infinite;filter:drop-shadow(0 16px 16px rgba(0,0,0,.55))}
 @keyframes pop{from{transform:scale(.2) rotate(-25deg);opacity:0}}
 @keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
-.hbag{position:absolute;right:4px;top:118px;width:96px;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
 .gate h2,.gate>.sub,.gate label,.gate input,.gate>button,.gate .or,.gate .panel{animation:up .6s both}
 .gate h2{animation-delay:.3s}.gate>.sub{animation-delay:.38s}.gate label{animation-delay:.45s}.gate input{animation-delay:.5s}.gate>button{animation-delay:.58s}.gate .or{animation-delay:.66s}.gate .panel{animation-delay:.74s}
-.stitle{font-size:34px;font-weight:900;letter-spacing:.08em;animation:up .7s .5s both}
+.stitle{font-size:34px;font-weight:900;letter-spacing:.08em;animation:up .6s 1.75s both}
 .stitle b{color:var(--y)}
-.ssub{opacity:.8;font-weight:700;animation:up .7s .7s both}
+.ssub{font-weight:700;animation:up .6s 1.9s both}.stitle,.ssub,#spn{filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
 .sbar{width:220px;height:8px;background:rgba(255,255,255,.2);border-radius:4px;margin:22px auto 8px;overflow:hidden}
 .sbar i{display:block;height:100%;width:0;background:var(--y);border-radius:4px}
+@media(max-height:560px){.sstage{margin-bottom:8px}.sbar{margin-top:8px}}
 #spn{font-weight:900;font-size:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="splash"><div><div class="sstage"><div class="srays"></div><div id="sbag"></div></div><div class="stitle">KAFEL <b>KLEY</b></div><div class="ssub">Seh hisoboti</div><div class="sbar"><i id="spb"></i></div><div id="spn">0%</div></div></div>
+<div id="splash" class="wait"><div class="glue"></div><div id="swall"></div><div class="sbox"><div class="sstage" id="sbag"></div><div class="stitle">KAFEL <b>KLEY</b></div><div class="ssub">Seh hisoboti</div><div class="sbar"><i id="spb"></i></div><div id="spn">0%</div></div></div>
 <script>
-// Kafel kley qopi rasmi (SVG): splash, kirish ekrani va Bugun bo'limida
-window.BAG=(c='')=>{const u='b'+Math.random().toString(36).slice(2,7);return `<svg class="bagsvg ${c}" viewBox="0 0 200 262" aria-hidden="true"><defs><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#c9d3da"/><stop offset=".4" stop-color="#ffffff"/><stop offset=".75" stop-color="#eef3f6"/><stop offset="1" stop-color="#b3c0c9"/></linearGradient><clipPath id="${u}c"><path d="M22 16Q100 2 178 16L188 238Q100 256 12 238Z"/></clipPath></defs>
-<path d="M22 16Q100 2 178 16L188 238Q100 256 12 238Z" fill="url(#${u}g)"/><g clip-path="url(#${u}c)">
-<path d="M10 4H190V30Q100 16 10 30Z" fill="#8fa1ad" opacity=".55"/>
-<text x="100" y="66" font-size="30" font-weight="900" text-anchor="middle" fill="#0f3f66" font-family="Montserrat,Arial" letter-spacing="3">KAFEL</text>
-<path d="M0 90L200 76L198 144L0 156Z" fill="#0f3f66"/><path d="M0 90L200 76L199 86L0 100Z" fill="#1b6aa5"/>
-<text x="100" y="134" font-size="42" font-weight="900" text-anchor="middle" fill="#ffd400" font-family="Montserrat,Arial" transform="rotate(-3.5 100 122)" letter-spacing="2">KLEY</text>
-<text x="100" y="175" font-size="12" font-weight="800" text-anchor="middle" fill="#0f3f66" font-family="Montserrat,Arial" letter-spacing=".5">ПЛИТОЧНЫЙ КЛЕЙ</text>
-<g stroke="#fff" stroke-width="3"><rect x="34" y="186" width="32" height="25" fill="#1b6aa5"/><rect x="66" y="186" width="32" height="25" fill="#8cc4e8"/><rect x="34" y="211" width="32" height="25" fill="#8cc4e8"/><rect x="66" y="211" width="32" height="25" fill="#1b6aa5"/></g>
-<path d="M116 192h52v28h-6v7h-6v-7h-7v7h-6v-7h-7v7h-6v-7h-7v7h-7z" fill="#8f9ba3"/><rect x="126" y="198" width="32" height="9" rx="4.5" fill="#ffd400"/>
-<path class="shine" d="M30 0H62L22 262H-10Z" fill="#fff" opacity=".45"/></g></svg>`};
-(function(){const st=document.getElementById('sbag');st.outerHTML=BAG()+Array.from({length:10},(_,i)=>`<i class="dust" style="--dx:${(i-4.5)*22}px;--dy:${-10-(i%3)*14}px"></i>`).join('');})();
-(function(){const t0=performance.now(),D=2600,n=document.getElementById('spn'),b=document.getElementById('spb');
-function f(t){const q=Math.min(1,(t-t0)/D),e=1-(1-q)**2;n.textContent=Math.round(e*100)+'%';b.style.width=e*100+'%';if(q<1)requestAnimationFrame(f)}requestAnimationFrame(f);
-setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out');setTimeout(()=>s.remove(),900)},D+150)})()</script>
+// Qop rasmi (Google Gemini'da yasalgan): ochilish va kirish ekranida
+window.BAG=()=>'<span class="bag"><img src="img/qop.webp" width="460" height="762" alt="Kafel kley qopi"></span>';
+// Ochilish: yelim ustiga plitkalar terilib devor bo'ladi, keyin qop tushadi; yopilishda plitkalar to'kiladi
+(function(){const $=i=>document.getElementById(i),sp=$('splash'),w=innerWidth,h=innerHeight,cols=w<600?4:8,s=w/cols,rows=Math.ceil(h/s),H=rows*s,k=Math.max(w/600,H/1067),bw=600*k,bh=1067*k,R=(a)=>(Math.random()-.5)*a;
+$('sbag').innerHTML=BAG()+Array.from({length:12},(_,i)=>`<i class="dust" style="--dx:${(i-5.5)*26}px;--dy:${-8-(i%3)*18}px"></i>`).join('');
+let t='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const q=(r/rows+c/cols)/2;
+t+=`<i style="left:${c*s}px;top:${r*s}px;width:${s-3}px;height:${s-3}px;background-size:${bw}px ${bh}px;background-position:${(w-bw)/2-c*s}px ${(H-bh)/2-r*s}px;--d:${(.05+q*.85+Math.random()*.12).toFixed(2)}s;--o:${(q*.4+Math.random()*.08).toFixed(2)}s;--x:${R(240)|0}px;--y:${(80+Math.random()*160)|0}px;--rx:${R(150)|0}deg;--ry:${R(150)|0}deg;--rz:${R(50)|0}deg"></i>`}
+$('swall').innerHTML=t;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,D=calm?900:3000,n=$('spn'),b=$('spb');let done=0;
+const close=()=>{if(done)return;done=1;sp.classList.remove('wait');sp.classList.add('out');setTimeout(()=>sp.remove(),calm?0:1150)};
+sp.onclick=close; // bosilsa, kutmasdan ochiladi
+const load=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u});
+// Rasmlar kelguncha kutadi, lekin sekin internetda 1,5 soniyadan ko'p emas
+Promise.race([Promise.all(['img/kafel.webp','img/qop.webp','img/kley.webp'].map(load)),new Promise(r=>setTimeout(r,1500))]).then(()=>{sp.classList.remove('wait');const t0=performance.now();
+const f=t=>{const q=Math.max(0,Math.min(1,(t-t0)/(D-150))),e=1-(1-q)**2;n.textContent=Math.round(e*100)+'%';b.style.width=e*100+'%';if(q<1&&!done)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(close,D)})})()</script>
 
 <header class="top pad"><div class="wrap"><div class="brand">KAFEL <b>KLEY</b></div><div class="live off" id="live"><i></i><span>…</span></div>
 <button class="gear" id="gearBtn" aria-label="Sozlama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>

@@ -9,9 +9,11 @@ Foydalanuvchi o'zbekcha (lotin), sodda va qisqa javob kutadi. Dasturchi emas. Ko
 
 ## Rodbandan farqi (ma'lumotlar aralashmasligi uchun)
 - Seh kodi `KLY-XXXX-XXXX`; boshqa boshlanishli kod qabul qilinmaydi. Kod va PIN foydalanuvchida, bu yerga yozilmaydi.
-- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v2` (`sw.js`, har chiqarishda oshiring).
+- `localStorage` kalitlari `kley-*`, Firebase ilova nomi `'kley'` (`fb.js`), kesh `kley-v3` (`sw.js`, har chiqarishda oshiring).
 - `sw.js` faqat `kley-` bilan boshlanadigan eski keshlarni o'chiradi: bitta domenda boshqa ilovalar ham bor.
 - Asosiy rang ko'k `#0f3f66`, sariq `#ffd400`. Qop rasmi (`window.BAG`) va ikonkalar o'ziniki.
+- `img/`: qop.webp, kafel.webp (marmar), kley.webp (yelim) — Google Gemini (Nano Banana 3, ElevenLabs konnektori orqali) yasagan. Rasm almashsa `sw.js` keshini oshiring: rasmlar avval keshdan olinadi.
+- Ochilish: yelim → plitkalar terilib devor bo'ladi → qop tushadi → plitkalar to'kilib ilova ochiladi. Bosilsa darhol ochiladi.
 
 ## Rodbandan farqi (ishlashi)
 - "Narigi dasturdagi sotuv" va farq YO'Q (foydalanuvchi so'rovi bilan olib tashlangan). Eski `t:'yoz'` yozuvlar bazada qoladi, lekin `live()` ularni chiqarib tashlaydi.
