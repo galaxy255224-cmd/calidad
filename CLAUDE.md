@@ -49,3 +49,6 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 
 ## Rodban sexi ilovasi
 - `rodban/` papkada alohida ilova: https://galaxy255224-cmd.github.io/calidad/rodban/ . Tafsilot `rodban/CLAUDE.md` da.
+
+## Kafel kley sehi ilovasi
+- `kley/` papkada alohida ilova (rodban nusxasi): https://galaxy255224-cmd.github.io/calidad/kley/ . Tafsilot `kley/CLAUDE.md` da.
