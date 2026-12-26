@@ -232,7 +232,7 @@ main{view-transition-name:main}
 .bagsvg .shine{animation:shine 2.6s 1.4s ease-in-out infinite}
 @keyframes shine{0%{transform:translateX(-120px)}55%,100%{transform:translateX(260px)}}
 .stitle{color:transparent;background:linear-gradient(90deg,#fff 40%,#ffd400 50%,#fff 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
-.ghero{position:relative;height:290px;display:grid;place-items:center;margin:4px 0 6px}
+.ghero{position:relative;height:300px;display:grid;place-items:center;margin:4px 0 18px;border-radius:24px;overflow:hidden;background:radial-gradient(70% 80% at 50% 40%,#a3182f,#7a1222 60%,#4d0b16);box-shadow:0 14px 30px rgba(122,18,34,.35)}
 .ghero::before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,212,0,.55),transparent);animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{transform:scale(1.15);opacity:.6}}
 .ghero .bagsvg{position:relative;width:142px;animation:pop .9s cubic-bezier(.3,1.6,.5,1) both,bob 3.2s .9s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
@@ -288,7 +288,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
 
 <script>
 // Faqat shu ilovaga xos narsalar. Qolgani uchala ilovada bir xil
-const APP={id:'rodban',code:'RDB',name:'rodban',strict:false,color:'#7a1222',bag:['rodban-bag-s.webp',160,305],
+const APP={id:'rodban',code:'RDB',name:'rodban',strict:false,color:'#7a1222',bag:['rodban-bag-s.webp',160,263],
   prods:['EKONOM','ODDIY','USILENNIY','NAVAL'],oldp:{'CALIDAD plaster':'ODDIY','CALIDAD rodban':'ODDIY','LIDER gipsli suvoq':'EKONOM','CALIDAD usilenniy':'USILENNIY','Naval rodban':'NAVAL'},
   // Keyin yangi tur qo'shilsa: prods va addp ga yozib, pv ni oshiring. Shunda ro'yxati oldin saqlangan sehlarga ham chiqadi.
   pv:1,addp:[],

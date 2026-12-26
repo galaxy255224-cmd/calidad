@@ -73,7 +73,7 @@ const H=document.documentElement,ok=!q&&H.animate&&!matchMedia('(prefers-reduced
 <header><div><div class="brand">CALIDAD</div><h1>Sehni tanlang</h1></div><button id="soz1" aria-label="Sozlama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
 <main>
 <a class="seh" data-bg="#7a1222" href="../" style="--c:#7a1222;--i:0"><span class="bg"></span><span class="pic"><img src="img/alebastr.webp" alt=""></span><span class="nm">Alebastr</span></a>
-<a class="seh" data-bg="#7a1222" href="../rodban/" style="--c:#8f3a1c;--i:1"><span class="bg"></span><span class="pic"><img src="img/rodban.webp" alt=""></span><span class="nm">Rodban</span></a>
+<a class="seh" data-bg="#7a1222" href="../rodban/" style="--c:#7a1222;--i:1"><span class="bg"></span><span class="pic"><img src="img/rodban.webp" alt=""></span><span class="nm">Rodban</span></a>
 <a class="seh" data-bg="#0f3f66" href="../kley/" style="--c:#0f3f66;--i:2"><span class="bg"></span><span class="pic"><img src="img/kley.webp" alt=""></span><span class="nm">Kafel kley</span></a>
 <a class="seh" data-bg="#0b4f45" href="../saten/" style="--c:#0b4f45;--i:3"><span class="bg"></span><span class="pic"><img src="img/saten.webp" alt=""></span><span class="nm">Saten</span></a>
 </main>
@@ -149,7 +149,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 </script>
 <script type="module">
 import {SEH,sess,kodi,kirish,chiqish,ichi,ornat,ishchiKirish,tekshir,xatoMatni} from './kir.js';
-const $=s=>document.querySelector(s),H=document.documentElement,IDS=Object.keys(SEH),RANG={calidad:'#7a1222',rodban:'#8f3a1c',kley:'#0f3f66',saten:'#0b4f45'};
+const $=s=>document.querySelector(s),H=document.documentElement,IDS=Object.keys(SEH),RANG={calidad:'#7a1222',rodban:'#7a1222',kley:'#0f3f66',saten:'#0b4f45'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kartalar=()=>document.querySelectorAll('.seh').forEach((a,i)=>{const y=!kodi(IDS[i]);a.classList.toggle('yoq',y);a.querySelector('.nm').innerHTML=SEH[IDS[i]].n+(y?'<small>ulanmagan</small>':'')});
 // Bitta oyna ko'rinadi: k-kir, k-orn, k-soz yoki (null) sehlar
