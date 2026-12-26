@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--y:#ffd400;--m:#0f3f66;--bg:#fff;--ink:#0d1b26;--con:#d7e2eb;--con2:#eff5fa;--mute:#566673;--good:#1f7a3a;--bad:#c0172f;--c1:#a3182f;--c2:#e0a800;--c3:#2a6fdb;--md:#08283f;--h1:#1f6aa3;--h2:#124a78;--h3:#07233a}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1520;--ink:#f3f7fa;--con:#25394b;--con2:#13242f;--mute:#a9bccb;--good:#5cc47a;--bad:#ff6b7f;--c1:#e0566b;--c3:#6ea0ff}}
+:root{--y:#ffd400;--m:#0f3f66;--bg:#fff;--ink:#0d1b26;--con:#d7e2eb;--con2:#eff5fa;--mute:#566673;--good:#1f7a3a;--bad:#c0172f;--c1:#a3182f;--c2:#e0a800;--c3:#2a6fdb;--cur:#0f3f66;--old:#b3a8a3;--md:#08283f;--h1:#1f6aa3;--h2:#124a78;--h3:#07233a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1520;--ink:#f3f7fa;--con:#25394b;--con2:#13242f;--mute:#a9bccb;--good:#5cc47a;--bad:#ff6b7f;--c1:#e0566b;--c3:#6ea0ff;--cur:#5aa9e6;--old:#85787a}}
 /* UMUMIY-CSS: uchala ilovada bir xil, tools/bir-xil.mjs */
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -164,8 +164,16 @@ main.same .lb,main.same .pr,main.same .it,main.same .t i,main.same .verdict,main
 .seg{display:inline-flex;background:var(--con2);border-radius:14px;padding:4px;gap:4px;margin-top:14px}
 .seg button{border:0;min-height:46px;padding:0 12px;white-space:nowrap;border-radius:11px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--m);color:#fff}
+/* tahlil */
+.say{background:var(--con2);border-radius:18px;padding:16px;margin-top:14px}.say p{margin:0 0 9px}.say p:last-child{margin:0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:14px}
+.crow{border:2px solid var(--con);border-radius:18px;padding:14px 16px}.crow h3{font-size:16px;display:flex;justify-content:space-between;gap:2px 8px;flex-wrap:wrap;margin:0}
+.cb{display:grid;grid-template-columns:5.9em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin-top:6px}.cb .t{background:var(--con2);height:12px;border-radius:4px}.cb .f{height:100%;border-radius:4px;background:var(--old)}.cb .f.c{background:var(--cur)}.cb .v{font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:8px 0 4px}.legend i{display:inline-block;width:18px;border-top:3px solid var(--cur);margin-right:6px;vertical-align:4px}.legend i.o{border-top:3px dashed var(--old)}
+.chart{touch-action:pan-y}.chart svg{display:block;width:100%;height:auto}.chart text{font:600 12px "Montserrat",system-ui,sans-serif;fill:var(--mute)}.ctip{min-height:1.5em;margin:4px 0 0;font-size:14px;font-weight:700}
+.ct{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.ct th{color:var(--mute);font-size:13px;font-weight:700;padding:4px 0}.ct td{border-top:1px solid var(--con);padding:9px 0;font-weight:700}.ct th:not(:first-child),.ct td:not(:first-child){text-align:end;white-space:nowrap;padding-left:8px}.ct th:first-child{text-align:start}
 /* menyu */
-.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:10;background:var(--m);border-radius:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:560px;margin:auto}
+.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:10;background:var(--m);border-radius:22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:560px;margin:auto}
 .tabs a{color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;min-height:58px;border-radius:16px;gap:2px;opacity:.8;transition:background .25s,color .25s}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .tabs a[aria-current]{background:var(--y);color:#1a0d0f;opacity:1}
@@ -300,6 +308,7 @@ const APP={id:'kley',code:'KLY',name:'kafel kley',strict:true,color:'#0f3f66',ba
 <a href="#ishchi" data-v="ishchi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg>Ishchilar</a>
 <a href="#kirit" data-v="kirit" class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Kiritish</a>
 <a href="#hisobot" data-v="hisobot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Hisobot</a>
+<a href="#tahlil" data-v="tahlil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Tahlil</a>
 <a href="#tarix" data-v="tarix"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Tarix</a>
 </nav>
 
@@ -376,6 +385,11 @@ let per=(t=>({k:'h',y:t[0],m:t[1],h:t[2]<=15?1:2}))(today().split('-').map(Numbe
 const p2=n=>String(n).padStart(2,'0');
 const bounds=p=>{if(p.k==='y')return [p.y+'-01-01',p.y+'-12-31'];const e=new Date(p.y,p.m,0).getDate(),a=p.y+'-'+p2(p.m)+'-';return p.k==='m'?[a+'01',a+e]:p.h===1?[a+'01',a+'15']:[a+'16',a+e]};
 const shiftP=(p,k)=>{if(p.k==='y')return {...p,y:p.y+k};let i=(p.y*12+p.m-1)*2+(p.k==='h'?p.h-1:0)+k*(p.k==='h'?1:2);const mm=Math.floor(i/2);return {...p,y:Math.floor(mm/12),m:mm%12+1,h:p.k==='h'?i%2+1:p.h}};
+// Solishtirish: davr hali tugamagan bo'lsa, oldingi davrning ham shuncha kuni olinadi (oa..oc). n = o'tgan kunlar, all = jami kun
+function perCmp(){const [a,b]=bounds(per),t=today(),cur=t>=a&&t<=b,[oa,ob]=bounds(shiftP(per,-1)),dn=(x,y)=>Math.round((Date.parse(y)-Date.parse(x))/864e5),k=dn(a,t);
+  return {a,b,cur,oa,ob,oc:cur&&addDays(oa,k)<ob?addDays(oa,k):ob,n:k+1,all:dn(a,b)+1,next:bounds(shiftP(per,1))[0]>t}}
+const perNav=next=>`<div class="ctl"><div class="seg" id="kseg">${[['h','15 kunlik'],['m','Oylik'],['y','Yillik']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${per.k===k}">${t}</button>`).join('')}</div>
+   <div class="dnav mnav"><button id="kPrev" aria-label="Oldingi davr">‹</button><strong>${plabel(per)}</strong><button id="kNext" aria-label="Keyingi davr" ${next?'disabled':''}>›</button></div></div>`;
 const plabel=p=>{if(p.k==='y')return p.y+' yil';const o=OY[p.m-1];if(p.k==='m')return o[0].toUpperCase()+o.slice(1)+' '+p.y;const [a,b]=bounds(p);return +a.slice(8)+'–'+ +b.slice(8)+' '+o+' '+p.y};
 const sotOf=p=>+((settings.sotP||{})[p])||0; // 1 qopning sotuv narxi (tushum uchun, ixtiyoriy)
 // Omborda hozir: oxirgi sanalgan qoldiq + undan keyin chiqarilgani
@@ -391,7 +405,7 @@ function pchips(withAll,sel){return `<div class="pchips" id="pch">${(withAll?['a
 function pBind(fn){document.querySelectorAll('#pch button').forEach(b=>b.onclick=()=>fn(b.dataset.pp))}
 
 /* ---------- ko'rinishlar ---------- */
-const views={hisobot:vHisobot,royxat:vRoyxat,asosiy:vAsosiy,kirit:vKirit,ishchi:vIshchi,tarix:vTarix,sozlama:vSozlama};
+const views={hisobot:vHisobot,royxat:vRoyxat,asosiy:vAsosiy,kirit:vKirit,ishchi:vIshchi,tahlil:vTahlil,tarix:vTarix,sozlama:vSozlama};
 function render(){if(window.__introBusy){window.__introPend=1;return}if(!db&&!loaded)return;const f=views[view]||vAsosiy,m=$('#main');m.classList.toggle('same',lastV===view);m.innerHTML=f();after();lastV=view}
 let lastV=null; // oxirgi chizilgan bo'lim
 function after(){
@@ -400,7 +414,7 @@ function after(){
 }
 function go(v){if(v===view)return;if(v==='asosiy')curP='all';if(v==='kirit'){if(kDate!==today()){kDate=today()}kMsgT=null}const run=()=>{view=v;render();scrollTo(0,0)};
   if(document.startViewTransition&&!still.matches)document.startViewTransition(run);else run()}
-const vOf=()=>{const v=location.hash.slice(1);return views[v]?v:'asosiy'}; // eski #bugun va #tahlil ham shu yerga tushadi
+const vOf=()=>{const v=location.hash.slice(1);return views[v]?v:'asosiy'}; // eski #bugun ham shu yerga tushadi
 addEventListener('hashchange',()=>go(vOf()));
 $('#gearBtn').onclick=()=>{location.hash='sozlama'};
 
@@ -421,9 +435,8 @@ function vAsosiy(){
   const lastW=last&&recs.filter(r=>r.date===last.date&&r.name).sort((a,b)=>(b.at||0)-(a.at||0))[0],t=dayInfo(today()),pl=pile(v);
   const uncounted=dt=>(one?[curP]:ps).filter(p=>{const x=dayInfoP(dt,p);return x.qol==null&&(x.start!=null||x.chiq)}),late=t.sold!=null?uncounted(today()):[];
   const tile=(p,n,x)=>`<button data-stk="${esc(p)}" aria-pressed="${curP===p}">${n}<b>${x.v!=null?fmt(x.v):'—'}</b>${x.v==null?'<small>qoldiq yozilmagan</small>':x.at&&x.at!==today()?`<small>${sdate(x.at)} sanalgan</small>`:''}</button>`;
-  // davr ko'rsatkichlari: davr hali tugamagan bo'lsa, o'tgan davrning ham shuncha kuni olinadi
-  const [a,b]=bounds(per),cur=today()>=a&&today()<=b,old=shiftP(per,-1),[oa,ob]=bounds(old),n=Math.round((new Date(today()+'T12:00')-new Date(a+'T12:00'))/864e5),oc=cur&&addDays(oa,n)<ob?addDays(oa,n):ob;
-  const X=sumRange(a,b,curP),O=sumRange(oa,oc,curP),next=bounds(shiftP(per,1))[0]>today();
+  const {a,b,cur,oa,ob,oc,next}=perCmp();
+  const X=sumRange(a,b,curP),O=sumRange(oa,oc,curP);
   const wd={h:'oldingi 15 kundan',m:'oldingi oydan',y:'oldingi yildan'}[per.k];
   const ch=(x,y)=>{if(!y)return x?'<span class="d mute">oldin yozuv yo\'q</span>':'';const q=Math.round(Math.abs(x-y)/Math.abs(y)*100);return q?`<span class="d ${x>y?'up':'down'}">${x>y?'▲':'▼'} ${wd} ${q}% ${x>y?"ko'p":'kam'}</span>`:`<span class="d mute">${wd} farqi yo'q</span>`};
   const anyS=PRODS().some(sotOf);
@@ -444,8 +457,7 @@ function vAsosiy(){
    <div class="hday"><div><span>Bugun sotildi</span><b>${t.sold!=null?`<span class="n" data-v="${t.sold}">0</span>`:'<span class="nt">Hali noma\'lum</span>'}</b>${t.sold==null?'<small>qoldiq yozilsa chiqadi</small>':late.length?`<small>${late.length>2?late.length+' ta tur':late.map(esc).join(', ')} sanalmagan</small>`:''}</div><div><span>Bugun chiqarildi</span><b><span class="n" data-v="${t.chiq}">0</span></b></div></div>
    <button class="yel btn" onclick="location.hash='kirit'">Bugungi hisobotni yozish</button></section>
   <div class="stk" style="--t:${ps.length<5?ps.length+1:4}">${tile('all','Hammasi',{v:tot})}${ps.map((p,i)=>tile(p,esc(p),st[i])).join('')}</div>
-  <div class="ctl"><div class="seg" id="kseg">${[['h','15 kunlik'],['m','Oylik'],['y','Yillik']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${per.k===k}">${t}</button>`).join('')}</div>
-   <div class="dnav mnav"><button id="kPrev" aria-label="Oldingi davr">‹</button><strong>${plabel(per)}</strong><button id="kNext" aria-label="Keyingi davr" ${next?'disabled':''}>›</button></div></div>
+  ${perNav(next)}
   <div class="figs f4 rv">
    <div class="fig"><b class="n" data-v="${X.chiq}">0</b><span>qop chiqarildi</span>${ch(X.chiq,O.chiq)}</div>
    <div class="fig"><b class="n" data-v="${X.sold}">0</b><span>qop sotildi</span>${ch(X.sold,O.sold)}</div>
@@ -512,6 +524,47 @@ function vIshchi(){
   ${narx()?'':'<p class="msg bad">Ish haqini hisoblash uchun ⚙️ Sozlamada 1 dona narxini yozing.</p>'}
   </div></div>`}
 
+/* ---------- TAHLIL: alebastr ilovasidagidek "Bu safar / O'tgan safar". Xaridorlar bu yerda yo'q, o'rnida mahsulotlar ---------- */
+const stockAll=dt=>{const v=PRODS().map(p=>{const d=dayInfoP(dt,p);return d.qol??d.expect}).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0):null};
+let cData=null;
+function paceData(P){const ds=PRODS().map(p=>calcP(p).list),cum=(x,y,keys,of)=>{const m={};for(const l of ds)for(const d of l)if(d.date>=x&&d.date<=y){const k=of(d.date);m[k]=(m[k]||0)+d.chiq}let c=0;return keys.map(k=>c+=m[k]||0)};
+  if(per.k==='y'){const k=[...Array(12).keys()],of=d=>+d.slice(5,7)-1,last=P.cur?+today().slice(5,7)-1:11;return {lab:k.map(i=>OY[i].slice(0,3)),full:k.map(i=>OY[i]),old:cum(P.oa,P.ob,k,of),now:cum(P.a,P.b,k,of).map((v,i)=>i<=last?v:null)}}
+  const len=(x,y)=>Math.round((Date.parse(y)-Date.parse(x))/864e5)+1,A=len(P.a,P.b),O=len(P.oa,P.ob),k=[...Array(Math.max(A,O)).keys()],nth=x=>d=>len(x,d)-1,last=P.cur?P.n:A;
+  return {lab:k.map(i=>i+1),full:k.map(i=>(i+1)+'-kun'),old:cum(P.oa,P.ob,k,nth(P.oa)).map((v,i)=>i<O?v:null),now:cum(P.a,P.b,k,nth(P.a)).map((v,i)=>i<last?v:null)}}
+function lineChart(D){const W=Math.max(250,Math.min(innerWidth,900)-68),H=Math.min(280,Math.max(190,W*.5)),T=22,B=22,n=D.lab.length,raw=Math.max(1,...D.old,...D.now)/2,p10=10**Math.floor(Math.log10(raw)),half=Math.ceil(Math.max(1,[1,2,2.5,5,10].find(x=>x*p10>=raw)*p10)),mx=half*2,sh=v=>v>=1000?String(Math.round(v/100)/10).replace('.',',')+'k':fmt(v),L=sh(mx).length*7+10;
+  const x=i=>L+(W-L-14)*(n>1?i/(n-1):0),y=v=>T+(H-T-B)*(1-v/mx),pt=a=>a.map((v,i)=>v==null?'':x(i).toFixed(1)+','+y(v).toFixed(1)).filter(Boolean).join(' '),st=n<=12?(W<420&&n===12?2:1):n<=16?3:5;D.x=x;D.y=y;D.W=W;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chiqarish sur'ati: bu safar va o'tgan safar">`;for(const v of [0,half,mx])s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--con)"/><text x="0" y="${y(v)+4}">${sh(v)}</text>`;
+  D.lab.forEach((l,i)=>{if(per.k==='y'?i%st===0:i===0||(i+1)%st===0)s+=`<text x="${x(i)}" y="${H-4}" text-anchor="middle">${l}</text>`});
+  const li=D.now.reduce((a,v,i)=>v!=null?i:a,0);D.last=li;
+  return s+`<polyline points="${pt(D.old)}" fill="none" stroke="var(--old)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/><polyline points="${pt(D.now)}" fill="none" stroke="var(--cur)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><line id="cx" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="2 3" hidden/><circle id="cd" r="5" fill="var(--cur)" stroke="var(--bg)" stroke-width="2"/></svg>`}
+function chartBind(){const svg=$('#pace svg'),D=cData;if(!svg)return;const show=i=>{const v=D.now[i],o=D.old[i],l=svg.querySelector('#cx'),c=svg.querySelector('#cd');l.setAttribute('x1',D.x(i));l.setAttribute('x2',D.x(i));l.removeAttribute('hidden');
+    c.setAttribute('visibility',v==null?'hidden':'visible');if(v!=null){c.setAttribute('cx',D.x(i));c.setAttribute('cy',D.y(v))}
+    $('#ctip').textContent=`${D.full[i]}: bu safar ${v==null?'—':fmt(v)}, o'tgan safar ${o==null?'—':fmt(o)}`};
+  show(D.last);const mv=e=>{const b=svg.getBoundingClientRect(),X=(e.clientX-b.left)/b.width*D.W;let k=0;D.lab.forEach((_,i)=>{if(Math.abs(D.x(i)-X)<Math.abs(D.x(k)-X))k=i});show(k)};svg.onpointermove=mv;svg.onpointerdown=mv}
+function vTahlil(){
+  const P=perCmp(),e=P.cur?today():P.b,A=sumRange(P.a,e,'all'),O=sumRange(P.oa,P.oc,'all'),wA=workerSum(P.a,e),wO=workerSum(P.oa,P.oc),ps=PRODS();
+  const avg=(x,y,t)=>{const s=new Set(live().filter(r=>r.t==='chiq'&&+r.qty>0&&r.date>=x&&r.date<=y).map(r=>r.date));return s.size?Math.round(t/s.size):0};
+  const M=[{n:'Chiqarilgan qop',u:'qop',a:O.chiq,b:A.chiq,say:1,good:1},{n:'Sotilgan qop',u:'qop',a:O.sold,b:A.sold,say:1,good:1},
+    ...(APP.farq?[{n:'Narigi dasturga yozilmagan',u:'qop',a:O.farq,b:A.farq,say:1,bad:1}]:[]),
+    ...(ps.some(sotOf)?[{n:'Savdo tushumi',u:"so'm",a:O.rev,b:A.rev,say:1,good:1,money:1,hint:A.priced&&O.priced?'':'Ayrim turga sotuv narxi yozilmagan, u qo\'shilmagan.'}]:[]),
+    {n:'Kuniga o\'rtacha chiqarish',u:'qop',a:avg(P.oa,P.oc,O.chiq),b:avg(P.a,e,A.chiq),good:1},
+    ...(narx()?[{n:'Ishchilarga ish haqi',u:"so'm",a:O.pay,b:A.pay,money:1}]:[]),
+    {n:'Ombordagi qoldiq',u:'qop',a:stockAll(P.oc),b:stockAll(e)}];
+  const val=(m,x,sh)=>x==null?'—':(m.money&&sh?som(x):fmt(x))+' '+m.u,cls=(m,d)=>!d||!(m.good||m.bad)?'':(d>0)!==!!m.bad?'up':'down',pc=(m,d)=>m.a>0?` (${d>0?'+':'−'}${Math.round(Math.abs(d)/m.a*100)}%)`:'';
+  const say=m=>{const d=m.b-m.a;return !m.a&&!m.b?`<p><b>${m.n}</b>: ikki davrda ham yo'q.</p>`:`<p><b>${m.n}</b>: o'tgan safar ${val(m,m.a)} edi, bu safar ${val(m,m.b)}. ${d?`<b class="${cls(m,d)}">${val(m,Math.abs(d))}ga ${d>0?'ortdi':'kamaydi'}${pc(m,d)}</b>.`:'O\'zgarmadi.'}</p>`};
+  const best=Object.entries(wA).sort((x,y)=>y[1].q-x[1].q)[0];
+  const row=m=>{const d=m.a==null||m.b==null?null:m.b-m.a,mx=Math.max(1,m.a||0,m.b||0),w=v=>Math.max(0,v||0)/mx*100;return `<div class="crow"><h3><span>${m.n}</span><span class="${cls(m,d)}">${d==null?'':d?`${d>0?'▲ +':'▼ −'}${m.money?som(Math.abs(d)):fmt(Math.abs(d))}${pc(m,d)}`:'o\'zgarmadi'}</span></h3>
+    <div class="cb"><span>O'tgan safar</span><div class="t"><div class="f" style="width:${w(m.a)}%"></div></div><span class="v">${val(m,m.a,1)}</span></div><div class="cb"><span>Bu safar</span><div class="t"><div class="f c" style="width:${w(m.b)}%${m.bad?';background:var(--bad)':''}"></div></div><span class="v">${val(m,m.b,1)}</span></div>${m.hint?`<p class="note">${m.hint}</p>`:''}</div>`};
+  const table=rows=>{rows=rows.filter(x=>x.a||x.b);return rows.length?`<table class="ct"><thead><tr><th>Nomi</th><th>O'tgan</th><th>Bu safar</th><th>Farq</th></tr></thead><tbody>${rows.map(x=>{const d=x.b-x.a;return `<tr><td>${esc(x.n)}</td><td>${fmt(x.a)}</td><td>${fmt(x.b)}</td><td class="${d>0?'up':d<0?'down':'mute'}">${d>0?'+':''}${fmt(d)}</td></tr>`}).join('')}</tbody></table>`:'<p class="sub">Hali yozuv yo\'q.</p>'};
+  cData=paceData(P);const any=[...cData.old,...cData.now].some(v=>v);
+  return `<div class="pad"><div class="wrap"><h2>Tahlil</h2><p class="sub">Bu safar o'tgan safarga nisbatan qanday o'zgardi</p>${perNav(P.next)}
+  <div class="say"><p><b>Bu safar:</b> ${plabel(per)}. <b>O'tgan safar:</b> ${plabel(shiftP(per,-1))}.</p>${M.filter(m=>m.say).map(say).join('')}${best?`<p>Eng ko'p chiqargan ishchi: <b>${esc(best[0])}</b>, ${fmt(best[1].q)} qop.</p>`:''}${P.cur&&P.n<P.all?`<p class="note">Bu davr hali tugamagan: ${P.all} kundan ${P.n} kuni o'tdi. O'tgan safarning ham shuncha kuni olindi.</p>`:''}</div>
+  <div class="cmp">${M.map(row).join('')}</div>
+  <div class="panel"><h3>Chiqarish sur'ati</h3><p class="sub">Davr boshidan yig'ilib borgan qoplar</p>${any?`<div class="legend"><span><i></i>Bu safar</span><span><i class="o"></i>O'tgan safar</span></div><div class="chart" id="pace">${lineChart(cData)}</div><p class="ctip" id="ctip" aria-live="polite"></p>`:'<p class="sub">Hali yozuv yo\'q.</p>'}</div>
+  <div class="cmp"><div class="panel" style="margin:0"><h3>Ishchilar: chiqargan qop</h3>${table([...new Set([...Object.keys(wA),...Object.keys(wO)])].map(n=>({n,a:wO[n]?wO[n].q:0,b:wA[n]?wA[n].q:0})).sort((x,y)=>y.b-x.b||y.a-x.a))}</div>
+  <div class="panel" style="margin:0"><h3>Mahsulotlar: sotilgan qop</h3>${table(ps.map(n=>({n,a:sumRange(P.oa,P.oc,n).sold,b:sumRange(P.a,e,n).sold})).sort((x,y)=>y.b-x.b||y.a-x.a))}</div></div>
+  </div></div>`}
+
 // Hisobot: tepada oylik (har mahsulot qancha sotilgan), pastda kunma-kun jadval
 let hMonth=today().slice(0,7);
 function vHisobot(){
@@ -556,10 +609,12 @@ function vSozlama(){
   </div></div>`}
 
 /* ---------- tugmalar ---------- */
+function perBind(){
+    document.querySelectorAll('#kseg button').forEach(b=>b.onclick=()=>{const t=today().split('-').map(Number),k=b.dataset.k,now=per.y===t[0]&&(per.k==='y'||per.m===t[1]);per=now?{k,y:t[0],m:t[1],h:t[2]<=15?1:2}:{...per,k,h:1};render()});
+    $('#kPrev').onclick=()=>{per=shiftP(per,-1);render()};$('#kNext').onclick=()=>{per=shiftP(per,1);render()};}
 const bind={
   asosiy(){document.querySelectorAll('[data-stk]').forEach(b=>b.onclick=()=>{curP=b.dataset.stk;render()});
-    document.querySelectorAll('#kseg button').forEach(b=>b.onclick=()=>{const t=today().split('-').map(Number),k=b.dataset.k,now=per.y===t[0]&&(per.k==='y'||per.m===t[1]);per=now?{k,y:t[0],m:t[1],h:t[2]<=15?1:2}:{...per,k,h:1};render()});
-    $('#kPrev').onclick=()=>{per=shiftP(per,-1);render()};$('#kNext').onclick=()=>{per=shiftP(per,1);render()};
+    perBind();
     if($('#dLast'))$('#dLast').onclick=e=>{selDate=e.currentTarget.dataset.d;render()};$('#dPrev').onclick=()=>{selDate=addDays(selDate,-1);render()};$('#dNext').onclick=()=>{if(selDate<today()){selDate=addDays(selDate,1);render()}}},
   kirit(){
     kMsgT=null;
@@ -604,6 +659,7 @@ const bind={
     $('#addW2').onclick=add;$('#nW').onkeydown=e=>{if(e.key==='Enter')add()};
     document.querySelectorAll('[data-delw]').forEach(b=>b.onclick=()=>{if(confirm(b.dataset.delw+' ro\'yxatdan o\'chirilsinmi? (Eski yozuvlari qoladi)'))saveWorkers((settings.workers||[]).filter(w=>w!==b.dataset.delw))})},
   ishchi(){document.querySelectorAll('#wseg button').forEach(b=>b.onclick=()=>{wPeriod=b.dataset.p;render()})},
+  tahlil(){perBind();chartBind()},
   hisobot(){$('#mPrev').onclick=()=>{const [y,m]=hMonth.split('-').map(Number);hMonth=iso(new Date(y,m-2,1,12)).slice(0,7);render()};$('#mNext').onclick=()=>{const [y,m]=hMonth.split('-').map(Number);const n=iso(new Date(y,m,1,12)).slice(0,7);if(n<=today().slice(0,7)){hMonth=n;render()}}},
   tarix(){pBind(p=>{curP=p;render()});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('O\'chirilsinmi?'))return;
     const r=all.find(x=>x.id===b.dataset.del);if(!r)return;const {id,...data}=r;
@@ -649,12 +705,18 @@ async function fromRodban(){let codes=[];try{codes=[localStorage.getItem('rodban
   q('#rGo').onclick=async()=>{const c=normCode(q('#rCode').value),e=q('#rcMsg');if(!/^RDB-.{4}-.{4}$/.test(c)){e.className='msg bad';e.textContent='Rodban kodi RDB-XXXX-XXXX ko\'rinishida bo\'ladi.';return}
     e.className='msg';e.textContent='Olinmoqda…';q('#rGo').disabled=true;const x=await takeWorkers(c);if(!x.ok){e.className='msg bad';e.textContent=x.t;q('#rGo').disabled=false;return}
     el.remove();const mm=$('#rMsg');if(mm){mm.className='msg ok';mm.textContent=x.t}}}
-async function takeWorkers(code){try{const s=await withT((await withT((await window.fbReady).connect(code),20000)).doc('settings/main').get());if(!s.exists)return {code:0,t:'Bunday rodban kodi topilmadi.'};
+// Bir marta o'zi: ega qurilmasida rodban ham ochilgan bo'lsa (kodi shu brauzerda), ismlar so'ramasdan qo'shiladi.
+// Belgi (settings.fromRodban) bazada: keyin o'chirilgan ishchi qaytib kelmaydi. iPhone bosh ekranidagi ilovalarning xotirasi alohida, u yerda tugma kerak.
+async function autoRodban(){if(APP.id==='rodban'||!isOwner||settings.fromRodban)return;let c=null;try{c=localStorage.getItem('rodban-shop')}catch(e){}if(!c)return;
+  const x=await takeWorkers(c,1);if(!x.n)return;const say=()=>document.getElementById('splash')?setTimeout(say,500):toast('✓ Rodbandan '+x.t,7000);say()}
+async function takeWorkers(code,auto){try{const s=await withT((await withT((await window.fbReady).connect(code),20000)).doc('settings/main').get());if(!s.exists)return {code:0,t:'Bunday rodban kodi topilmadi.'};
     const list=(s.data().workers||[]).map(w=>String(w).trim()).filter(Boolean);if(!list.length)return {t:'Rodbanda ishchilar ro\'yxati bo\'sh.'};
-    const mine=await withT(db.doc('settings/main').get());if(!mine.exists)throw new Error('own'); // eng yangi sozlama ustiga qo'shiladi
+    if(!(await withT(db.exists('settings/main'))))throw new Error('own'); // serverdan so'raydi: internet yo'q bo'lsa shu yerda to'xtaydi
+    const mine=await withT(db.doc('settings/main').get()); // eng yangi sozlama ustiga qo'shiladi
     const own=mine.data(),ws=[...(own.workers||[])],add=[];for(const w of list)if(!ws.some(x=>sameW(x)===sameW(w))){ws.push(w);add.push(w)}
-    if(!add.length)return {ok:1,t:'Rodbandagi hamma ishchi bu yerda bor.'};
-    await withT(db.doc('settings/main').set({...own,workers:ws}));settings={...settings,...own,workers:ws};render();return {ok:1,t:`${add.length} ta ishchi qo'shildi: ${add.join(', ')}`}}
+    if(auto&&own.fromRodban)return {}; // boshqa qurilmada qo'shilgan
+    const nx={...own,workers:ws,fromRodban:own.fromRodban||today()};if(add.length||!own.fromRodban){await withT(db.doc('settings/main').set(nx));settings={...settings,...nx};if(view!=='sozlama'&&view!=='kirit')render()}
+    if(!add.length)return {ok:1,t:'Rodbandagi hamma ishchi bu yerda bor.'};return {ok:1,n:add.length,t:`${add.length} ta ishchi qo'shildi: ${add.join(', ')}`}}
   catch(e){return {t:'Bo\'lmadi. Internetni tekshirib, qayta bosing.'}}}
 const withT=(p,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -713,7 +775,7 @@ addEventListener('pointerdown',e=>{if(still.matches)return;const b=e.target.clos
 function celebrate(){if(still.matches)return;const c=document.createElement('div');c.className='conf';const cols=['#ffd400',APP.color,'#fff1a6','#e0566b','#ffffff','#2a6fdb'];let h='';
   for(let i=0;i<60;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};--dl:${Math.random()*.4}s;--du:${1.5+Math.random()*1.2}s;--r:${(Math.random()*720-360)|0}deg;--dx:${(Math.random()*140-70)|0}px;${i%2?'border-radius:50%;':''}"></i>`;
   c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function toast(t,ms=2600){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),ms)}
 
 /* ---------- kirish: seh kodi ---------- */
 const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(...)(....)(....)$/,'$1-$2-$3');
@@ -755,7 +817,7 @@ function start(){remember(shop);
   if(loaded)render();else $('#main').innerHTML='<p class="pad msg">Yuklanmoqda…</p>';
   (async()=>{
     for(;;){try{const api=await window.fbReady;db=await withT(api.connect(shop),20000);break}catch(e){await new Promise(r=>setTimeout(r,4000))}}
-    db.isOwner().then(v=>{isOwner=v;if(view==='sozlama'||view==='royxat')render()});
+    db.isOwner().then(v=>{isOwner=v;if(view==='sozlama'||view==='royxat')render();autoRodban()});
     const keep=()=>{try{localStorage.setItem(CK(),JSON.stringify({all:all.map(r=>({...r,ts:null})),settings}))}catch(e){}};
     db.doc('settings/main').onSnapshot(s=>{settings={narx:0,workers:[],...(s.exists?s.data():{})};keep();if(view!=='sozlama')render()},()=>{});
     db.collection('reports').onSnapshot(s=>{all=s.docs.map(d=>({...d.data(),id:d.id}));loaded=true;
