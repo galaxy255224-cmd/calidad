@@ -422,7 +422,7 @@ function pct(a,b,inv){if(!b)return '';const v=Math.round((a-b)/b*100);const good
 function vAsosiy(){
   const ps=curP==='all'?PRODS():[curP];let tot=0,any=false;const pl=[];
   for(const p of ps){const d=dayInfoP(today(),p);const v=d.qol!=null?d.qol:d.expect;if(v!=null){tot+=v;any=true;if(ps.length>1)pl.push(`<span>${esc(p)}: ${fmt(v)}</span>`)}}
-  const lr=live().filter(r=>!r.check).sort((x,y)=>(y.at||ms(y.ts))-(x.at||ms(x.ts)))[0];
+  const lr=live().filter(r=>!r.check&&ps.includes(pOf(r))).sort((x,y)=>x.date!==y.date?(x.date<y.date?1:-1):(y.at||ms(y.ts))-(x.at||ms(x.ts)))[0];
   const c=calc(),[a,b,lbl]=aRange(aP,aS),[pa,pb]=aRange(aP,aS+1),A=aSum(a,b,c),B=aSum(pa,pb,c);
   return `<div class="pad"><div class="wrap">${pchips(true,curP)}
   <div class="ahero rv"><div><p class="k">Omborda hozir</p><div class="bn"><span class="n" data-v="${any?tot:0}">0</span><small>qop</small></div>
