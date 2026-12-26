@@ -40,7 +40,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Montserrat",system-ui,
 .gear svg{width:24px;height:24px}
 h2{font-size:30px;font-weight:900;margin:18px 0 4px;line-height:1.1}
 h3{margin:0 0 6px;font-size:19px}
-button,.btn{font:inherit;font-weight:800;min-height:54px;padding:0 20px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;touch-action:manipulation}
+button,.btn{text-decoration:none;font:inherit;font-weight:800;min-height:54px;padding:0 20px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;touch-action:manipulation}
 .primary{background:var(--m);color:#fff;border-color:var(--m);box-shadow:0 4px 0 var(--md)}
 .primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--md)}
 .yel{background:var(--y);color:#1a0d0f;border-color:var(--y);box-shadow:0 4px 0 #b39400}
@@ -590,16 +590,13 @@ function vTarix(){
 
 function vSozlama(){
   return `<div class="pad"><div class="wrap"><h2>Sozlama</h2>
-  <p class="sub" style="margin-top:10px">Seh kodi (ishchilar shu kod bilan kiradi):</p><div class="codebox">${esc(shop)}</div>${codeActs(shop)}
   ${isOwner?`<h3 style="margin-top:18px">💰 Ishchiga 1 qop uchun to'lov</h3><label for="sNarx1">Hamma mahsulot uchun (so'm)</label><input id="sNarx1" type="number" inputmode="numeric" placeholder="masalan 500" value="${+settings.narx||''}">
   <details style="margin-top:10px"><summary style="font-weight:700;min-height:44px">Mahsulotga qarab boshqa narx (ixtiyoriy)</summary><p class="sub">Bo'sh qoldirsangiz, yuqoridagi narx olinadi.</p>${PRODS().map(p=>`<label>${esc(p)}</label><input data-np="${esc(p)}" type="number" inputmode="numeric" placeholder="${+settings.narx||''}" value="${ownNarx(p)||''}">`).join('')}</details>
   <h3 style="margin-top:18px">🏷️ 1 qopning sotuv narxi (so'm)</h3><p class="sub">Asosiy bo'limda tushum shu narx bilan hisoblanadi. Narx o'zgarsa, oldingi kunlar ham yangi narxda ko'rinadi.</p>${PRODS().map(p=>`<label>${esc(p)}</label><input data-sp="${esc(p)}" type="number" inputmode="numeric" placeholder="masalan 40000" value="${sotOf(p)||''}">`).join('')}
   <p class="sub" style="margin-top:12px">Ishchilarni <a href="#royxat">📋 Ishchilar ro'yxati</a> bo'limida qo'shasiz.</p>
-  <button class="primary wide" id="sSave" style="margin-top:14px">Saqlash</button>
-  <label for="sPin">Yangi PIN (almashtirish uchun)</label><input id="sPin" type="password" inputmode="numeric"><button class="wide" id="sPinBtn" style="margin-top:8px">PIN'ni almashtirish</button>`
-  :`<div class="panel"><h3>🔒 Ega rejimi</h3><p class="sub">Narx va ishchilar ro'yxatini faqat ega o'zgartiradi.</p><label for="oPin">Ega PIN</label><input id="oPin" type="password" inputmode="numeric"><button class="primary wide" id="oBtn" style="margin-top:10px">Kirish</button></div>`}
+  <button class="primary wide" id="sSave" style="margin-top:14px">Saqlash</button>`
+  :`<div class="panel" style="margin-top:14px"><h3>🔒 Faqat ega uchun</h3><p class="sub">Narx va ishchilar ro'yxatini ega o'zgartiradi. Ega "Sehlar" dasturiga o'z kodi va paroli bilan kiradi.</p><a class="btn wide" href="../sehlar/" style="margin-top:10px">Sehlar dasturiga o'tish</a></div>`}
   <p class="msg" id="sMsg"></p>
-  <button class="wide" id="logout" style="margin-top:30px">Boshqa sehga o'tish</button>
   </div></div>`}
 
 /* ---------- tugmalar ---------- */
@@ -659,14 +656,11 @@ const bind={
     const r=all.find(x=>x.id===b.dataset.del);if(!r)return;const {id,...data}=r;
     try{await withT(db.doc('reports/'+id).set({...data,deleted:true}));}catch(e){toast(isOwner?'Internet yo\'q, keyinroq urinib ko\'ring':'Faqat ega yoki 2 kun ichida o\'chirish mumkin')}})},
   sozlama(){
-    $('#logout').onclick=()=>{if(!confirm('Seh kodidan chiqilsinmi?'))return;try{localStorage.removeItem(APP.id+'-shop')}catch(e){}location.hash='';location.reload()};
     const m=$('#sMsg');
     if(isOwner){
       $('#sSave').onclick=async()=>{const ws=settings.workers||[];
         try{await withT(db.doc('settings/main').set({...settings,narx:+$('#sNarx1').value||0,narxP:Object.fromEntries([...document.querySelectorAll('[data-np]')].map(i=>[i.dataset.np,+i.value||0])),sotP:Object.fromEntries([...document.querySelectorAll('[data-sp]')].map(i=>[i.dataset.sp,+i.value||0])),workers:ws}));m.className='msg ok';m.textContent='Saqlandi';celebrate()}catch(e){m.className='msg bad';m.textContent='Saqlanmadi. Internetni tekshiring.'}};
-      $('#sPinBtn').onclick=async()=>{const p=$('#sPin').value.trim();if(p.length<4){m.className='msg bad';m.textContent='PIN kamida 4 raqam.';return}
-        try{await withT(db.setPin(p));m.className='msg ok';m.textContent='PIN almashtirildi.'}catch(e){m.className='msg bad';m.textContent='Bo\'lmadi.'}};
-    }else $('#oBtn').onclick=async()=>{const p=$('#oPin').value.trim();try{await withT(db.claim(p));isOwner=true;toast('Ega rejimi yoqildi');render()}catch(e){m.className='msg bad';m.textContent='PIN noto\'g\'ri.'}};
+    }
   }
 };
 // Ishchini tanlash oynasi (Kiritish → Chiqardi)
@@ -683,22 +677,18 @@ function pickSheet(){const ws=settings.workers||[];const el=document.createEleme
 function vRoyxat(){const ws=settings.workers||[];
   return `<div class="pad"><div class="wrap"><h2>Ishchilar ro'yxati</h2><p class="sub">Bu yerda qo'shilgan ishchilar Kiritish'da tanlash uchun chiqadi.</p>
   ${isOwner?`<label for="nW">Yangi ishchi ismi</label><input id="nW" placeholder="Masalan: Jasur" autocomplete="off"><button class="yel wide" id="addW2" style="margin-top:10px">＋ Ishchi qo'shish</button>${APP.id!=='rodban'?'<button class="wide" id="fromR" style="margin-top:10px">⬇️ Rodbandagi ishchilarni qo\'shish</button>':''}`
-  :`<p class="msg bad">Ishchi qo'shish uchun avval ⚙️ Sozlamada ega PIN'ini kiriting.</p><button class="primary wide" onclick="location.hash='sozlama'">⚙️ Sozlamaga o'tish</button>`}
+  :`<p class="msg bad">Ishchi qo'shish uchun "Sehlar" dasturiga ega kodi va paroli bilan kiring.</p><a class="btn wide" href="../sehlar/">Sehlar dasturiga o'tish</a>`}
   <p class="msg" id="rMsg"></p>
   <div class="panel wlist"><h3>Saqlangan ishchilar (${ws.length})</h3>${ws.map((w,i)=>`<div class="it"><span>${i+1}. ${esc(w)}</span>${isOwner?`<button data-delw="${esc(w)}">O'chirish</button>`:''}</div>`).join('')||'<p class="sub">Hali ishchi yo\'q.</p>'}</div>
   </div></div>`}
 async function saveWorkers(ws){const m=$('#rMsg');try{await withT(db.doc('settings/main').set({...settings,workers:ws}));settings.workers=ws;render();const mm=$('#rMsg');if(mm){mm.className='msg ok';mm.textContent='Saqlandi'}}
-  catch(e){if(m){m.className='msg bad';m.textContent='Saqlanmadi. Internetni yoki ega PIN\'ini tekshiring.'}}}
+  catch(e){if(m){m.className='msg bad';m.textContent='Saqlanmadi. Internetni tekshiring.'}}}
 // Rodban ro'yxatidan ismlarni olish: faqat ismlar, to'lov narxi olinmaydi. Rodban bazasidan faqat o'qiladi.
-// Rodban kodi shu brauzerda saqlangan bo'lsa o'zi topadi, bo'lmasa so'raydi. Kod hech qayerga yozilmaydi.
+// Rodban kodi shu qurilmada bo'lsa ("Sehlar" orqali kirilganda bo'ladi) o'zi topadi.
 const sameW=w=>w.toLowerCase().replace(/[`'ʻʼ‘’]/g,'').replace(/\s+/g,' ').trim();
 async function fromRodban(){let codes=[];try{codes=[localStorage.getItem('rodban-shop'),...JSON.parse(localStorage.getItem('rodban-codes')||'[]')].filter(Boolean)}catch(e){}
   const m=$('#rMsg');if(codes[0]){m.className='msg';m.textContent='Olinmoqda…';$('#fromR').disabled=true;const x=await takeWorkers(codes[0]);const mm=$('#rMsg'),b=$('#fromR');if(b)b.disabled=false;if(mm){mm.className='msg '+(x.ok?'ok':'bad');mm.textContent=x.t}if(x.code!==0)return}
-  const el=document.createElement('div');el.className='sheet';el.innerHTML=`<div><h3>Rodban seh kodi</h3><p class="sub">Rodban ilovasida ⚙️ ni ochib, "Nusxalash" ni bosing va kodni shu yerga qo'ying.</p><input id="rCode" autocapitalize="characters" autocomplete="off" placeholder="RDB-XXXX-XXXX" style="margin-top:10px"><p class="msg" id="rcMsg"></p><button class="yel wide" id="rGo" style="margin-top:10px">Ishchilarni qo'shish</button><button class="wide" id="rX" style="margin-top:8px;border:0">Yopish</button></div>`;
-  document.body.appendChild(el);const q=i=>el.querySelector(i);q('#rX').onclick=()=>el.remove();el.onclick=e=>{if(e.target===el)el.remove()};
-  q('#rGo').onclick=async()=>{const c=normCode(q('#rCode').value),e=q('#rcMsg');if(!/^RDB-.{4}-.{4}$/.test(c)){e.className='msg bad';e.textContent='Rodban kodi RDB-XXXX-XXXX ko\'rinishida bo\'ladi.';return}
-    e.className='msg';e.textContent='Olinmoqda…';q('#rGo').disabled=true;const x=await takeWorkers(c);if(!x.ok){e.className='msg bad';e.textContent=x.t;q('#rGo').disabled=false;return}
-    el.remove();const mm=$('#rMsg');if(mm){mm.className='msg ok';mm.textContent=x.t}}}
+  m.className='msg bad';m.textContent='Rodban ulanmagan. "Sehlar" dasturiga ega kodi bilan kiring.'}
 // Bir marta o'zi: ega qurilmasida rodban ham ochilgan bo'lsa (kodi shu brauzerda), ismlar so'ramasdan qo'shiladi.
 // Belgi (settings.fromRodban) bazada: keyin o'chirilgan ishchi qaytib kelmaydi. iPhone bosh ekranidagi ilovalarning xotirasi alohida, u yerda tugma kerak.
 async function autoRodban(){if(APP.id==='rodban'||!isOwner||settings.fromRodban)return;let c=null;try{c=localStorage.getItem('rodban-shop')}catch(e){}if(!c)return;
@@ -771,39 +761,11 @@ function celebrate(){if(still.matches)return;const c=document.createElement('div
   c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
 function toast(t,ms=2600){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),ms)}
 
-/* ---------- kirish: seh kodi ---------- */
-const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(...)(....)(....)$/,'$1-$2-$3');
+/* ---------- kirish: kod va parol faqat "Sehlar" dasturida (../sehlar/kir.js) ---------- */
 function gate(){$('#tabs').hidden=true;$('#gearBtn').hidden=true;$('#live').hidden=true;
-  $('#main').innerHTML=`<div class="pad"><div class="gate"><div class="ghero">${BAG()}</div><h2>Xush kelibsiz!</h2><p class="sub">Seh kodini kiriting.</p>
-  ${(()=>{let l=[];try{l=JSON.parse(localStorage.getItem(APP.id+'-codes')||'[]')}catch(e){}return l.length?`<p class="sub" style="margin-top:12px">Shu telefonda oldin ishlatilgan:</p><div class="chips">${l.map(c=>`<button data-code="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''})()}
-  <label for="gCode">Seh kodi</label><input id="gCode" autocapitalize="characters" placeholder="${APP.code}-XXXX-XXXX"><button class="primary wide" id="gGo" style="margin-top:12px">Kirish</button>
-  <div class="or">yoki</div><div class="panel"><h3>🆕 Yangi seh ochish (ega uchun)</h3><p class="sub">Faqat birinchi marta, ega uchun. O'zingizga PIN o'ylab toping (kamida 4 raqam).</p>
-  <label for="gPin">Ega PIN</label><input id="gPin" type="password" inputmode="numeric"><button class="yel wide" id="gNew" style="margin-top:12px">Seh ochish</button></div>
-  <p class="msg" id="gMsg"></p></div></div>`;
-  const m=$('#gMsg');
-  document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{$('#gCode').value=b.dataset.code;$('#gGo').click()});
-  $('#gGo').onclick=async()=>{if(/^\s*\d{3,8}\s*$/.test($('#gCode').value)){m.className='msg bad';m.textContent=`Bu PIN ga o'xshaydi. Seh kodi ${APP.code}-XXXX-XXXX ko'rinishida bo'ladi.`;return}
-    const code=normCode($('#gCode').value);if(code.length<13){m.className='msg bad';m.textContent='Kodni to\'liq yozing.';return}
-    if(APP.strict&&!code.startsWith(APP.code+'-')){m.className='msg bad';m.textContent=`Bu ${APP.name} sehining kodi emas. Kod ${APP.code}- bilan boshlanadi.`;return}
-    m.className='msg';m.textContent='Tekshirilmoqda…';
-    try{const api=await window.fbReady;const c=await withT(api.connect(code),20000);if(!(await withT(c.exists('settings/main'))))throw new Error('nocode');enter(code)}
-    catch(e){m.className='msg bad';m.textContent=e.message==='nocode'?'Bunday kod topilmadi.':'Internetga ulanib bo\'lmadi.'}};
-  $('#gNew').onclick=async()=>{const pin=$('#gPin').value.trim();if(pin.length<4){m.className='msg bad';m.textContent='PIN kamida 4 raqam.';return}
-    m.className='msg';m.textContent='Ochilmoqda…';$('#gNew').disabled=true;
-    const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<8;i++)r+=A[Math.floor(Math.random()*A.length)];const code=normCode(APP.code+r);remember(code);
-    try{const api=await window.fbReady;const c=await withT(api.connect(code),20000);await withT(c.setPin(pin));await withT(c.claim(pin));await withT(c.doc('settings/main').set({narx:0,workers:[]}));
-      $('#main').innerHTML=`<div class="pad"><div class="gate"><h2>Seh ochildi! 🎉</h2><p class="sub">Bu kodni yozib qo'ying. Ishchilar shu kod bilan kiradi:</p><div class="codebox">${code}</div>${codeActs(code)}<p class="sub" style="margin-top:12px">📸 Ekranni rasmga olib qo'ying. PIN'ni hech kimga bermang.</p><button class="primary wide" id="gIn" style="margin-top:16px">Davom etish</button></div></div>`;
-      celebrate();$('#gIn').onclick=()=>{enter(code);location.hash='sozlama'}}
-    catch(e){m.className='msg bad';m.textContent='Ochib bo\'lmadi. Internetni tekshiring.';$('#gNew').disabled=false}};
-}
+  $('#main').innerHTML=`<div class="pad"><div class="gate"><div class="ghero">${BAG()}</div><h2>Xush kelibsiz!</h2><p class="sub">Endi hamma sehga bitta kod va parol bilan "Sehlar" dasturidan kiriladi.</p><a class="btn primary wide" href="../sehlar/" style="margin-top:16px">Sehlar dasturiga o'tish</a></div></div>`}
 let loaded=false;
 function remember(code){try{const l=JSON.parse(localStorage.getItem(APP.id+'-codes')||'[]').filter(x=>x!==code);l.unshift(code);localStorage.setItem(APP.id+'-codes',JSON.stringify(l.slice(0,5)))}catch(e){}}
-function enter(code){shop=code;remember(code);try{localStorage.setItem(APP.id+'-shop',code)}catch(e){}start()}
-// Kodni nusxalash / yuborish tugmalari
-const codeActs=code=>`<div class="acts2"><button class="yel" data-copy="${esc(code)}">📋 Nusxalash</button>${navigator.share?`<button data-share="${esc(code)}">📤 Yuborish</button>`:''}</div>`;
-document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]'),sh=e.target.closest('[data-share]');
-  if(c){const t=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Nusxalandi: '+t)).catch(()=>{prompt('Kodni nusxalang:',t)})}
-  if(sh)navigator.share({text:APP.name[0].toUpperCase()+APP.name.slice(1)+' seh kodi: '+sh.dataset.share+'\nIlova: '+location.href.split('#')[0]}).catch(()=>{})});
 const CK=()=>APP.id+'-cache-'+shop;
 function start(){remember(shop);
   $('#tabs').hidden=false;$('#gearBtn').hidden=false;$('#live').hidden=false;view=vOf();

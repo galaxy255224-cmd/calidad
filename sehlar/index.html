@@ -37,6 +37,24 @@ main{isolation:isolate;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-au
 @media (min-width:760px){main{grid-template-columns:repeat(4,1fr);max-height:480px;gap:16px}header{padding-top:5vh;padding-bottom:28px}}
 footer{padding-top:14px;font-size:15px;color:#d9c8c9}footer b{color:#fff}
 [hidden]{display:none!important}
+/* kirish */
+html.lock header,html.lock main,html.lock footer{display:none}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px}
+#soz1{flex:none;width:48px;height:48px;border-radius:14px;border:0;background:#38242a;color:#fff;display:grid;place-items:center;cursor:pointer}#soz1 svg{width:25px;height:25px}
+.kir{width:100%;max-width:460px;margin:auto;padding:8px 2px 24px}
+.qoplar{display:flex;justify-content:center;height:clamp(110px,19vh,170px);margin-bottom:14px}.qoplar img{height:100%;width:auto;margin:0 -7px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.kir h1{margin-bottom:6px}.kir h2{font-size:20px;margin:26px 0 2px;font-weight:900}.kir p{margin:4px 0;color:#d9c8c9}
+.kir label{display:block;margin:14px 0 5px;font-weight:700}
+.kir input:not([type=checkbox]){width:100%;height:52px;border-radius:14px;border:2px solid #5d444a;background:#2a1a1e;color:#fff;font:600 17px "Montserrat",system-ui,sans-serif;padding:0 14px}
+.kir input:focus-visible,.kir button:focus-visible,#soz1:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.kir input::placeholder{color:#a08c90;font-weight:500}
+.kir button{width:100%;min-height:52px;margin-top:14px;border-radius:14px;border:2px solid #6d525a;background:none;color:#fff;font:800 16px "Montserrat",system-ui,sans-serif;padding:8px 14px;cursor:pointer}
+.kir button.y{background:var(--y);color:#1a0d0f;border-color:var(--y)}.kir button:disabled{opacity:.55}
+.kir .msg{min-height:24px;margin-top:12px;font-weight:700;color:#fff}.kir .msg.bad{color:#ff9d9d}.kir .msg.ok{color:#8af0a8}
+.qator{margin-top:12px;padding:12px 14px 16px;border-radius:18px;background:var(--c)}.qator.bad{outline:3px solid #ff9d9d}.qator b{font-size:18px;font-weight:900}
+.qator div{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}.qator label{margin-top:8px;font-size:14px}.kir .qator input:not([type=checkbox]){background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.4)}.qator input::placeholder{color:rgba(255,255,255,.65)!important}
+.qator .yangi{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 -8px;font-weight:600}.yangi input{width:22px;height:22px;accent-color:var(--y)}
+.seh.yoq .pic{opacity:.45}.seh small{display:block;font-size:13px;font-weight:600}
 /* ochilish va sehga kirish */
 html.kut header,html.kut main{visibility:hidden}html.kut,html.kut body{overflow:hidden}
 #nur{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 50% 46%,#7a1222,transparent);opacity:0}
@@ -50,15 +68,33 @@ html.kut header,html.kut main{visibility:hidden}html.kut,html.kut body{overflow:
 <body>
 <script>// Dastur yangi ochilganda ochilish o'ynaydi, sehdan qaytilganda esa oyna darhol chiqadi
 (function(){let q=0;try{q=sessionStorage.getItem('sehlar-kirdi');sessionStorage.setItem('sehlar-kirdi','1')}catch(e){}
-const H=document.documentElement,ok=!q&&H.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches;H.classList.add(ok?'kut':'qayt')})()</script>
+const H=document.documentElement,ok=!q&&H.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches;let s=null;try{s=localStorage.getItem('sehlar-sess')}catch(e){}H.classList.add(!s?'lock':ok?'kut':'qayt')})()</script>
 <div id="nur"></div>
-<header><div class="brand">CALIDAD</div><h1>Sehni tanlang</h1></header>
+<header><div><div class="brand">CALIDAD</div><h1>Sehni tanlang</h1></div><button id="soz1" aria-label="Sozlama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
 <main>
 <a class="seh" data-bg="#7a1222" href="../" style="--c:#7a1222;--i:0"><span class="bg"></span><span class="pic"><img src="img/alebastr.webp" alt=""></span><span class="nm">Alebastr</span></a>
 <a class="seh" data-bg="#7a1222" href="../rodban/" style="--c:#7a1222;--i:1"><span class="bg"></span><span class="pic"><img src="img/rodban.webp" alt=""></span><span class="nm">Rodban</span></a>
 <a class="seh" data-bg="#0f3f66" href="../kley/" style="--c:#0f3f66;--i:2"><span class="bg"></span><span class="pic"><img src="img/kley.webp" alt=""></span><span class="nm">Kafel kley</span></a>
 <a class="seh" data-bg="#0b4f45" href="../saten/" style="--c:#0b4f45;--i:3"><span class="bg"></span><span class="pic"><img src="img/saten.webp" alt=""></span><span class="nm">Saten</span></a>
 </main>
+<section class="kir" id="k-kir" hidden>
+<div class="qoplar" aria-hidden="true"><img src="img/alebastr.webp" alt=""><img src="img/rodban.webp" alt=""><img src="img/kley.webp" alt=""><img src="img/saten.webp" alt=""></div>
+<div class="brand">CALIDAD</div><h1>Kirish</h1><p>Bitta kod va parol bilan hamma seh ochiladi.</p>
+<form id="f-kir" novalidate><label for="kod">Kod</label><input id="kod" name="username" autocomplete="username" autocapitalize="none" spellcheck="false">
+<label for="parol">Parol</label><input id="parol" name="password" type="password" autocomplete="current-password">
+<button class="y">Kirish</button><p class="msg" role="status"></p></form>
+<button id="b-birinchi">Birinchi marta: kod va parol o'rnatish</button></section>
+<section class="kir" id="k-orn" hidden><h1>Kod va parol o'rnatish</h1><p>Buni ega bir marta qiladi. Keyin hamma seh shu kod va parol bilan ochiladi.</p>
+<form id="f-orn" novalidate><h2>1. Yangi kod va parol</h2><label for="o-kod">Kod (kamida 3 ta belgi)</label><input id="o-kod" autocomplete="username" autocapitalize="none" spellcheck="false">
+<label for="o-parol">Parol (kamida 6 ta belgi)</label><input id="o-parol" autocomplete="new-password" autocapitalize="none" spellcheck="false"><p>Parolni yozib qo'ying. Uni keyin hech qayerdan ko'rib bo'lmaydi.</p>
+<h2>2. Sehlaringiz</h2><p>Eski seh kodi va ega PIN'ini oxirgi marta yozasiz. Seh shu qurilmada ega sifatida ochilgan bo'lsa, PIN shart emas.</p><div id="qatorlar"></div>
+<button class="y">Saqlash</button><p class="msg" role="status"></p></form><button data-orqa>Orqaga</button></section>
+<section class="kir" id="k-soz" hidden><h1>Sozlama</h1><p id="kimsiz"></p>
+<div id="ega-soz"><h2>Ishchilar uchun kirish</h2><p id="w-bor"></p>
+<form id="f-ish" novalidate><label for="w-kod">Ishchilar kodi</label><input id="w-kod" autocomplete="off" autocapitalize="none" spellcheck="false"><label for="w-parol">Ishchilar paroli (kamida 6 ta belgi)</label><input id="w-parol" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button class="y">Saqlash</button><button type="button" id="w-och" hidden>Ishchilar kirishini o'chirish</button><p class="msg" role="status"></p></form>
+<h2>Ega</h2><button id="b-alm">Kod, parol yoki sehlarni o'zgartirish</button></div>
+<button id="b-chiq">Bu qurilmadan chiqish</button><button data-orqa>Orqaga</button></section>
 <footer id="ornat" hidden>Telefonga o'rnatish: <b>Ulashish</b> tugmasi, keyin <b>Bosh ekranga qo'shish</b>.</footer>
 <script>
 // Belgi: seh ilovalari shuni ko'rsa, tepasida "Sehlar" (qaytish) tugmasini chiqaradi
@@ -66,7 +102,7 @@ try{localStorage.setItem('sehlar','1')}catch(e){}
 const H=document.documentElement,S=[...document.querySelectorAll('.seh')],calm=!H.animate||matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Ochilish (~2,2 s): to'rt qop o'rtaga saflanadi, CALIDAD yozuvi chiqadi, keyin har qop o'z joyiga uchadi.
 // SILLIQLIK QOIDASI: faqat transform va opacity. Ekranga bosilsa, darhol tugaydi.
-if(H.classList.contains('kut')){
+function ochilish(){
   const cap=(q,ms)=>Promise.race([q,new Promise(r=>setTimeout(r,ms))]);
   Promise.all([cap(Promise.all(S.map(s=>s.querySelector('img').decode())).catch(()=>0),1800),cap(document.fonts?document.fonts.load('900 40px Montserrat').catch(()=>0):0,600)]).then(()=>{
     const w=innerWidth,h=innerHeight,A=[],OUT='cubic-bezier(.16,1,.3,1)',IO='cubic-bezier(.65,0,.2,1)',FLY=1150;
@@ -91,12 +127,13 @@ if(H.classList.contains('kut')){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{A.forEach(a=>a.play());Promise.all(A.map(a=>a.finished)).then(end,()=>{});setTimeout(end,3500)}));
   }).catch(()=>H.classList.remove('kut'));
 }
+if(H.classList.contains('kut'))ochilish();
 // Sehga kirish: bosilgan karta butun ekranga yoyiladi, qop o'rtaga keladi, keyin seh ochiladi (rangi seh ochilishiniki)
 let ket=0;const toza=()=>{ket=0;document.querySelectorAll('.parda,.qop').forEach(e=>e.remove());S.forEach(s=>{s.classList.remove('on');s.querySelector('img').style.visibility=''})};
 addEventListener('pageshow',toza); // orqaga qaytilganda oyna asl holida
 S.forEach(s=>{
   s.addEventListener('pointerdown',()=>{fetch(s.href).catch(()=>{})},{once:true}); // sahifa oldindan yuklana boshlaydi
-  s.addEventListener('click',e=>{if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(ket)return;ket=1;
+  s.addEventListener('click',e=>{if(s.classList.contains('yoq')){e.preventDefault();window.__sozla&&window.__sozla();return}if(calm||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(ket)return;ket=1;
     const im=s.querySelector('img'),r=s.getBoundingClientRect(),q=im.getBoundingClientRect(),w=innerWidth,h=innerHeight;
     const mk=(n,b,c)=>{n.className=c;n.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`;document.body.appendChild(n);return n};
     const p=mk(document.createElement('div'),r,'parda');p.style.background=s.dataset.bg;
@@ -109,6 +146,39 @@ S.forEach(s=>{
 // iPhone'da brauzerda ochilgan bo'lsa, o'rnatish yo'li ko'rsatiladi
 document.getElementById('ornat').hidden=!(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script type="module">
+import {SEH,sess,kodi,kirish,chiqish,ichi,ornat,ishchiKirish,tekshir,xatoMatni} from './kir.js';
+const $=s=>document.querySelector(s),H=document.documentElement,IDS=Object.keys(SEH),RANG={calidad:'#7a1222',rodban:'#7a1222',kley:'#0f3f66',saten:'#0b4f45'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kartalar=()=>document.querySelectorAll('.seh').forEach((a,i)=>{const y=!kodi(IDS[i]);a.classList.toggle('yoq',y);a.querySelector('.nm').innerHTML=SEH[IDS[i]].n+(y?'<small>ulanmagan</small>':'')});
+// Bitta oyna ko'rinadi: k-kir, k-orn, k-soz yoki (null) sehlar
+function oyna(n){for(const s of document.querySelectorAll('.kir'))s.hidden=s.id!==n;H.classList.toggle('lock',!!n);scrollTo(0,0);if(!n)kartalar()}
+const asosiy=()=>{oyna(null);if(!H.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;H.classList.add('kut');ochilish()};
+const orqa=()=>oyna(sess()?null:'k-kir');document.querySelectorAll('[data-orqa]').forEach(b=>b.onclick=orqa);
+// Tugma bosilgandagi ish: kutish yozuvi, xato matni
+async function ish(f,matn,fn){const m=f.querySelector('.msg'),bs=f.querySelectorAll('button');m.className='msg';m.textContent=matn;bs.forEach(b=>b.disabled=true);
+  try{await fn(t=>{m.textContent=t});}catch(e){m.className='msg bad';m.textContent=xatoMatni(e);if(!e.uz)console.warn(e);if(e.id){const q=$('#q-'+e.id);q.classList.add('bad');q.scrollIntoView({block:'center'})}}
+  bs.forEach(b=>b.disabled=false)}
+const ogoh=yoq=>{if(yoq.length)alert(yoq.map(i=>SEH[i].n).join(', ')+': ega huquqi olinmadi, PIN almashgan. Sozlamada PIN\'ni qayta yozing.')};
+$('#f-kir').onsubmit=e=>{e.preventDefault();ish(e.target,'Tekshirilmoqda…',async()=>{const y=await kirish($('#kod').value,$('#parol').value);$('#parol').value='';e.target.querySelector('.msg').textContent='';asosiy();ogoh(y)})};
+async function sozla(){const s=sess();if(s&&s.r!=='ega'){oyna('k-soz');return}
+  let x=null;if(s)try{x=await ichi()}catch(e){alert(xatoMatni(e));return}
+  $('#o-kod').value=s?s.kod:'';$('#o-parol').value='';$('#f-orn .msg').textContent='';
+  $('#qatorlar').innerHTML=IDS.map(id=>{const y=x&&x.s[id]||{c:kodi(id)},k=SEH[id].k;return `<div class="qator" id="q-${id}" style="--c:${RANG[id]};display:block"><b>${SEH[id].n}</b><div><span><label for="c-${id}">Seh kodi</label><input id="c-${id}" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="${k||'CAL'}-XXXX-XXXX" value="${esc(y.c)}"></span><span><label for="p-${id}">Ega PIN</label><input id="p-${id}" type="password" autocomplete="off" value="${esc(y.p)}"></span></div>${k?`<label class="yangi"><input type="checkbox" id="y-${id}">Bu seh hali ochilmagan, yangi ochish</label>`:''}</div>`}).join('');
+  for(const id of IDS){const y=$('#y-'+id);if(y){y.closest('.yangi').hidden=!!$('#c-'+id).value;y.onchange=()=>{$('#c-'+id).disabled=$('#p-'+id).disabled=y.checked};$('#c-'+id).oninput=e=>{y.closest('.yangi').hidden=!!e.target.value}}}
+  oyna('k-orn')}
+window.__sozla=sozla;$('#b-birinchi').onclick=sozla;$('#b-alm').onclick=sozla;
+$('#f-orn').onsubmit=e=>{e.preventDefault();document.querySelectorAll('.qator.bad').forEach(q=>q.classList.remove('bad'));
+  const q=Object.fromEntries(IDS.map(id=>{const y=$('#y-'+id);return [id,{c:$('#c-'+id).value,p:$('#p-'+id).value,yangi:!!(y&&y.checked)}]}));
+  ish(e.target,'Tekshirilmoqda…',async b=>{const y=await ornat($('#o-kod').value,$('#o-parol').value,q,b);$('#qatorlar').innerHTML='';$('#o-parol').value='';asosiy();ogoh(y)})};
+$('#soz1').onclick=async()=>{const s=sess();if(!s)return oyna('k-kir');const eg=s.r==='ega';$('#kimsiz').textContent=`Kod: ${s.kod} (${eg?'ega':'ishchi'})`;$('#ega-soz').hidden=!eg;$('#f-ish .msg').textContent='';oyna('k-soz');if(eg){$('#w-bor').textContent='Yuklanmoqda…';try{wKor((await ichi()||{}).w)}catch(e){$('#w-bor').textContent=xatoMatni(e)}}};
+const wKor=w=>{$('#w-bor').textContent=w?`Ochiq. Ishchilar kodi: ${w.kod}. Ular hisobot yozadi, narx va sozlamani o'zgartira olmaydi.`:'Hozir yo\'q. Qo\'ysangiz, ishchilar hisobot yozadi, lekin narx va sozlamani o\'zgartira olmaydi.';$('#w-och').hidden=!w;$('#w-kod').value=w?w.kod:'';$('#w-parol').value=''};
+const okM=t=>{const m=$('#f-ish .msg');m.className='msg ok';m.textContent=t};
+$('#f-ish').onsubmit=e=>{e.preventDefault();ish(e.target,'Saqlanmoqda…',async()=>{const p=$('#w-parol').value;wKor(await ishchiKirish($('#w-kod').value,p));okM('Saqlandi. Parol: '+p.trim())})};
+$('#w-och').onclick=()=>{if(confirm('Ishchilar shu kod bilan kira olmay qoladi. O\'chirilsinmi?'))ish($('#f-ish'),'O\'chirilmoqda…',async()=>{await ishchiKirish(null);wKor(null);okM('O\'chirildi.')})};
+$('#b-chiq').onclick=async e=>{if(!confirm('Bu qurilmadan chiqilsinmi? Yozuvlar bazada qoladi.'))return;e.target.disabled=true;await chiqish();e.target.disabled=false;oyna('k-kir')};
+if(sess()){kartalar();setTimeout(()=>{if(!ket&&navigator.onLine)tekshir().then(c=>{if(c)oyna('k-kir');else kartalar()}).catch(()=>{})},3500)}else oyna('k-kir');
 </script>
 </body>
 </html>
