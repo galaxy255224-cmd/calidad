@@ -17,7 +17,7 @@
 <script type="module" src="fb.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--y:#ffd400;--m:#0f3f66;--bg:#fff;--ink:#1a0d0f;--con:#ece4d6;--con2:#f8f2e7;--mute:#6b5a5c;--good:#1f7a3a;--bad:#c0172f;--c1:#a3182f;--c2:#e0a800;--c3:#2a6fdb}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1012;--ink:#fbf3e6;--con:#3a2629;--con2:#2a1518;--mute:#c2aeb0;--good:#5cc47a;--bad:#ff6b7f;--c1:#e0566b;--c3:#6ea0ff}}
@@ -196,28 +196,32 @@ main{view-transition-name:main}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-20px)}}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff;touch-action:manipulation}
-#splash *{will-change:transform}
-#sfx{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 40%,#0f3f66,#04111d)}
+/* Tekis o'ynashi uchun qoida: faqat transform va opacity harakatlanadi (clip-path, filter, letter-spacing, preserve-3d YO'Q) */
+#scur,#sfx,#cam,#glue,#cover,#cam i,#fog,#beam,#ring,#sbag,#sbag img,#sbag .bsh,#sbag .chip,#sbag .puff,#sttl,#sttl u b,#sline,#ssub{will-change:transform,opacity}
+#scur,#sfx{position:absolute;inset:0}#sfx{overflow:hidden;background:#07233a}
+#scur svg{position:absolute;left:0;top:calc(100% - 1px);width:100%;display:block}
 #splash.wait #sfx>*,#splash.wait #sttl{visibility:hidden}
+#splash.wait::after{content:'';position:absolute;left:50%;top:50%;width:120px;height:4px;margin-left:-60px;border-radius:2px;background:#ffd400;animation:swait .9s .25s ease-in-out infinite alternate both}
+@keyframes swait{from{transform:scaleX(.1);opacity:.2}to{transform:none;opacity:1}}
 .sper{position:absolute;inset:0;perspective:1000px}
-#cam,#shake{position:absolute;inset:0;transform-style:preserve-3d}
-#glue{position:absolute;inset:-55% -110%;background:#77726a url(img/kley.webp) center/640px}
-#edge{position:absolute;top:-55%;bottom:-55%;left:-110%;width:26px;background:#ffd400;box-shadow:0 0 60px 14px rgba(255,212,0,.55)}
-#cam i{position:absolute;background:#0f3f66 url(img/kafel.webp);border-radius:3px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.25),inset -2px -2px 0 rgba(0,0,0,.5);backface-visibility:hidden}
-#fog{position:absolute;inset:0;background:linear-gradient(#04111d 4%,rgba(4,17,29,.55) 32%,transparent 60%)}
-#vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 42%,transparent 30%,rgba(3,12,22,.72))}
-#beam{position:absolute;inset:-30%;background:linear-gradient(112deg,transparent 44%,rgba(255,255,255,.26) 50%,transparent 56%)}
-#ring{position:absolute;left:50%;top:41%;width:240px;height:240px;margin:-120px;border-radius:50%;border:7px solid #ffd400}
-#sbag{position:absolute;left:50%;top:41%;width:min(56vw,250px,31vh);transform:translate(-50%,-50%);perspective:900px}
-#sbag img{display:block;width:100%;height:auto}#sbag .gh{position:absolute;inset:0}
-#sbag .bsh{position:absolute;left:4%;right:4%;bottom:-9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
-#sbag .chip{position:absolute;left:50%;top:72%;background:#1b5a8c url(img/kafel.webp) 40% 40%/300px}
-#sbag .puff{position:absolute;left:50%;top:92%;width:70px;height:70px;margin:-35px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,220,208,.8),transparent)}
+#cam{position:absolute;inset:0}
+#glue{position:absolute;max-width:none}
+#cover{position:absolute;background:#07233a;border-left:22px solid #ffd400}
+#cam i{position:absolute;background-color:#0f3f66}
+#fog{position:absolute;inset:0;background:linear-gradient(#04111d 6%,rgba(4,17,29,.5) 34%,transparent 62%)}
+#beam{position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent)}
+#ring{position:absolute;left:50%;top:41%;border-radius:50%;border:12px solid #ffd400}
+#sbag{position:absolute;left:50%;top:41%}
+#sbag img{position:absolute;inset:0;width:100%;height:100%}
+#sbag .bsh{position:absolute;left:2%;right:2%;bottom:-8%;height:16%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+#sbag .chip{position:absolute;left:50%;top:72%;border-radius:2px;background:#2a6ea3}
+#sbag .puff{position:absolute;left:50%;top:92%;width:200px;height:200px;margin:-100px;background:radial-gradient(closest-side,rgba(226,220,208,.7),transparent)}
 #sttl{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;font-size:min(13.2vw,64px);line-height:1.15;transform-origin:0 0}
 #sttl u{display:inline-block;overflow:hidden;vertical-align:top;text-decoration:none}#sttl u b{display:inline-block;font-weight:900}
 #sline{position:absolute;height:5px;border-radius:3px;background:#ffd400;transform-origin:0 50%}
 #ssub{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:16px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase}
-#sband{position:absolute;left:-10%;width:120%;height:16px;background:#ffd400;box-shadow:0 0 34px rgba(255,212,0,.6)}
+/* ochilish paytida ilova ostida hech narsa chizilmaydi */
+html.intro main,html.intro .tabs{display:none!important}html.intro .live i{animation:none}
 @keyframes fadeIn{from{opacity:0}}
 .bag{position:relative;display:block}.bag img{display:block;width:100%;height:auto}
 .bag::after{content:'';position:absolute;inset:0;-webkit-mask:url(img/qop.webp) 0 0/100% 100%;mask:url(img/qop.webp) 0 0/100% 100%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat 200% 0/260% 100%;animation:bagShine 4s 1s ease-in-out infinite}
@@ -235,73 +239,85 @@ main{view-transition-name:main}
 </style>
 </head>
 <body>
-<div id="splash" class="wait" aria-hidden="true"><div id="sfx"><div class="sper"><div id="shake"><div id="cam"><div id="glue"></div><div id="edge"></div></div></div></div><div id="fog"></div><div id="vig"></div><div id="beam"></div><div id="ring"></div><div id="sbag"></div><div id="sline"></div><div id="ssub">Seh hisoboti</div></div><div id="sband" hidden></div><div id="sttl"></div></div>
+<div id="splash" class="wait" aria-hidden="true"><div id="scur"><div id="sfx"></div></div><div id="sttl"></div></div>
 <script>
 // Qop rasmi (Google Gemini'da yasalgan): ochilish va kirish ekranida
 window.BAG=()=>'<span class="bag"><img src="img/qop.webp" width="460" height="762" alt="Kafel kley qopi"></span>';
-// Ochilish (motion dizayn, ~3,5 s). Bitta vaqt chizig'i: hamma harakat ms da, shu yerda.
-// 0 yelim surtiladi, kamera past va yaqin → 350 plitkalar to'lqin bo'lib tushadi, kamera ko'tariladi → 1650 qop uriladi,
-// zarba plitkalardan o'tadi → 1800 harflar chiqadi → EXIT ekran yuqoriga yig'iladi, yozuv ilova sarlavhasiga borib o'tiradi
-(function(){const $=i=>document.getElementById(i),sp=$('splash'),EXIT=2850,END=3500,HIT=1650;
-const load=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u});
+// Ochilish (motion dizayn, ~3,1 s). Bitta vaqt chizig'i: hamma harakat ms da, shu yerda.
+// 0 yelim surtiladi, kamera qiya → 250 plitkalar tushadi, kamera to'g'rilanadi → HIT qop uriladi → harflar →
+// FREE ilova ostida chiziladi (shu payt hamma narsa tinch) → EXIT parda yuqoriga ketadi, yozuv sarlavhaga o'tiradi
+(function(){const $=i=>document.getElementById(i),sp=$('splash'),H=document.documentElement,HIT=1300,FREE=2150,EXIT=2550,END=3100;
+H.classList.add('intro');window.__introBusy=1;let skip=()=>{skip=null}; // bosilsa: hali boshlanmagan bo'lsa eslab qoladi, boshlangan bo'lsa oxiriga sakraydi
+sp.onclick=()=>skip&&skip();
+const free=()=>{if(!window.__introBusy)return;window.__introBusy=0;H.classList.remove('intro');if(window.__introPend){window.__introPend=0;render()}};
+const gone=()=>{free();sp.remove();const b=document.querySelector('.top .brand');if(b)b.style.visibility=''};
+const pic=u=>{const i=new Image();i.src=u;return i.decode().then(()=>i)};
 const dom=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r,{once:true}):r());
+const cap=(q,ms,v)=>Promise.race([q,new Promise(r=>setTimeout(()=>r(v),ms))]);
+let saved=null;try{saved=localStorage.getItem('kley-intro')}catch(e){}
+// Yengil variant: kuchsiz qurilma yoki oldingi safar notekis o'ynagan bo'lsa
+const lite=window.__lite=saved==='lite'||(navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=2;
 $('sttl').innerHTML=[...'KAFEL KLEY'].map((c,i)=>c===' '?'<u>&nbsp;</u>':`<u><b${i>5?' style="color:#ffd400"':''}>${c}</b></u>`).join('');
-// Rasmlar kelguncha kutadi, lekin sekin internetda 1,5 soniyadan ko'p emas
-Promise.all([dom,Promise.race([Promise.all(['img/kafel.webp','img/qop.webp','img/kley.webp'].map(load)),new Promise(r=>setTimeout(r,1500))])]).then(()=>{
-  const w=innerWidth,h=innerHeight,gone=()=>{sp.remove();document.querySelector('.top .brand').style.visibility=''};
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!sp.animate;
-  // yozuv joyi: qop ostida, markazda
-  const T=$('sttl'),tr=T.getBoundingClientRect(),tx=(w-tr.width)/2,ty=Math.min(h*.41+Math.min(w*.56,250,h*.31)*.83+h*.035,h-tr.height-70);
-  $('sline').style.cssText=`left:${tx}px;top:${ty+tr.height+4}px;width:${tr.width}px`;$('ssub').style.top=ty+tr.height+20+'px';
-  const img='<img src="img/qop.webp" alt="">',B=$('sbag');B.innerHTML='<div class="bsh"></div>'+(calm?img:'<div class="gh">'+img+'</div><div class="gh">'+img+'</div><div id="bagm">'+img+'</div>');
-  if(calm){T.style.transform=`translate(${tx}px,${ty}px)`;['ring','beam','edge','fog'].forEach(i=>$(i).remove());sp.classList.remove('wait');sp.onclick=gone;setTimeout(gone,900);return}
-  const A=[],go=(el,kf,at,dur,ease='linear',fill='both')=>{const a=el.animate(kf,{delay:at,duration:dur,easing:ease,fill});a.pause();A.push(a);return a};
-  const OUT='cubic-bezier(.16,1,.3,1)',INOUT='cubic-bezier(.7,0,.2,1)',IN='cubic-bezier(.6,0,.9,.4)',R=a=>(Math.random()-.5)*a;
-  /* 1. yelim: sariq chiziq ortidan ochiladi */
-  const gw=w*3.2;go($('glue'),[{clipPath:'inset(0 72% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],0,620,'cubic-bezier(.5,0,.2,1)');
-  go($('edge'),[{transform:`translateX(${gw*.28}px)`},{transform:`translateX(${gw}px)`}],0,620,'cubic-bezier(.5,0,.2,1)');go($('edge'),[{opacity:1},{opacity:0}],560,80);
-  /* 2. plitkalar: bitta to'lqin; ekrandan tashqarida ham bor, kamera qiya turganda chet ko'rinmasin */
-  const phone=w<600,cols=phone?3:7,s=w/cols,mr=2,mc=phone?1:1,rows=Math.ceil(h/s),k=Math.max(w*(1+2*mc/cols)/600,(rows+2*mr)*s/1067),bw=600*k,bh=1067*k,cx=w/2,cy=h*.41,cam=$('cam');
-  const far=Math.hypot(w,h);
-  for(let r=-mr;r<rows+mr;r++)for(let c=-mc;c<cols+mc;c++){const x=c*s,y=r*s,e=document.createElement('i');
-    e.style.cssText=`left:${x}px;top:${y}px;width:${s-4}px;height:${s-4}px;background-size:${bw}px ${bh}px;background-position:${(w-bw)/2-x}px ${(rows*s-bh)/2-y}px`;cam.appendChild(e);
-    const q=((r+mr)/(rows+2*mr)*.65+(c+mc)/(cols+2*mc)*.35),at=1100-q*760+R(70); // pastdan (yaqindan) uzoqqa
-    go(e,[{transform:`translate3d(${R(60)}px,${R(60)}px,${560+R(200)}px) rotateX(${60+R(60)}deg) rotateY(${R(80)}deg)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],at,560,'cubic-bezier(.3,.75,.25,1)');
-    const d=Math.hypot(x+s/2-cx,y+s/2-cy)/far,amp=Math.max(0,1-d*1.15);
-    if(amp>.05)go(e,[{scale:'1',translate:'0 0 0'},{scale:String(1-.13*amp),translate:'0 0 0',offset:.3},{scale:String(1+.05*amp),translate:`0 0 ${34*amp}px`,offset:.62},{scale:'1',translate:'0 0 0'}],HIT+d*520,480,'ease-out')}
-  /* kamera: past-yaqin → ko'tarilib to'g'ri → sekin yaqinlashadi */
-  go(cam,[{transform:'translate3d(0,6vh,330px) rotateX(62deg) rotateZ(-34deg)',easing:'cubic-bezier(.35,0,.5,1)'},{transform:'translate3d(0,2vh,90px) rotateX(44deg) rotateZ(-15deg)',offset:.33,easing:'cubic-bezier(.6,0,.15,1)'},{transform:'translate3d(0,0,0) rotateX(0deg) rotateZ(0deg)',offset:.56,easing:'cubic-bezier(.3,0,.7,1)'},{transform:'translate3d(0,0,70px) rotateX(0deg) rotateZ(0deg)'}],0,EXIT+150);
-  go($('fog'),[{opacity:1},{opacity:0}],850,650);
-  go($('shake'),[{transform:'none'},{transform:'translate(-7px,13px) rotate(-.7deg)',offset:.14},{transform:'translate(6px,-9px) rotate(.5deg)',offset:.32},{transform:'translate(-4px,5px)',offset:.52},{transform:'translate(2px,-2px)',offset:.74},{transform:'none'}],HIT,420);
-  /* 3. qop kamera ortidan uchib kelib uriladi; ikkita iz = harakat xiralashuvi */
-  const fly=[{transform:'translate3d(46vw,72vh,520px) rotateZ(38deg) rotateY(-50deg)',opacity:0},{opacity:1,offset:.12},{transform:'translate3d(0,0,0) rotateZ(0deg) rotateY(0deg)',opacity:1}],FE='cubic-bezier(.45,.05,.55,.95)';
-  const gh=B.querySelectorAll('.gh');[...gh].forEach((g,i)=>{go(g,fly,HIT-560+(2-i)*38,560,FE);go(g,[{opacity:.28-.1*(1-i)},{opacity:0}],HIT-10,60)});
-  const bm=$('bagm');go(bm,fly,HIT-560,560,FE);
-  go(bm,[{scale:'1.09 .88',translate:'0 6%'},{scale:'.965 1.05',translate:'0 -3%',offset:.35},{scale:'1.015 .985',translate:'0 0',offset:.66},{scale:'1',translate:'0 0'}],HIT,560,'ease-out','forwards');
-  go(B.querySelector('.bsh'),[{opacity:0,transform:'scale(2.2)'},{opacity:1,transform:'none'}],HIT-230,230,IN);
-  go($('ring'),[{transform:'scale(.35)',opacity:0},{opacity:.95,offset:.04},{transform:`scale(${Math.max(3.4,w/200)})`,opacity:0}],HIT,680,OUT);
-  for(let i=0;i<16;i++){const e=document.createElement('div'),z=9+Math.random()*20,a=Math.PI*(1.04+.92*i/15),v=130+Math.random()*190;e.className='chip';e.style.cssText=`width:${z}px;height:${z}px;clip-path:polygon(${R(30)+20}% 0,100% ${20+R(30)}%,${70+R(40)}% 100%,0 ${70+R(40)}%)`;B.insertBefore(e,bm);
-    const X=Math.cos(a)*v,Y=Math.sin(a)*v;go(e,[{transform:'translate3d(0,0,0)',opacity:0},{opacity:1,offset:.02},{transform:`translate3d(${X*.8}px,${Y}px,120px) rotate3d(1,1,0,${200+R(200)}deg)`,offset:.45,opacity:1,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate3d(${X*1.25}px,${h*.55}px,190px) rotate3d(1,1,0,${520+R(200)}deg)`,opacity:0}],HIT,980,'cubic-bezier(.1,.7,.4,1)')}
-  for(let i=0;i<8;i++){const e=document.createElement('div');e.className='puff';B.appendChild(e);go(e,[{transform:'scale(.4)',opacity:0},{opacity:.9,offset:.05},{transform:`translate(${(i-3.5)*46}px,${-6-(i%3)*16}px) scale(2.8)`,opacity:0}],HIT,900,OUT)}
-  go($('beam'),[{transform:'translateX(-70%)'},{transform:'translateX(70%)'}],1950,800,INOUT);
-  /* 4. harflar niqob ichidan bittalab, chiziq, kichik yozuv */
-  T.querySelectorAll('b').forEach((b,i)=>go(b,[{transform:'translateY(115%) rotate(14deg)'},{transform:'none'}],1780+i*42,520,OUT));
-  go($('sline'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],2020,560,INOUT);
-  go($('ssub'),[{opacity:0,letterSpacing:'.8em'},{opacity:1,letterSpacing:'.34em'}],2150,560,OUT);
-  /* 5. o'tish: sariq chiziq ekranni yuqoriga yig'adi, yozuv sarlavhaga borib o'tiradi */
-  const br=document.querySelector('.top .brand'),rg=document.createRange();rg.selectNodeContents(br);const b=rg.getBoundingClientRect(),sc=b.width/tr.width;
-  go(T,[{transform:`translate(${tx}px,${ty}px) scale(1)`},{transform:`translate(${b.left}px,${b.top+(b.height-tr.height*sc)/2}px) scale(${sc})`}],EXIT,470,INOUT);
-  br.style.visibility='hidden'; // yozuv yetib kelguncha sarlavhadagi asli ko'rinmaydi
-  const D=Math.max(70,w*.2),sx=$('sfx'),band=$('sband');
-  const P=y=>`polygon(0 -10px,${w}px -10px,${w}px ${y-D}px,0 ${y}px)`;
-  go(sx,[{clipPath:P(h+D+20)},{clipPath:P(-10)}],EXIT,END-EXIT,INOUT);
-  band.hidden=false;const rot=`rotate(${-Math.atan2(D,w)}rad)`,Y=y=>y-D/2-8;go(band,[{transform:`translateY(${Y(h+D+20)}px) ${rot}`},{transform:`translateY(${Y(-10)}px) ${rot}`}],EXIT,END-EXIT,INOUT);
-  go(B,[{scale:'1',opacity:1},{scale:'1.05',opacity:1,offset:.3,easing:'ease-in'},{scale:'.55',opacity:0}],EXIT-60,300);
-  ['sline','ssub'].forEach(i=>go($(i),[{opacity:1},{opacity:0}],EXIT-10,150,'linear','forwards'));
-  sp.classList.remove('wait');const last=go(sp,[{opacity:1},{opacity:1}],0,END);last.onfinish=gone;
-  A.forEach(a=>a.play());window.__intro=A;setTimeout(gone,END+2500);
-  // bosilsa, darhol oxirgi o'tishga sakraydi
-  sp.onclick=()=>{if((last.currentTime||0)<EXIT)A.forEach(a=>{a.currentTime=EXIT})};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!sp.animate;
+const font=document.fonts?cap(document.fonts.load('900 40px Montserrat').catch(()=>0),700):0;
+// Rasmlar to'liq tayyor (decode) bo'lgach boshlanadi. 2,5 s da kelmasa, ochilishsiz to'g'ri ilovaga: qotib turmaydi
+const imgs=cap(Promise.all(['img/kafel.webp','img/qop.webp',...(lite?[]:['img/kley.webp'])].map(pic)).catch(()=>null),2500,null);
+Promise.all([dom,imgs,font]).then(([,im])=>{if(!im||calm){gone();return}
+  const w=innerWidth,h=innerHeight,F=$('sfx'),[marble,bagI,glueI]=im;
+  const el=(cls,css,to=F,tag='div')=>{const e=typeof tag==='string'?document.createElement(tag):tag;if(cls[0]==='#')e.id=cls.slice(1);else e.className=cls;e.style.cssText=css;to.appendChild(e);return e};
+  const A=[],go=(e,kf,at,dur,ease='linear',fill='both')=>{const a=e.animate(kf,{delay:at,duration:dur,easing:ease,fill});a.pause();A.push(a);return a};
+  const OUT='cubic-bezier(.16,1,.3,1)',INOUT='cubic-bezier(.7,0,.2,1)',R=a=>(Math.random()-.5)*a;
+  const phone=w<600,cx=w/2,cy=h*.41,s=w/(phone?2:4),per=el('sper',''),cam=el('#cam','',per); // s: 2x2 plitkali blok
+  const rows=Math.ceil(h/s),cols=phone?2:4,o=lite?0:1,bw=Math.max((cols+2*o)*s,(rows+2*o)*s*600/1067),bh=bw*1067/600;
+  if(!lite){
+    /* 1. yelim: ustidagi qoplama surilib ochiladi (chetida sariq chiziq) */
+    const gw=Math.max(w*2.3,h*1.05),gh=gw*854/480;
+    el('#glue',`left:${(w-gw)/2}px;top:${(h-gh)/2}px;width:${gw}px;height:${gh}px`,cam,glueI);
+    go(el('#cover',`left:${(w-gw)/2}px;top:${(h-gh)/2}px;width:${gw}px;height:${gh}px`,cam),[{transform:`translate3d(${gw*.22}px,0,0)`},{transform:`translate3d(${gw}px,0,0)`}],0,560,'cubic-bezier(.45,0,.3,1)');
+    /* kamera */
+    go(cam,[{transform:`translate3d(0,${h*.05}px,180px) rotateX(52deg) rotateZ(-24deg)`},{transform:'translate3d(0,0,0) rotateX(0deg) rotateZ(0deg)'}],150,1050,'cubic-bezier(.55,0,.2,1)')}
+  const T=[];for(let y=-o;y<rows+o;y++)for(let x=-o;x<cols+o;x++){
+    const e=el('',`left:${x*s}px;top:${y*s}px;width:${s-3}px;height:${s-3}px;background-image:linear-gradient(90deg,transparent calc(50% - 1.5px),#3b3a38 calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),linear-gradient(transparent calc(50% - 1.5px),#3b3a38 calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),url(img/kafel.webp);background-size:100% 100%,100% 100%,${bw}px ${bh}px;background-position:0 0,0 0,${(w-bw)/2-x*s}px ${(rows*s-bh)/2-y*s}px`,cam,'i');
+    T.push([e,Math.hypot((x+.5)*s-cx,(y+.5)*s-cy)]);
+    if(lite)continue;
+    const q=(y+o)/(rows+2*o-1)*.65+(x+o)/(cols+2*o-1)*.35;
+    go(e,[{transform:`translate3d(${R(50)|0}px,${-50-Math.random()*60|0}px,0) scale(1.7) rotate(${R(50)|0}deg)`,opacity:0},{transform:'translate3d(0,0,0) scale(1) rotate(0deg)',opacity:1}],760-q*520,420,'cubic-bezier(.3,.7,.25,1)')}
+  if(!lite){const fog=el('#fog','');go(fog,[{opacity:1},{opacity:0}],600,500);
+    /* zarba to'lqini: qopga yaqin bloklar bir siltanadi */
+    T.filter(t=>t[1]<s*1.7).forEach(([e,d])=>go(e,[{transform:'scale(1)'},{transform:'scale(.93)',offset:.35},{transform:'scale(1.02)',offset:.7},{transform:'scale(1)'}],HIT+d/h*350,380,'ease-out','none'));
+    go(per,[{transform:'translate3d(0,0,0)'},{transform:'translate3d(-6px,12px,0)',offset:.15},{transform:'translate3d(5px,-8px,0)',offset:.36},{transform:'translate3d(-3px,4px,0)',offset:.6},{transform:'translate3d(0,0,0)'}],HIT,360,'linear','none');
+    const D=Math.min(w*1.5,900);go(el('#ring',`width:${D}px;height:${D}px;margin:${-D/2}px`),[{transform:'scale(.12)',opacity:0},{transform:'scale(.2)',opacity:.9,offset:.05},{transform:'scale(1)',opacity:0}],HIT,620,OUT)}
+  /* 3. qop */
+  const W=Math.min(w*.56,250,h*.31),Hb=W*762/460,B=el('#sbag',`width:${W}px;height:${Hb}px;margin:${-Hb/2}px 0 0 ${-W/2}px`);
+  go(el('bsh','',B),[{opacity:0,transform:'scale(1.8)'},{opacity:1,transform:'scale(1)'}],HIT-200,200,'ease-in');
+  if(!lite){for(let i=0;i<8;i++){const z=9+Math.random()*13,a=Math.PI*(1.06+.88*i/7),v=130+Math.random()*150,X=Math.cos(a)*v,Y=Math.sin(a)*v;
+      go(el('chip',`width:${z}px;height:${z}px`,B),[{transform:'translate3d(0,0,0) rotate(0deg)',opacity:1},{transform:`translate3d(${X*.8|0}px,${Y|0}px,0) rotate(200deg)`,opacity:1,offset:.42,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate3d(${X*1.25|0}px,${h*.5|0}px,0) rotate(480deg)`,opacity:0}],HIT,850,'cubic-bezier(.1,.7,.4,1)','forwards').effect.target.style.opacity=0}
+    [-1,1].forEach(d=>go(el('puff','',B),[{transform:'translate3d(0,0,0) scale(.3)',opacity:0},{transform:`translate3d(${d*20}px,0,0) scale(.5)`,opacity:.9,offset:.08},{transform:`translate3d(${d*95}px,-14px,0) scale(1.15)`,opacity:0}],HIT,700,OUT))}
+  bagI.alt='';const bm=el('','',B,bagI),t0=lite?500:HIT;
+  go(bm,[{transform:lite?`translate3d(0,${-h*.75}px,0) scale(1) rotate(-6deg)`:`translate3d(${w*.45}px,${h*.6+Hb*1.2+w*.2}px,0) scale(1.75) rotate(32deg)`},{transform:'translate3d(0,0,0) scale(1) rotate(0deg)'}],t0-480,480,lite?'cubic-bezier(.5,0,.8,.6)':'cubic-bezier(.4,.1,.5,1)');
+  go(bm,[{transform:'translate3d(0,5%,0) scale(1.07,.9)'},{transform:'translate3d(0,-3%,0) scale(.97,1.04)',offset:.36},{transform:'translate3d(0,0,0) scale(1.01,.99)',offset:.68},{transform:'translate3d(0,0,0) scale(1,1)'}],t0,480,'ease-out','none');
+  /* 4. harflar, chiziq, kichik yozuv */
+  const N=$('sttl'),tr=N.getBoundingClientRect(),tx=(w-tr.width)/2,ty=Math.min(cy+Hb/2+h*.035,h-tr.height-70),tt=t0+130;
+  if(!lite)go(el('#beam',''),[{transform:`translate3d(${-w*.4-h*.32}px,0,0) skewX(-22deg)`},{transform:`translate3d(${w*1.05+h*.32}px,0,0) skewX(-22deg)`}],tt+150,650,INOUT);
+  const L=el('#sline',`left:${tx}px;top:${ty+tr.height+4}px;width:${tr.width}px`),S=el('#ssub',`top:${ty+tr.height+20}px`);S.textContent='Seh hisoboti';
+  N.querySelectorAll('b').forEach((b,i)=>go(b,[{transform:'translate3d(0,115%,0)'},{transform:'translate3d(0,0,0)'}],tt+i*34,440,OUT));
+  go(L,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],tt+200,420,INOUT);
+  go(S,[{opacity:0,transform:'translate3d(0,14px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],tt+300,400,OUT);
+  /* 5. parda: butun sahna yuqoriga ketadi, yozuv ilova sarlavhasiga borib o'tiradi */
+  const shift=lite?700:0,X0=EXIT-shift,D=Math.max(60,w*.16)|0,C=$('scur');
+  C.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} ${D+16}" height="${D+16}"><path d="M0 0H${w}V16L0 ${D+16}Z" fill="#ffd400"/><path d="M0 0H${w}L0 ${D}Z" fill="#07233a"/></svg>`);
+  go(C,[{transform:'translate3d(0,0,0)'},{transform:`translate3d(0,${-(h+D+20)}px,0)`}],X0,END-EXIT,INOUT);
+  go(B,[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.9)'}],X0,170);
+  const br=document.querySelector('.top .brand'),rg=document.createRange();rg.selectNodeContents(br);const b=rg.getBoundingClientRect(),sc=b.width/tr.width;br.style.visibility='hidden';
+  go(N,[{transform:`translate3d(${tx}px,${ty}px,0) scale(1)`},{transform:`translate3d(${b.left}px,${b.top+(b.height-tr.height*sc)/2}px,0) scale(${sc})`}],X0,430,INOUT);
+  const last=go(sp,[{opacity:1},{opacity:1}],0,END-shift);last.onfinish=gone;
+  let tf,early=!skip;const jump=()=>{if((last.currentTime||0)<X0){clearTimeout(tf);free();A.forEach(a=>{a.currentTime=X0})}};skip=()=>{early=1};
+  sp.classList.remove('wait');window.__intro=A;
+  // qatlamlar oldindan chizib olinsin, keyin hammasi birga boshlanadi
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{A.forEach(a=>a.play());
+    tf=setTimeout(free,FREE-shift);skip=jump;if(early)jump();setTimeout(gone,END+2000);
+    // notekis o'ynasa, keyingi safar yengil variant
+    if(!lite){let l=0,bad=0,n=0;const g=t=>{if(l&&!document.hidden){n++;if(t-l>45)bad++}l=t;if((last.currentTime||0)<FREE-50&&sp.isConnected)requestAnimationFrame(g);else if(!document.hidden&&(n<40||bad>n*.2)&&(last.currentTime||0)>=FREE-50&&(last.currentTime||0)<EXIT)try{localStorage.setItem('kley-intro','lite')}catch(e){}};requestAnimationFrame(g)}}));
 })})()</script>
 
 <header class="top pad"><div class="wrap"><div class="brand">KAFEL <b>KLEY</b></div><div class="live off" id="live"><i></i><span>…</span></div>
@@ -392,7 +408,7 @@ function pBind(fn){document.querySelectorAll('#pch button').forEach(b=>b.onclick
 
 /* ---------- ko'rinishlar ---------- */
 const views={hisobot:vHisobot,royxat:vRoyxat,bugun:vBugun,kirit:vKirit,ishchi:vIshchi,tahlil:vTahlil,tarix:vTarix,sozlama:vSozlama};
-function render(){if(!db&&!loaded)return;const f=views[view]||vBugun;$('#main').innerHTML=f();after()}
+function render(){if(window.__introBusy){window.__introPend=1;return}if(!db&&!loaded)return;const f=views[view]||vBugun;$('#main').innerHTML=f();after()}
 function after(){
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view));
   animNums();reveal();bind[view]&&bind[view]();
@@ -677,8 +693,9 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
 
 /* ---------- animatsiyalar ---------- */
 const numPrev={};
-function animNums(){document.querySelectorAll('#main .n[data-v]').forEach((el,i)=>{const v=+el.dataset.v,k=view+i,from=numPrev[k]??0;numPrev[k]=v;
-  if(still.matches||from===v){el.textContent=fmt(v);return}const t0=performance.now();
+function animNums(){const quick=!!document.getElementById('splash'); // ochilish tugamaguncha sonlar sanalmaydi, darhol chiqadi
+  document.querySelectorAll('#main .n[data-v]').forEach((el,i)=>{const v=+el.dataset.v,k=view+i,from=numPrev[k]??0;numPrev[k]=v;
+  if(quick||still.matches||from===v){el.textContent=fmt(v);return}const t0=performance.now();
   const st=t=>{const q=Math.min(1,(t-t0)/900),e=1-(1-q)**3;el.textContent=fmt(from+(v-from)*e);if(q<1&&el.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 const rvo='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rvo.unobserve(x.target)}}),{rootMargin:'0px 0px -5% 0px'}):null;
 function reveal(){document.querySelectorAll('#main .rv').forEach((el,i)=>{if(!rvo||still.matches){el.classList.add('in');return}el.style.transitionDelay=Math.min(i,5)*.07+'s';rvo.observe(el)})}
@@ -740,7 +757,7 @@ function start(){remember(shop);
   })();
 }
 if(shop)start();else gate();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),4500); // birinchi ochilishda rasmlar bilan internet talashmasin
 </script>
 </body>
 </html>
