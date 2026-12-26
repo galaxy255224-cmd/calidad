@@ -13,6 +13,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <script>window.fbReady=new Promise(r=>{window.__fbResolve=r});</script>
+<script>/* "Sehlar" (sehlar/) dan kirilganmi: qaytish tugmasi chiqadi, ochilish esa har sehda bir marta o'ynaydi */
+try{if(localStorage.getItem('sehlar')){document.documentElement.classList.add('ulangan');window.__seen=!!sessionStorage.getItem('sehlar-calidad');sessionStorage.setItem('sehlar-calidad','1')}}catch(e){}</script>
 <script type="module" src="fb.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +34,10 @@ a{color:inherit}
 .topbar .wrap{display:flex;align-items:center;gap:12px}
 .brand{font-weight:900;font-size:17px;flex:1;letter-spacing:.01em}.brand b{color:var(--y);font-weight:900;margin-right:6px}
 .olink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.45)}.olink svg{width:20px;height:20px}.olink[aria-current]{background:var(--y);color:#1a0d0f;border-color:var(--y)}
+/* "Sehlar" ilovasidan kirilgan bo'lsa: tepada qaytish tugmasi */
+.sehb{display:none}.ulangan .sehb{flex:none;display:grid;justify-items:center;align-content:center;gap:2px;width:52px;height:46px;border-radius:12px;background:var(--y);color:#1a0d0f;text-decoration:none;font-weight:800;font-size:11px;line-height:1.1}.sehb svg{width:20px;height:20px}
+@media (max-width:440px){.ulangan .topbar .wrap>svg{display:none}.ulangan .topbar .brand b{margin:0}}
+@media (max-width:360px){.ulangan .topbar .wrap{gap:8px}.ulangan .topbar .brand{font-size:14px}}
 .gear{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff}
 .gear svg{width:24px;height:24px}
 h1,h2{line-height:1.05;margin:0}
@@ -486,7 +492,7 @@ button,.btn,.tabs a,.bcard,.olink{position:relative;overflow:hidden;isolation:is
 </head>
 <body>
 <div id="splash" role="img" aria-label="CALIDAD Albaster 5 kg, ilova ochilmoqda"><div class="sx"><div class="srays"></div><div class="sstage"><div class="sshadow"></div><div class="sring"></div><i class="pf" style="--x:-120px;--y:-30px;--d:0s"></i><i class="pf" style="--x:-80px;--y:-70px;--d:0.03s"></i><i class="pf" style="--x:-40px;--y:-95px;--d:0.06s"></i><i class="pf" style="--x:0px;--y:-105px;--d:0s"></i><i class="pf" style="--x:45px;--y:-90px;--d:0.04s"></i><i class="pf" style="--x:85px;--y:-65px;--d:0.02s"></i><i class="pf" style="--x:125px;--y:-25px;--d:0.05s"></i><i class="pf" style="--x:-150px;--y:-5px;--d:0.08s"></i><i class="pf" style="--x:150px;--y:-8px;--d:0.07s"></i><i class="pf" style="--x:-20px;--y:-60px;--d:0.1s"></i><i class="pf" style="--x:25px;--y:-55px;--d:0.09s"></i><div class="sbag"><div class="sbag3"><img src="bag.webp" alt="" fetchpriority="high"><i class="sshine"></i></div></div></div><div class="sword" aria-hidden="true"><span style="--i:0">C</span><span style="--i:1">A</span><span style="--i:2">L</span><span style="--i:3">I</span><span style="--i:4">D</span><span style="--i:5">A</span><span style="--i:6">D</span></div><div class="stag">Albaster · <b>5 kg</b></div><div class="spct"><b id="spn">0</b><span>%</span></div><div class="spb"><i></i></div></div></div>
-<script>(function(){const H=document.documentElement;H.classList.add('splashing');const n=document.getElementById('spn'),t0=performance.now(),D=3000;
+<script>(function(){if(window.__seen){document.getElementById('splash').remove();return}const H=document.documentElement;H.classList.add('splashing');const n=document.getElementById('spn'),t0=performance.now(),D=3000;
 function f(t){const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;n.textContent=Math.round(e*100);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f);
 setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out');H.classList.remove('splashing');H.classList.add('appin');setTimeout(()=>{s.remove();H.classList.remove('appin')},1300)},D)})()</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -494,6 +500,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
 </svg>
 
 <div class="topbar pad"><div class="wrap">
+  <a class="sehb" href="sehlar/" aria-label="Barcha sehlar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Sehlar</a>
   <svg width="30" height="28" aria-hidden="true"><use href="#bag"/></svg>
   <span class="brand"><b>CALIDAD</b><span class="hs">Hisobotlar</span></span>
   <a class="olink" href="#ombor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5v11H3z"/><path d="M7 20v-7h10v7M7 16h10"/></svg>Ombor</a>

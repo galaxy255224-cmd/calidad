@@ -15,7 +15,7 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 ## Fayllar
 - `index.html`: butun ilova (HTML + CSS + JS, bitta fayl).
 - `fb.js`: Firebase ulanishi.
-- `sw.js`: offlayn kesh. Har chiqarishda kesh nomini oshiring (hozir `calidad-v6`).
+- `sw.js`: offlayn kesh. Har chiqarishda kesh nomini oshiring (hozir `calidad-v12`).
 - `tools/telegram.mjs` + `.github/workflows/telegram.yml`: har kuni 21:07 (Toshkent) Telegram'ga xulosa. Secrets: TG_TOKEN, TG_CHAT, CALIDAD_SHOP. TG_CHAT bo'lmasa, bot chat ID ni Telegram'ga yuboradi. Sinash: `DRY_RUN=1 CALIDAD_SHOP=... node tools/telegram.mjs`.
 - `manifest.webmanifest`, ikonkalar, `splash.jpg` (3 soniyalik ochilish rasmi).
 
@@ -55,3 +55,10 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 
 ## Saten sehi ilovasi
 - `saten/` papkada alohida ilova (kley nusxasi): https://galaxy255224-cmd.github.io/calidad/saten/ . Tafsilot `saten/CLAUDE.md` da.
+
+## Sehlar: to'rtala ilova bitta dasturda
+- `sehlar/`: tanlash oynasi, https://galaxy255224-cmd.github.io/calidad/sehlar/ . Alohida ilova bo'lib o'rnatiladi (manifest `scope` = `../`, shuning uchun sehlar ham shu ilova ichida ochiladi). Ilovalar manzili, seh kodlari va yozuvlar o'zgarmagan.
+- Tanlash oynasi `localStorage['sehlar']='1'` qo'yadi. Shu belgi bor joyda ilovalar tepasida sariq "Sehlar" tugmasi (`.sehb`) chiqadi. Ilovani alohida o'rnatgan ishchilarda belgi yo'q, tugma ham yo'q.
+- Belgi bor bo'lsa ochilish har sehda dastur ochilganda bir marta o'ynaydi (`sessionStorage['sehlar-<id>']`, `__seen`).
+- iPhone'da har o'rnatilgan ilovaning xotirasi alohida: "Sehlar" da kodlar bir marta qayta yoziladi.
+- `sehlar/` o'zgarsa `sehlar/sw.js` keshini oshiring. Har `sw.js` faqat o'z keshlarini o'chirsin.
