@@ -61,4 +61,5 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 - Tanlash oynasi `localStorage['sehlar']='1'` qo'yadi. Shu belgi bor joyda ilovalar tepasida sariq "Sehlar" tugmasi (`.sehb`) chiqadi. Ilovani alohida o'rnatgan ishchilarda belgi yo'q, tugma ham yo'q.
 - Belgi bor bo'lsa ochilish har sehda dastur ochilganda bir marta o'ynaydi (`sessionStorage['sehlar-<id>']`, `__seen`).
 - iPhone'da har o'rnatilgan ilovaning xotirasi alohida: "Sehlar" da kodlar bir marta qayta yoziladi.
+- Ochilish (~2,2 s, foydalanuvchi so'ragan): qoplar o'rtaga saflanadi → CALIDAD yozuvi → har qop o'z kartasiga uchadi. Faqat dastur yangi ochilganda (`sessionStorage['sehlar-kirdi']`), sehdan qaytganda o'ynamaydi. Sehga bosilganda karta ekranga yoyiladi (0,4 s, rangi `data-bg` = seh ochilishi rangi). Faqat transform/opacity. Kadr: `__intro.forEach(a=>{a.pause();a.currentTime=900})`.
 - `sehlar/` o'zgarsa `sehlar/sw.js` keshini oshiring. Har `sw.js` faqat o'z keshlarini o'chirsin.
