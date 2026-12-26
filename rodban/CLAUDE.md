@@ -16,7 +16,7 @@ Ishchilar: kim nechta chiqardi va pul (dona × `settings.narx`), jonli.
 - `settings/main`: `{narx, workers[]}` (faqat ega).
 
 ## Fayllar
-- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v26`).
+- `index.html` butun ilova; `fb.js` Firebase; `sw.js` oflayn kesh (har chiqarishda nomini oshiring, hozir `rodban-v27`).
 - Sinash: Playwright (`/opt/node22/lib/node_modules/playwright`) bilan `fb.js` ni soxta (mock) qilib.
 
 ## Uchala ilova BIR XIL (saten, kley, rodban) — foydalanuvchi so'rovi, 2026-12-26
