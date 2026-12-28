@@ -649,7 +649,7 @@ function vSozlama(){
   <h3 style="margin-top:18px">🏷️ 1 qopning sotuv narxi (so'm)</h3><p class="sub">Asosiy bo'limda tushum shu narx bilan hisoblanadi. Narx o'zgarsa, oldingi kunlar ham yangi narxda ko'rinadi.</p>${PRODS().map(p=>`<label>${esc(p)}</label><input data-sp="${esc(p)}" type="number" inputmode="numeric" placeholder="masalan 40000" value="${sotOf(p)||''}">`).join('')}
   <p class="sub" style="margin-top:12px">Ishchilarni <a href="#royxat">📋 Ishchilar ro'yxati</a> bo'limida qo'shasiz.</p>
   <button class="primary wide" id="sSave" style="margin-top:14px">Saqlash</button>`
-  :`<div class="panel" style="margin-top:14px"><h3>🔒 Faqat ega uchun</h3><p class="sub">Narx va ishchilar ro'yxatini ega o'zgartiradi. Ega "Sehlar" dasturiga o'z kodi va paroli bilan kiradi.</p><a class="btn wide" href="../sehlar/" style="margin-top:10px">Sehlar dasturiga o'tish</a></div>`}
+  :`<div class="panel" style="margin-top:14px"><h3>🔒 Faqat ega uchun</h3><p class="sub">Narx va ishchilar ro'yxatini ega o'zgartiradi. Ega "Sehlar" dasturiga o'z logini va paroli bilan kiradi.</p><a class="btn wide" href="../sehlar/" style="margin-top:10px">Sehlar dasturiga o'tish</a></div>`}
   <p class="msg" id="sMsg"></p>
   </div></div>`}
 
@@ -731,7 +731,7 @@ function pickSheet(){const ws=settings.workers||[];const el=document.createEleme
 function vRoyxat(){const ws=settings.workers||[];
   return `<div class="pad"><div class="wrap"><h2>Ishchilar ro'yxati</h2><p class="sub">Bu yerda qo'shilgan ishchilar Kiritish'da tanlash uchun chiqadi.</p>
   ${isOwner?`<label for="nW">Yangi ishchi ismi</label><input id="nW" placeholder="Masalan: Jasur" autocomplete="off"><button class="yel wide" id="addW2" style="margin-top:10px">＋ Ishchi qo'shish</button>${APP.id!=='rodban'?'<button class="wide" id="fromR" style="margin-top:10px">⬇️ Rodbandagi ishchilarni qo\'shish</button>':''}`
-  :`<p class="msg bad">Ishchi qo'shish uchun "Sehlar" dasturiga ega kodi va paroli bilan kiring.</p><a class="btn wide" href="../sehlar/">Sehlar dasturiga o'tish</a>`}
+  :`<p class="msg bad">Ishchi qo'shish uchun "Sehlar" dasturiga ega logini va paroli bilan kiring.</p><a class="btn wide" href="../sehlar/">Sehlar dasturiga o'tish</a>`}
   <p class="msg" id="rMsg"></p>
   <div class="panel wlist"><h3>Saqlangan ishchilar (${ws.length})</h3>${ws.map((w,i)=>`<div class="it"><span>${i+1}. ${esc(w)}</span>${isOwner?`<button data-delw="${esc(w)}">O'chirish</button>`:''}</div>`).join('')||'<p class="sub">Hali ishchi yo\'q.</p>'}</div>
   </div></div>`}
@@ -742,7 +742,7 @@ async function saveWorkers(ws){const m=$('#rMsg');try{await withT(db.doc('settin
 const sameW=w=>w.toLowerCase().replace(/[`'ʻʼ‘’]/g,'').replace(/\s+/g,' ').trim();
 async function fromRodban(){let codes=[];try{codes=[localStorage.getItem('rodban-shop'),...JSON.parse(localStorage.getItem('rodban-codes')||'[]')].filter(Boolean)}catch(e){}
   const m=$('#rMsg');if(codes[0]){m.className='msg';m.textContent='Olinmoqda…';$('#fromR').disabled=true;const x=await takeWorkers(codes[0]);const mm=$('#rMsg'),b=$('#fromR');if(b)b.disabled=false;if(mm){mm.className='msg '+(x.ok?'ok':'bad');mm.textContent=x.t}if(x.code!==0)return}
-  m.className='msg bad';m.textContent='Rodban ulanmagan. "Sehlar" dasturiga ega kodi bilan kiring.'}
+  m.className='msg bad';m.textContent='Rodban ulanmagan. "Sehlar" dasturiga ega logini bilan kiring.'}
 // Bir marta o'zi: ega qurilmasida rodban ham ochilgan bo'lsa (kodi shu brauzerda), ismlar so'ramasdan qo'shiladi.
 // Belgi (settings.fromRodban) bazada: keyin o'chirilgan ishchi qaytib kelmaydi. iPhone bosh ekranidagi ilovalarning xotirasi alohida, u yerda tugma kerak.
 async function autoRodban(){if(APP.id==='rodban'||!isOwner||settings.fromRodban)return;let c=null;try{c=localStorage.getItem('rodban-shop')}catch(e){}if(!c)return;
@@ -817,7 +817,7 @@ function toast(t,ms=2600){const e=document.createElement('div');e.className='toa
 
 /* ---------- kirish: kod va parol faqat "Sehlar" dasturida (../sehlar/kir.js) ---------- */
 function gate(){$('#tabs').hidden=true;$('#gearBtn').hidden=true;$('#live').hidden=true;
-  $('#main').innerHTML=`<div class="pad"><div class="gate"><div class="ghero">${BAG()}</div><h2>Xush kelibsiz!</h2><p class="sub">Endi hamma sehga bitta kod va parol bilan "Sehlar" dasturidan kiriladi.</p><a class="btn primary wide" href="../sehlar/" style="margin-top:16px">Sehlar dasturiga o'tish</a></div></div>`}
+  $('#main').innerHTML=`<div class="pad"><div class="gate"><div class="ghero">${BAG()}</div><h2>Xush kelibsiz!</h2><p class="sub">Endi hamma sehga bitta login va parol bilan "Sehlar" dasturidan kiriladi.</p><a class="btn primary wide" href="../sehlar/" style="margin-top:16px">Sehlar dasturiga o'tish</a></div></div>`}
 let loaded=false;
 function remember(code){try{const l=JSON.parse(localStorage.getItem(APP.id+'-codes')||'[]').filter(x=>x!==code);l.unshift(code);localStorage.setItem(APP.id+'-codes',JSON.stringify(l.slice(0,5)))}catch(e){}}
 const CK=()=>APP.id+'-cache-'+shop;

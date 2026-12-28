@@ -512,7 +512,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
 
 <section id="gate" class="pad" hidden><div class="wrap" style="max-width:560px;padding-top:32px">
   <h2>Xush kelibsiz</h2>
-  <p class="sub">Endi hamma sehga bitta kod va parol bilan "Sehlar" dasturidan kiriladi.</p>
+  <p class="sub">Endi hamma sehga bitta login va parol bilan "Sehlar" dasturidan kiriladi.</p>
   <div class="acts"><a class="btn primary" href="sehlar/">Sehlar dasturiga o'tish</a></div>
 </div></section>
 
@@ -686,7 +686,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
     <div class="acts"><button type="submit" class="primary" id="ssave">Saqlash</button></div>
     <p class="msg" id="smsg" role="status"></p>
   </form>
-  <div class="panel" id="own-no" style="margin-top:28px;max-width:720px" hidden><h3>Faqat ega uchun</h3><p class="sub">Sozlamalar va ombor sanog'ini ega o'zgartiradi. Ega "Sehlar" dasturiga o'z kodi va paroli bilan kiradi.</p><div class="acts"><a class="btn" href="sehlar/">Sehlar dasturiga o'tish</a></div></div>
+  <div class="panel" id="own-no" style="margin-top:28px;max-width:720px" hidden><h3>Faqat ega uchun</h3><p class="sub">Sozlamalar va ombor sanog'ini ega o'zgartiradi. Ega "Sehlar" dasturiga o'z logini va paroli bilan kiradi.</p><div class="acts"><a class="btn" href="sehlar/">Sehlar dasturiga o'tish</a></div></div>
 </div></section>
 
 <div id="tip" hidden></div>
@@ -1006,7 +1006,7 @@ $('#cform').addEventListener('submit',async e=>{
   const date=$('#c-date').value,v=$('#c-count').value;
   if(!date||date>today()){msg.textContent='To\'g\'ri sanani tanlang.';return}
   if(v===''){msg.textContent='Sanalgan qop sonini yozing.';return}
-  if(!demo&&!isOwner){msg.textContent='Ombor sanog\'ini faqat ega yoza oladi. "Sehlar" dasturiga ega kodi bilan kiring.';return}
+  if(!demo&&!isOwner){msg.textContent='Ombor sanog\'ini faqat ega yoza oladi. "Sehlar" dasturiga ega logini bilan kiring.';return}
   const rec={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,worker:'Ombor tekshiruvi',check:true,made:0,stock:num(v),sales:[],note:'',createdAt:Date.now(),updatedAt:Date.now()};
   $('#csave').disabled=true;msg.className='msg';msg.textContent='Saqlanmoqda…';
   try{await write(rec);msg.textContent=`Saqlandi: ${dl(date)}, ${fmt(rec.stock)} qop sanaldi.`;$('#c-count').value=''}catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi.'}
@@ -1255,7 +1255,7 @@ $('#sform').addEventListener('submit',async e=>{
   const s={price:num($('#s-price').value),pay:num($('#s-pay').value),day:num($('#s-day').value),plan:num($('#s-plan').value),profit:num($('#s-profit').value),rate:num($('#s-rate').value),workers:$('#s-workers').value.split('\n').map(x=>x.trim()).filter(Boolean)};
   if(demo){settings=s;msg.textContent='Namuna rejimida vaqtincha qo\'llandi.';render();return}
   if(!db)return;$('#ssave').disabled=true;msg.textContent='Saqlanmoqda…';
-  if(!isOwner){msg.className='msg bad';msg.textContent='Sozlamalarni faqat ega o\'zgartira oladi. "Sehlar" dasturiga ega kodi bilan kiring.';$('#ssave').disabled=false;return}
+  if(!isOwner){msg.className='msg bad';msg.textContent='Sozlamalarni faqat ega o\'zgartira oladi. "Sehlar" dasturiga ega logini bilan kiring.';$('#ssave').disabled=false;return}
   try{await Promise.race([db.doc('settings/main').set(s),new Promise(r=>setTimeout(r,2500))]);msg.textContent='Sozlamalar saqlandi.'}catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi. Sozlamalarni faqat egasi o\'zgartira oladi.'}
   $('#ssave').disabled=false;
 });
@@ -1354,7 +1354,7 @@ function renderGips(){const el=$('#gview');if(!el)return;const c=gipsCalc();
 $('#g-date').value=today();
 $('#gform').addEventListener('submit',async e=>{e.preventDefault();const m=$('#gmsg2');m.className='msg bad';const d=$('#g-date').value,t=parseFloat(String($('#g-t').value).replace(',','.'));
   if(!d||d>today()){m.textContent='To\'g\'ri sanani tanlang.';return}if(!(t>0)){m.textContent='Necha tonna kelganini yozing.';return}
-  if(!demo&&!isOwner){m.textContent='Gipsni faqat ega yoza oladi. "Sehlar" dasturiga ega kodi bilan kiring.';return}
+  if(!demo&&!isOwner){m.textContent='Gipsni faqat ega yoza oladi. "Sehlar" dasturiga ega logini bilan kiring.';return}
   await write({id:'g'+Date.now().toString(36),date:d,worker:'Gips keldi',check:true,gips:t,made:0,stock:null,sales:[],note:'',createdAt:Date.now(),updatedAt:Date.now()});
   m.className='msg';m.textContent=`Saqlandi: ${dl(d)}, ${t} t gips.`;$('#g-t').value='';render()});
 $('#gend').addEventListener('click',async e=>{const m=$('#gmsg2');m.className='msg bad';if(!demo&&!isOwner){m.textContent='Faqat ega belgilay oladi.';return}

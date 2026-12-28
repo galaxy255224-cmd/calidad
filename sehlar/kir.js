@@ -1,4 +1,4 @@
-// Bitta kod va parol bilan to'rtala sehga kirish.
+// Bitta login va parol bilan to'rtala sehga kirish.
 // Seh kodlari va PIN'lar bazada SHIFRLANGAN turadi (shops/VLT-.../settings/main). Yozuv manzili ham, shifr kaliti ham kod+paroldan
 // hisoblanadi (PBKDF2), shuning uchun parolni bilmagan odam yozuvni topa ham, o'qiy ham olmaydi. Parol hech qayerda saqlanmaydi.
 // Baza qoidalari (firestore.rules) o'zgarmagan: ega huquqi har sehda PIN bilan olinadi, buni shu fayl o'zi qiladi.
@@ -17,15 +17,15 @@ const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>ABC[b%ABC.len
 const b64=u=>btoa(String.fromCharCode(...u)),un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join('');
 
 /* ---------- shifr ---------- */
-async function kalit(kod,parol){
+export async function kalit(kod,parol){
   const e=new TextEncoder(),m=await crypto.subtle.importKey('raw',e.encode(parol.trim().normalize('NFKC')),'PBKDF2',false,['deriveBits']);
   const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-512',salt:e.encode('sehlar-v1|'+kod.trim().toLowerCase().normalize('NFKC').replace(/\s+/g,' ')),iterations:210000},m,512));
   return {id:'VLT-'+hex(b.slice(0,16)),pin:hex(b.slice(16,32)),key:b64(b.slice(32))};
 }
 const aes=k=>crypto.subtle.importKey('raw',un64(k),'AES-GCM',false,['encrypt','decrypt']);
-async function yop(v,data){const iv=crypto.getRandomValues(new Uint8Array(12));
+export async function yop(v,data){const iv=crypto.getRandomValues(new Uint8Array(12));
   return {v:1,at:Date.now(),iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(v.key),new TextEncoder().encode(JSON.stringify(data)))))}}
-const och=async(v,d)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(d.iv)},await aes(v.key),un64(d.ct))));
+export const och=async(v,d)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(d.iv)},await aes(v.key),un64(d.ct))));
 
 /* ---------- baza ---------- */
 let M=null;const C={};
@@ -46,7 +46,7 @@ const seh=id=>ul(APPN[id]);
 // Shu qurilmani ega qiladi. true = ega, false = PIN to'g'ri kelmadi
 async function ega(c,s,pin){if(await c.egami(s))return true;if(!pin)return false;try{await c.claim(s,pin);return true}catch(e){if(rad(e))return false;throw e}}
 async function egaYoki(c,s,pin){if(await ega(c,s,pin))return true;try{await c.setPin(s,pin);await c.claim(s,pin);return true}catch(e){if(rad(e))return false;throw e}} // PIN hali qo'yilmagan bo'lsa qo'yadi
-async function yoz(v,data){const c=await ul('[DEFAULT]');if(!await egaYoki(c,v.id,v.pin))throw new Xato('Bu kod va parolni olib bo\'lmadi. Boshqa parol tanlang.');await c.write(v.id,await yop(v,data))}
+async function yoz(v,data){const c=await ul('[DEFAULT]');if(!await egaYoki(c,v.id,v.pin))throw new Xato('Bu login va parolni olib bo\'lmadi. Boshqa parol tanlang.');await c.write(v.id,await yop(v,data))}
 async function bekor(v){const c=await ul('[DEFAULT]');if(await ega(c,v.id,v.pin))await c.write(v.id,{gone:true,at:Date.now()})}
 async function oqi(v){const d=await (await ul('[DEFAULT]')).read(v.id);return !d||d.gone?null:och(v,d)}
 
@@ -61,8 +61,8 @@ function tozala(){IDS.forEach(id=>{ls.del(id+'-shop');ls.del(id+'-codes')});ls.d
   // ko'chirma nusxalar ham ketadi; hali yuborilmagan yozuvlar (calidad-pending-*) qoladi
   try{Object.keys(localStorage).filter(k=>/^(calidad|rodban|kley|saten)-cache-/.test(k)).forEach(ls.del)}catch(e){}}
 
-export async function kirish(kod,parol){if(!kod.trim()||!parol.trim())throw new Xato('Kod va parolni yozing.');
-  const v=await kalit(kod,parol),x=await oqi(v);if(!x)throw new Xato('Kod yoki parol noto\'g\'ri.');return ulash(v,x,kod.trim())}
+export async function kirish(kod,parol){if(!kod.trim()||!parol.trim())throw new Xato('Login va parolni yozing.');
+  const v=await kalit(kod,parol),x=await oqi(v);if(!x)throw new Xato('Login yoki parol noto\'g\'ri.');return ulash(v,x,kod.trim())}
 export async function chiqish(){
   const s=sess(),k=IDS.map(id=>[id,kodi(id)]);tozala(); // avval qurilma tozalanadi, keyin bazadagi ega huquqi olinadi
   if(s&&s.r==='ega')await Promise.all(k.map(async([id,c])=>{if(c)try{await (await T(seh(id),6000)).drop(c)}catch(e){}}))}
@@ -70,9 +70,9 @@ export const ichi=()=>oqi(sess());
 
 // Birinchi sozlash yoki o'zgartirish. q: {id:{c,p,yangi}}. Har kodni va PIN'ni tekshiradi, keyingina saqlaydi
 export async function ornat(kod,parol,q,bosqich=()=>{}){
-  if(kod.trim().length<3)throw new Xato('Kod kamida 3 ta belgi bo\'lsin.');if(parol.trim().length<6)throw new Xato('Parol kamida 6 ta belgi bo\'lsin.');
+  if(kod.trim().length<3)throw new Xato('Login kamida 3 ta belgi bo\'lsin.');if(parol.trim().length<6)throw new Xato('Parol kamida 6 ta belgi bo\'lsin.');
   const eski=sess(),v=await kalit(kod,parol),bor=await oqi(v);
-  if(bor&&(!eski||eski.id!==v.id)){if(eski)throw new Xato('Bu kod va parol band. Boshqa parol tanlang.');return ulash(v,bor,kod.trim())} // oldin o'rnatilgan: shunchaki kiradi
+  if(bor&&(!eski||eski.id!==v.id)){if(eski)throw new Xato('Bu login va parol band. Boshqa parol tanlang.');return ulash(v,bor,kod.trim())} // oldin o'rnatilgan: shunchaki kiradi
   let w=null;if(eski&&eski.r==='ega'){const x=await oqi(eski);w=x&&x.w||null}
   const s={};
   for(const id of IDS){const y=q[id]||{},n=SEH[id];if(!y.yangi&&!String(y.c||'').trim())continue;bosqich(n.n+' tekshirilmoqda…');
@@ -95,8 +95,8 @@ const ishchi=s=>({r:'ishchi',s:Object.fromEntries(Object.entries(s).map(([i,y])=
 
 // Ishchilar uchun alohida kod va parol: hisobot yozadi, narx va sozlamani o'zgartira olmaydi. kod=null bo'lsa o'chiradi
 export async function ishchiKirish(kod,parol){const me=sess(),x=await oqi(me);if(!x)throw new Xato('Qayta kiring.');const old=x.w;let w=null;
-  if(kod!=null){if(kod.trim().length<3)throw new Xato('Kod kamida 3 ta belgi bo\'lsin.');if(parol.trim().length<6)throw new Xato('Parol kamida 6 ta belgi bo\'lsin.');
-    w={...await kalit(kod,parol),kod:kod.trim()};if(w.id===me.id||(!old||old.id!==w.id)&&await oqi(w))throw new Xato('Bu kod va parol band. Boshqasini tanlang.');await yoz(w,ishchi(x.s))}
+  if(kod!=null){if(kod.trim().length<3)throw new Xato('Login kamida 3 ta belgi bo\'lsin.');if(parol.trim().length<6)throw new Xato('Parol kamida 6 ta belgi bo\'lsin.');
+    w={...await kalit(kod,parol),kod:kod.trim()};if(w.id===me.id||(!old||old.id!==w.id)&&await oqi(w))throw new Xato('Bu login va parol band. Boshqasini tanlang.');await yoz(w,ishchi(x.s))}
   await yoz(me,{...x,w});if(old&&(!w||old.id!==w.id))await bekor(old);return w}
 
 // Ochilganda orqada: parol almashgan bo'lsa chiqaradi, seh kodlari o'zgargan bo'lsa yangilaydi. true = chiqarildi
