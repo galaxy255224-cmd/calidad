@@ -79,21 +79,21 @@ const H=document.documentElement,ok=!q&&H.animate&&!matchMedia('(prefers-reduced
 </main>
 <section class="kir" id="k-kir" hidden>
 <div class="qoplar" aria-hidden="true"><img src="img/alebastr.webp" alt=""><img src="img/rodban.webp" alt=""><img src="img/kley.webp" alt=""><img src="img/saten.webp" alt=""></div>
-<div class="brand">CALIDAD</div><h1>Kirish</h1><p>Bitta kod va parol bilan hamma seh ochiladi.</p>
-<form id="f-kir" novalidate><label for="kod">Kod</label><input id="kod" name="username" autocomplete="username" autocapitalize="none" spellcheck="false">
+<div class="brand">CALIDAD</div><h1>Kirish</h1><p>Bitta login va parol bilan hamma seh ochiladi.</p>
+<form id="f-kir" novalidate><label for="kod">Login</label><input id="kod" name="username" autocomplete="username" autocapitalize="none" spellcheck="false">
 <label for="parol">Parol</label><input id="parol" name="password" type="password" autocomplete="current-password">
 <button class="y">Kirish</button><p class="msg" role="status"></p></form>
-<button id="b-birinchi">Birinchi marta: kod va parol o'rnatish</button></section>
-<section class="kir" id="k-orn" hidden><h1>Kod va parol o'rnatish</h1><p>Buni ega bir marta qiladi. Keyin hamma seh shu kod va parol bilan ochiladi.</p>
-<form id="f-orn" novalidate><h2>1. Yangi kod va parol</h2><label for="o-kod">Kod (kamida 3 ta belgi)</label><input id="o-kod" autocomplete="username" autocapitalize="none" spellcheck="false">
+<button id="b-birinchi">Login hali yo'qmi? O'rnatish</button></section>
+<section class="kir" id="k-orn" hidden><h1>Login va parol o'rnatish</h1><p>Buni ega bir marta qiladi. Keyin hamma seh shu login va parol bilan ochiladi.</p>
+<form id="f-orn" novalidate><h2>1. Yangi login va parol</h2><label for="o-kod">Login (kamida 3 ta belgi)</label><input id="o-kod" autocomplete="username" autocapitalize="none" spellcheck="false">
 <label for="o-parol">Parol (kamida 6 ta belgi)</label><input id="o-parol" autocomplete="new-password" autocapitalize="none" spellcheck="false"><p>Parolni yozib qo'ying. Uni keyin hech qayerdan ko'rib bo'lmaydi.</p>
 <h2>2. Sehlaringiz</h2><p>Eski seh kodi va ega PIN'ini oxirgi marta yozasiz. Seh shu qurilmada ega sifatida ochilgan bo'lsa, PIN shart emas.</p><div id="qatorlar"></div>
 <button class="y">Saqlash</button><p class="msg" role="status"></p></form><button data-orqa>Orqaga</button></section>
 <section class="kir" id="k-soz" hidden><h1>Sozlama</h1><p id="kimsiz"></p>
 <div id="ega-soz"><h2>Ishchilar uchun kirish</h2><p id="w-bor"></p>
-<form id="f-ish" novalidate><label for="w-kod">Ishchilar kodi</label><input id="w-kod" autocomplete="off" autocapitalize="none" spellcheck="false"><label for="w-parol">Ishchilar paroli (kamida 6 ta belgi)</label><input id="w-parol" autocomplete="off" autocapitalize="none" spellcheck="false">
+<form id="f-ish" novalidate><label for="w-kod">Ishchilar logini</label><input id="w-kod" autocomplete="off" autocapitalize="none" spellcheck="false"><label for="w-parol">Ishchilar paroli (kamida 6 ta belgi)</label><input id="w-parol" autocomplete="off" autocapitalize="none" spellcheck="false">
 <button class="y">Saqlash</button><button type="button" id="w-och" hidden>Ishchilar kirishini o'chirish</button><p class="msg" role="status"></p></form>
-<h2>Ega</h2><button id="b-alm">Kod, parol yoki sehlarni o'zgartirish</button></div>
+<h2>Ega</h2><button id="b-alm">Login, parol yoki sehlarni o'zgartirish</button></div>
 <button id="b-chiq">Bu qurilmadan chiqish</button><button data-orqa>Orqaga</button></section>
 <footer id="ornat" hidden>Telefonga o'rnatish: <b>Ulashish</b> tugmasi, keyin <b>Bosh ekranga qo'shish</b>.</footer>
 <script>
@@ -172,11 +172,11 @@ window.__sozla=sozla;$('#b-birinchi').onclick=sozla;$('#b-alm').onclick=sozla;
 $('#f-orn').onsubmit=e=>{e.preventDefault();document.querySelectorAll('.qator.bad').forEach(q=>q.classList.remove('bad'));
   const q=Object.fromEntries(IDS.map(id=>{const y=$('#y-'+id);return [id,{c:$('#c-'+id).value,p:$('#p-'+id).value,yangi:!!(y&&y.checked)}]}));
   ish(e.target,'Tekshirilmoqda…',async b=>{const y=await ornat($('#o-kod').value,$('#o-parol').value,q,b);$('#qatorlar').innerHTML='';$('#o-parol').value='';asosiy();ogoh(y)})};
-$('#soz1').onclick=async()=>{const s=sess();if(!s)return oyna('k-kir');const eg=s.r==='ega';$('#kimsiz').textContent=`Kod: ${s.kod} (${eg?'ega':'ishchi'})`;$('#ega-soz').hidden=!eg;$('#f-ish .msg').textContent='';oyna('k-soz');if(eg){$('#w-bor').textContent='Yuklanmoqda…';try{wKor((await ichi()||{}).w)}catch(e){$('#w-bor').textContent=xatoMatni(e)}}};
-const wKor=w=>{$('#w-bor').textContent=w?`Ochiq. Ishchilar kodi: ${w.kod}. Ular hisobot yozadi, narx va sozlamani o'zgartira olmaydi.`:'Hozir yo\'q. Qo\'ysangiz, ishchilar hisobot yozadi, lekin narx va sozlamani o\'zgartira olmaydi.';$('#w-och').hidden=!w;$('#w-kod').value=w?w.kod:'';$('#w-parol').value=''};
+$('#soz1').onclick=async()=>{const s=sess();if(!s)return oyna('k-kir');const eg=s.r==='ega';$('#kimsiz').textContent=`Login: ${s.kod} (${eg?'ega':'ishchi'})`;$('#ega-soz').hidden=!eg;$('#f-ish .msg').textContent='';oyna('k-soz');if(eg){$('#w-bor').textContent='Yuklanmoqda…';try{wKor((await ichi()||{}).w)}catch(e){$('#w-bor').textContent=xatoMatni(e)}}};
+const wKor=w=>{$('#w-bor').textContent=w?`Ochiq. Ishchilar logini: ${w.kod}. Ular hisobot yozadi, narx va sozlamani o'zgartira olmaydi.`:'Hozir yo\'q. Qo\'ysangiz, ishchilar hisobot yozadi, lekin narx va sozlamani o\'zgartira olmaydi.';$('#w-och').hidden=!w;$('#w-kod').value=w?w.kod:'';$('#w-parol').value=''};
 const okM=t=>{const m=$('#f-ish .msg');m.className='msg ok';m.textContent=t};
 $('#f-ish').onsubmit=e=>{e.preventDefault();ish(e.target,'Saqlanmoqda…',async()=>{const p=$('#w-parol').value;wKor(await ishchiKirish($('#w-kod').value,p));okM('Saqlandi. Parol: '+p.trim())})};
-$('#w-och').onclick=()=>{if(confirm('Ishchilar shu kod bilan kira olmay qoladi. O\'chirilsinmi?'))ish($('#f-ish'),'O\'chirilmoqda…',async()=>{await ishchiKirish(null);wKor(null);okM('O\'chirildi.')})};
+$('#w-och').onclick=()=>{if(confirm('Ishchilar shu login bilan kira olmay qoladi. O\'chirilsinmi?'))ish($('#f-ish'),'O\'chirilmoqda…',async()=>{await ishchiKirish(null);wKor(null);okM('O\'chirildi.')})};
 $('#b-chiq').onclick=async e=>{if(!confirm('Bu qurilmadan chiqilsinmi? Yozuvlar bazada qoladi.'))return;e.target.disabled=true;await chiqish();e.target.disabled=false;oyna('k-kir')};
 if(sess()){kartalar();setTimeout(()=>{if(!ket&&navigator.onLine)tekshir().then(c=>{if(c)oyna('k-kir');else kartalar()}).catch(()=>{})},3500)}else oyna('k-kir');
 </script>
