@@ -24,7 +24,7 @@ const now=new Date(Date.now()+5*3600e3),today=now.toISOString().slice(0,10),mk=t
 const from=new Date(now.getTime()-62*864e5).toISOString().slice(0,10);
 const st=await (await fetch(`${base}/settings/main`,{headers:H})).json(),S=st.fields?obj(st.fields):{};
 const q=await (await fetch(`${base}:runQuery`,{method:'POST',headers:H,body:JSON.stringify({structuredQuery:{from:[{collectionId:'reports'}],where:{fieldFilter:{field:{fieldPath:'date'},op:'GREATER_THAN_OR_EQUAL',value:{stringValue:from}}}}})})).json();
-const all=q.filter(x=>x.document).map(x=>obj(x.document.fields)).filter(r=>!r.deleted&&r.gips==null&&!r.gipsEnd);
+const all=q.filter(x=>x.document).map(x=>obj(x.document.fields)).filter(r=>!r.deleted&&r.gips==null&&!r.gipsEnd).map(r=>r.gMade!==undefined||r.gStock!==undefined||(r.createdAt||0)>=Date.parse('2026-12-31T00:00:00+05:00')?r:{...r,made:0,stock:null,gMade:num(r.made),gStock:r.stock,sales:(r.sales||[]).map(x=>({...x,p:'g'}))});
 const T=all.filter(r=>r.date===today),W=T.filter(r=>!r.check);
 const made=T.reduce((s,r)=>s+num(r.made),0),gMade=T.reduce((s,r)=>s+num(r.gMade),0),sales=T.flatMap(r=>r.sales||[]),aS=sales.filter(x=>x.p!=='g'),gS=sales.filter(x=>x.p==='g'),sold=aS.reduce((s,x)=>s+num(x.qty),0),gSold=gS.reduce((s,x)=>s+num(x.qty),0),sum=sales.reduce((s,x)=>s+num(x.qty)*num(x.price),0);
 const gStT=all.filter(r=>r.date===today&&r.gStock!=null&&r.gStock!=='').pop();

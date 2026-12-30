@@ -751,6 +751,10 @@ const dates=(a,b)=>{const out=[];const [y,m,d]=a.split('-').map(Number);const c=
 const isG=r=>r.gips!=null||r.gipsEnd;
 let PROD='a';try{PROD=localStorage.getItem('calidad-prod')==='g'?'g':'a'}catch(e){}
 const isGS=x=>x&&x.p==='g';
+// 30-dekabrgacha kiritilgan eski hisobotlar — hammasi gips (egasi aytgan). Bazadagi yozuv o'zgarmaydi.
+const LEGACY_G=Date.parse('2026-12-31T00:00:00+05:00');
+const legacy=r=>{if(!r||r.gMade!==undefined||r.gStock!==undefined||r.gips!=null||r.gipsEnd||(r.createdAt||0)>=LEGACY_G)return r;
+  return {...r,made:0,stock:null,gMade:num(r.made),gStock:r.stock===''||r.stock==null?null:r.stock,sales:(r.sales||[]).map(x=>({...x,p:'g'}))}};
 const viewP=r=>PROD==='g'?{...r,made:num(r.gMade),stock:r.gStock==null||r.gStock===''?null:r.gStock,sales:(r.sales||[]).filter(isGS)}:{...r,sales:(r.sales||[]).filter(x=>!isGS(x))};
 const liveRaw=()=>(demo||all).filter(r=>r.date&&!r.deleted&&!isG(r));
 const live=()=>liveRaw().map(viewP);
@@ -1505,7 +1509,7 @@ let fresh=false;
 function start(){
   document.body.classList.remove('gated');$('#gate').hidden=true;
   const c=loadCache();
-  if(c||getPend().length){all=c?c.all:[];mergePend();settings={price:0,pay:0,workers:[],...(c&&c.settings)};fillSettings();loaded=true;status.hidden=true;resetForm();route();render()}
+  if(c||getPend().length){all=c?c.all.map(legacy):[];mergePend();settings={price:0,pay:0,workers:[],...(c&&c.settings)};fillSettings();loaded=true;status.hidden=true;resetForm();route();render()}
   else{status.hidden=false;status.className='msg pad';status.textContent='Ma\'lumotlar yuklanmoqda…'}
   // Javob kelmasa — bir marta o'zi qayta ulanadi (foydalanuvchi hech narsa qilmaydi).
   let touched=false;['input','pointerdown'].forEach(t=>addEventListener(t,()=>{touched=true},{once:true,capture:true}));
@@ -1527,7 +1531,7 @@ function start(){
       render();
     },()=>{});
     db.collection('reports').onSnapshot(s=>{
-      all=s.docs.map(d=>{const x=d.data();return {...x,id:d.id||x.id}});mergePend();
+      all=s.docs.map(d=>{const x=d.data();return legacy({...x,id:d.id||x.id})});mergePend();
       if(!s.fromCache||s.docs.length){clearTimeout(timer)}
       if(!s.fromCache){fresh=true;try{sessionStorage.removeItem('calidad-retry')}catch(e){}status.hidden=true}
       const first=!loaded;loaded=true;if(first){status.hidden=true;if(!sales.length)resetForm();route()}
