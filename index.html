@@ -487,6 +487,17 @@ button,.btn,.tabs a,.bcard,.olink{position:relative;overflow:hidden;isolation:is
 .profit{border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
 .goalrow{display:flex;flex-direction:column;gap:8px}.gq{display:flex;gap:6px;flex-wrap:wrap}.gq button{min-height:36px;padding:0 12px;font-size:14px}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.pgrid div{background:var(--con2);border-radius:14px;padding:10px}.pgrid span{display:block;font-size:12px;color:var(--mute);font-weight:600}.pgrid b{font-size:17px}
+
+.prodbtn{min-height:40px;padding:0 12px 0 8px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;box-shadow:none;font-weight:800;font-size:14px;gap:6px}
+.prodbtn i{width:22px;height:22px;border-radius:7px;background:#ffd400;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+html[data-prod=g] .prodbtn i{background:#f3f1ec}
+html[data-prod=g] .hero .wrap{background:radial-gradient(120% 90% at 100% 0%,#6b7280 0%,transparent 60%),linear-gradient(160deg,#4b5563,#1f2937)}
+html[data-prod=g] .hero .big{color:#fff}
+.stk{margin:10px 0 6px;display:flex;flex-wrap:wrap}.stk button{flex:1}
+.sp2{grid-column:1/-1;grid-row:1;display:flex;gap:6px}.sale .w{grid-row:2}.sale .x{grid-row:2!important}.sp2 button{flex:1;min-height:38px;border-radius:12px;box-shadow:none;font-size:14px;background:var(--surf)}
+.sp2 button[aria-pressed=true]{background:var(--pbg);color:var(--pfg)}.sale.gs .sp2 button[aria-pressed=true]{background:#f3f1ec;color:#1a0d0f}
+.sale.gs{box-shadow:inset 4px 0 0 #cfcac0}
+@media(max-width:420px){.brand .hs{display:none}.olink{padding:0 12px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -503,6 +514,7 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
   <a class="sehb" href="sehlar/" aria-label="Barcha sehlar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Sehlar</a>
   <svg width="30" height="28" aria-hidden="true"><use href="#bag"/></svg>
   <span class="brand"><b>CALIDAD</b><span class="hs">Hisobotlar</span></span>
+  <button type="button" class="prodbtn" id="prodbtn" aria-label="Mahsulotni almashtirish"><i></i><span></span></button>
   <a class="olink" href="#ombor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5v11H3z"/><path d="M7 20v-7h10v7M7 16h10"/></svg>Ombor</a>
   <a class="gear" href="#sozlama" aria-label="Sozlamalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></a>
 </div></div>
@@ -570,7 +582,10 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
       <label for="f-date">Sana</label><input id="f-date" type="date">
     </div>
     <div class="step"><h3><span>3</span>Nechta qop chiqardingiz?</h3>
-      <div class="stepper"><button type="button" data-st="f-made:-10">−10</button><button type="button" data-st="f-made:-1">−1</button><input id="f-made" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Chiqarilgan qop"><button type="button" data-st="f-made:1">+1</button><button type="button" data-st="f-made:10">+10</button></div>
+      <div class="seg stk" data-tg="mk"><button type="button" data-v="a" aria-pressed="true">🟨 Albaster</button><button type="button" data-v="g" aria-pressed="false">⬜ Gips</button></div>
+      <div data-pane="mk:a"><div class="stepper"><button type="button" data-st="f-made:-10">−10</button><button type="button" data-st="f-made:-1">−1</button><input id="f-made" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Chiqarilgan qop"><button type="button" data-st="f-made:1">+1</button><button type="button" data-st="f-made:10">+10</button></div></div>
+      <div data-pane="mk:g" hidden><div class="stepper"><button type="button" data-st="f-gmade:-10">−10</button><button type="button" data-st="f-gmade:-1">−1</button><input id="f-gmade" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Chiqarilgan gips qop"><button type="button" data-st="f-gmade:1">+1</button><button type="button" data-st="f-gmade:10">+10</button></div></div>
+      <p class="hint" id="f-mksum"></p>
     </div>
     <div class="step"><h3><span>4</span>Kimga sotdingiz?</h3>
       <p class="hint" style="margin-top:0">Har bir xaridorni alohida yozing. Sotuv bo'lmasa, bo'sh qoldiring.</p>
@@ -580,8 +595,10 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
       <p class="hint" id="ftotal"></p>
     </div>
     <div class="step"><h3><span>5</span>Omborda nechta qop qoldi?</h3>
-      <div class="stepper"><button type="button" data-st="f-stock:-10">−10</button><button type="button" data-st="f-stock:-1">−1</button><input id="f-stock" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Qoldiq qop"><button type="button" data-st="f-stock:1">+1</button><button type="button" data-st="f-stock:10">+10</button></div>
-      <div class="exp" id="f-exp"></div>
+      <div class="seg stk" data-tg="st"><button type="button" data-v="a" aria-pressed="true">🟨 Albaster</button><button type="button" data-v="g" aria-pressed="false">⬜ Gips</button></div>
+      <div data-pane="st:a"><div class="stepper"><button type="button" data-st="f-stock:-10">−10</button><button type="button" data-st="f-stock:-1">−1</button><input id="f-stock" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Qoldiq qop"><button type="button" data-st="f-stock:1">+1</button><button type="button" data-st="f-stock:10">+10</button></div>
+      <div class="exp" id="f-exp"></div></div>
+      <div data-pane="st:g" hidden><div class="stepper"><button type="button" data-st="f-gstock:-10">−10</button><button type="button" data-st="f-gstock:-1">−1</button><input id="f-gstock" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Gips qoldiq qop"><button type="button" data-st="f-gstock:1">+1</button><button type="button" data-st="f-gstock:10">+10</button></div><p class="hint" id="f-gexp"></p></div>
       <label for="f-note">Izoh (ixtiyoriy)</label><textarea id="f-note" placeholder="Masalan: 3 qop yirtildi"></textarea>
     </div>
     <div class="acts"><button type="submit" class="primary" id="fsave">Hisobotni saqlash</button><button type="button" id="fcancel" hidden>Tahrirni bekor qilish</button></div>
@@ -675,7 +692,8 @@ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('out')
 <section class="view pad" id="v-sozlama" hidden><div class="wrap">
   <h2 style="margin-top:24px">Sozlamalar</h2>
   <form id="sform" class="steps" novalidate>
-    <label for="s-price">Bir qop narxi (so'm)</label><input id="s-price" type="number" inputmode="numeric" min="0">
+    <label for="s-price">Albaster: bir qop narxi (so'm)</label><input id="s-price" type="number" inputmode="numeric" min="0">
+    <label for="s-gprice">Gips: bir qop narxi (so'm)</label><input id="s-gprice" type="number" inputmode="numeric" min="0">
     <label for="s-pay">Ishchiga bir qop uchun haq (so'm)</label><input id="s-pay" type="number" inputmode="numeric" min="0">
     <label for="s-day">Ishchiga bir kunlik haq (so'm, ixtiyoriy)</label><input id="s-day" type="number" inputmode="numeric" min="0" placeholder="0">
     <label for="s-profit">Bir qopdan foyda (so'm)</label><input id="s-profit" type="number" inputmode="numeric" min="0" placeholder="500">
@@ -731,7 +749,13 @@ const dates=(a,b)=>{const out=[];const [y,m,d]=a.split('-').map(Number);const c=
 
 /* ---------- ma'lumot ---------- */
 const isG=r=>r.gips!=null||r.gipsEnd;
-const live=()=>(demo||all).filter(r=>r.date&&!r.deleted&&!isG(r));
+let PROD='a';try{PROD=localStorage.getItem('calidad-prod')==='g'?'g':'a'}catch(e){}
+const isGS=x=>x&&x.p==='g';
+const viewP=r=>PROD==='g'?{...r,made:num(r.gMade),stock:r.gStock==null||r.gStock===''?null:r.gStock,sales:(r.sales||[]).filter(isGS)}:{...r,sales:(r.sales||[]).filter(x=>!isGS(x))};
+const liveRaw=()=>(demo||all).filter(r=>r.date&&!r.deleted&&!isG(r));
+const live=()=>liveRaw().map(viewP);
+const liveC=()=>liveRaw().map(r=>({...r,made:num(r.made)+num(r.gMade)}));
+const PN=()=>PROD==='g'?'Gips':'Albaster';
 const gipsL=()=>(demo||all).filter(r=>r.date&&!r.deleted&&isG(r)).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));
 const sq=r=>(r.sales||[]).reduce((s,x)=>s+num(x.qty),0);
 const ss=r=>(r.sales||[]).reduce((s,x)=>s+num(x.qty)*num(x.price),0);
@@ -903,7 +927,7 @@ function renderWorkers(){
   const map=new Map();
   const get=n=>{const k=norm(n);if(!map.has(k))map.set(k,{name:n,made:0,days:new Set(),by:{}});return map.get(k)};
   for(const n of settings.workers||[])if(n)get(n);
-  for(const r of live().filter(r=>inP(r,per)&&!r.check)){const w=get((r.worker||'').trim()||'Nomsiz');w.made+=num(r.made);w.days.add(r.date);w.by[r.date]=(w.by[r.date]||0)+num(r.made)}
+  for(const r of liveC().filter(r=>inP(r,per)&&!r.check)){const w=get((r.worker||'').trim()||'Nomsiz');w.made+=num(r.made);w.days.add(r.date);w.by[r.date]=(w.by[r.date]||0)+num(r.made)}
   const ws=[...map.values()].sort((x,y)=>y.days.size-x.days.size||y.made-x.made);
   const totDays=ws.reduce((s,w)=>s+w.days.size,0),totPay=ws.reduce((s,w)=>s+wage(w),0);
   $('#wfigs').innerHTML=[[fmt(ws.length),'ishchi'],[fmt(totDays),'jami ish kuni'],[short(totPay),'so\'m jami ish haqi']].map(([v,l])=>`<div class="fig"><b>${esc(v)}</b><span class="l">${esc(l)}</span></div>`).join('');
@@ -1007,9 +1031,9 @@ $('#cform').addEventListener('submit',async e=>{
   if(!date||date>today()){msg.textContent='To\'g\'ri sanani tanlang.';return}
   if(v===''){msg.textContent='Sanalgan qop sonini yozing.';return}
   if(!demo&&!isOwner){msg.textContent='Ombor sanog\'ini faqat ega yoza oladi. "Sehlar" dasturiga ega logini bilan kiring.';return}
-  const rec={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,worker:'Ombor tekshiruvi',check:true,made:0,stock:num(v),sales:[],note:'',createdAt:Date.now(),updatedAt:Date.now()};
+  const rec={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,worker:'Ombor tekshiruvi',check:true,made:0,...(PROD==='g'?{stock:null,gStock:num(v)}:{stock:num(v)}),sales:[],note:'',createdAt:Date.now(),updatedAt:Date.now()};
   $('#csave').disabled=true;msg.className='msg';msg.textContent='Saqlanmoqda…';
-  try{await write(rec);msg.textContent=`Saqlandi: ${dl(date)}, ${fmt(rec.stock)} qop sanaldi.`;$('#c-count').value=''}catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi.'}
+  try{await write(rec);msg.textContent=`Saqlandi: ${dl(date)}, ${PN().toLowerCase()} ${fmt(num(v))} qop sanaldi.`;$('#c-count').value=''}catch(err){msg.className='msg bad';msg.textContent='Saqlab bo\'lmadi.'}
   $('#csave').disabled=false;
 });
 $('#c-date').value=today();
@@ -1105,10 +1129,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buyer]');i
 
 /* ---------- HISOBOTLAR ---------- */
 function card(r,trash){
-  if(r.check)return `<div class="card"><div class="h"><span>Ombor tekshiruvi (ega sanadi)</span><span>${esc(fmt(r.stock))} qop</span></div>${canEdit(r)?`<div class="acts" style="margin-top:10px">${trash?`<button class="sm" data-restore="${esc(r.id)}">Qayta tiklash</button>`:`<button class="sm" data-del="${esc(r.id)}">O'chirish</button>`}</div>`:''}</div>`;
+  if(r.check)return `<div class="card"><div class="h"><span>Ombor tekshiruvi (ega sanadi)</span><span>${r.gStock!=null?'⬜ gips '+esc(fmt(r.gStock)):'🟨 '+esc(fmt(r.stock))} qop</span></div>${canEdit(r)?`<div class="acts" style="margin-top:10px">${trash?`<button class="sm" data-restore="${esc(r.id)}">Qayta tiklash</button>`:`<button class="sm" data-del="${esc(r.id)}">O'chirish</button>`}</div>`:''}</div>`;
   return `<div class="card"><div class="h"><span>${esc(r.worker||'Nomsiz')}</span><span>${esc(fmt(ss(r)))} so'm</span></div>
-  <p>Chiqardi: <b>${esc(fmt(r.made))}</b> qop · Sotdi: <b>${esc(fmt(sq(r)))}</b> qop · Qoldiq: <b>${r.stock===''||r.stock==null?'—':esc(fmt(r.stock))}</b></p>
-  ${(r.sales||[]).length?`<p>${(r.sales||[]).map(x=>`${esc(x.buyer||'Ismsiz')}: ${esc(fmt(x.qty))} qop × ${esc(fmt(x.price))}`).join('<br>')}</p>`:''}
+  <p>🟨 Chiqardi: <b>${esc(fmt(r.made))}</b> · Sotdi: <b>${esc(fmt((r.sales||[]).filter(x=>!isGS(x)).reduce((t,x)=>t+num(x.qty),0)))}</b> · Qoldiq: <b>${r.stock===''||r.stock==null?'—':esc(fmt(r.stock))}</b></p>${num(r.gMade)||r.gStock!=null||(r.sales||[]).some(isGS)?`<p>⬜ Gips: chiqardi <b>${esc(fmt(num(r.gMade)))}</b> · sotdi <b>${esc(fmt((r.sales||[]).filter(isGS).reduce((t,x)=>t+num(x.qty),0)))}</b> · qoldiq <b>${r.gStock==null||r.gStock===''?'—':esc(fmt(r.gStock))}</b></p>`:''}
+  ${(r.sales||[]).length?`<p>${(r.sales||[]).map(x=>`${isGS(x)?'⬜':'🟨'} ${esc(x.buyer||'Ismsiz')}: ${esc(fmt(x.qty))} qop × ${esc(fmt(x.price))}`).join('<br>')}</p>`:''}
   ${r.note?`<p class="hint">${esc(r.note)}</p>`:''}
   ${canEdit(r)?`<div class="acts" style="margin-top:10px">${trash?`<button class="sm" data-restore="${esc(r.id)}">Qayta tiklash</button>`:`<button class="sm" data-edit="${esc(r.id)}">Tahrirlash</button><button class="sm" data-del="${esc(r.id)}">O'chirish</button>`}</div>`:'<p class="hint">Qulflangan: 2 kundan o\'tgan. Faqat ega o\'zgartira oladi.</p>'}</div>`;
 }
@@ -1116,7 +1140,7 @@ function renderList(){
   const pre=lm.y+'-'+pad(lm.m),q=norm($('#lq').value);
   $('#ll').textContent=cap(months[lm.m-1])+' '+lm.y;
   const match=r=>!q||norm(r.worker).includes(q)||(r.sales||[]).some(x=>norm(x.buyer).includes(q));
-  const rs=live().filter(r=>r.date.startsWith(pre)&&match(r)).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
+  const rs=liveRaw().filter(r=>r.date.startsWith(pre)&&match(r)).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
   let h='',cd='';for(const r of rs){if(r.date!==cd){cd=r.date;h+=`<div class="dayh">${esc(dl(r.date))}</div>`}h+=card(r)}
   $('#list').innerHTML=h||`<p class="none">${q?'Topilmadi':'Bu oyda hisobot yo\'q'}</p>`;
   const tr=(demo||all).filter(r=>r.deleted&&!isG(r)).sort((a,b)=>(b.deletedAt||0)-(a.deletedAt||0));
@@ -1178,7 +1202,7 @@ function renderChips(){
   $('#blist').innerHTML=[...buyers().values()].map(b=>`<option value="${esc(b.name)}">`).join('');
 }
 function renderSales(){
-  $('#f-sales').innerHTML=sales.map((x,i)=>`<div class="sale"><div class="w"><label for="sb${i}">Xaridor ismi</label><input id="sb${i}" data-i="${i}" data-k="buyer" list="blist" autocomplete="off" value="${esc(x.buyer)}" placeholder="Masalan: Anvar aka"></div><button type="button" class="x" data-rm="${i}" aria-label="Xaridorni olib tashlash">×</button><div><label for="sq${i}">Necha qop</label><input id="sq${i}" data-i="${i}" data-k="qty" type="number" inputmode="numeric" min="0" value="${esc(x.qty)}" placeholder="0"></div><div><label for="sp${i}">Bir qop narxi</label><input id="sp${i}" data-i="${i}" data-k="price" type="number" inputmode="numeric" min="0" value="${esc(x.price)}" placeholder="so'm"></div></div>`).join('');
+  $('#f-sales').innerHTML=sales.map((x,i)=>`<div class="sale${isGS(x)?' gs':''}"><div class="sp2"><button type="button" data-sp="${i}:a" aria-pressed="${!isGS(x)}">🟨 Albaster</button><button type="button" data-sp="${i}:g" aria-pressed="${isGS(x)}">⬜ Gips</button></div><div class="w"><label for="sb${i}">Xaridor ismi</label><input id="sb${i}" data-i="${i}" data-k="buyer" list="blist" autocomplete="off" value="${esc(x.buyer)}" placeholder="Masalan: Anvar aka"></div><button type="button" class="x" data-rm="${i}" aria-label="Xaridorni olib tashlash">×</button><div><label for="sq${i}">Necha qop</label><input id="sq${i}" data-i="${i}" data-k="qty" type="number" inputmode="numeric" min="0" value="${esc(x.qty)}" placeholder="0"></div><div><label for="sp${i}">Bir qop narxi</label><input id="sp${i}" data-i="${i}" data-k="price" type="number" inputmode="numeric" min="0" value="${esc(x.price)}" placeholder="so'm"></div></div>`).join('');
   calc();
 }
 function calc(){
@@ -1186,10 +1210,10 @@ function calc(){
   $('#ftotal').textContent=q?`Jami sotildi: ${fmt(q)} qop, ${fmt(s)} so'm`:'';
   const d=$('#f-date').value,box=$('#f-exp');
   if(!d){box.hidden=true;return}
-  const others=live().filter(r=>r.id!==editing),stats=dayStats(others.filter(r=>r.date<d)),prev=stockAt(stats,d);
+  const others=liveRaw().map(r=>({...r,sales:(r.sales||[]).filter(x=>!isGS(x))})).filter(r=>r.id!==editing),stats=dayStats(others.filter(r=>r.date<d)),prev=stockAt(stats,d);
   const same=others.filter(r=>r.date===d);
   if(!prev){box.hidden=false;box.innerHTML='<span>Oldingi qoldiq hali yozilmagan. Ombordagi qoplarni sanab yozing.</span>';return}
-  const exp=prev.v+same.reduce((s,r)=>s+num(r.made)-sq(r),0)+num($('#f-made').value)-q;
+  const exp=prev.v+same.reduce((s,r)=>s+num(r.made)-sq(r),0)+num($('#f-made').value)-sales.filter(x=>!isGS(x)).reduce((t,x)=>t+num(x.qty),0);
   box.hidden=false;
   box.innerHTML=`<span>Hisob bo'yicha <b>${esc(fmt(exp))} qop</b> qolishi kerak (${esc(dl(prev.at))}: ${esc(fmt(prev.v))} + chiqdi − sotildi).</span><button type="button" class="sm" id="useexp" data-v="${esc(Math.max(0,exp))}">Shuni qo'yish</button>`;
   const cur=$('#f-stock').value;if(cur!==''&&num(cur)!==exp)box.innerHTML+=`<span class="down" style="font-weight:700;width:100%">Siz yozgan qoldiq hisobdan ${esc(fmt(Math.abs(num(cur)-exp)))} qop ${num(cur)>exp?'ko\'p':'kam'}. Qayta sanab ko'ring.</span>`;
@@ -1203,8 +1227,8 @@ function resetForm(keepWorker){
 function loadForm(id){
   const r=(demo||all).find(x=>x.id===id);if(!r)return;
   editing=id;dupOk=false;$('#fdone').hidden=true;$('#form').hidden=false;
-  $('#f-date').value=r.date;$('#f-worker').value=r.worker||'';$('#f-made').value=r.made??'';$('#f-stock').value=r.stock??'';$('#f-note').value=r.note||'';
-  sales=(r.sales||[]).map(x=>({buyer:x.buyer||'',qty:String(x.qty??''),price:String(x.price??'')}));if(!sales.length)sales=[blank()];
+  $('#f-date').value=r.date;$('#f-worker').value=r.worker||'';$('#f-made').value=r.made??'';$('#f-stock').value=r.stock??'';$('#f-gmade').value=r.gMade||'';$('#f-gstock').value=r.gStock??'';$('#f-note').value=r.note||'';
+  sales=(r.sales||[]).map(x=>({buyer:x.buyer||'',qty:String(x.qty??''),price:String(x.price??''),...(isGS(x)?{p:'g'}:{})}));if(!sales.length)sales=[blank()];
   $('#ftitle').textContent='Hisobotni tahrirlash';$('#fcancel').hidden=false;$('#fsave').textContent='O\'zgarishni saqlash';$('#fmsg').textContent='';
   renderSales();renderChips();location.hash='yozish';scrollTo(0,0);
 }
@@ -1215,11 +1239,11 @@ $('#f-date').addEventListener('input',()=>{dupOk=false;renderChips();calc()});
 for(const id of ['#f-made','#f-stock'])$(id).addEventListener('input',calc);
 $('#form').addEventListener('click',e=>{
   const s=e.target.closest('[data-st]');
-  if(s){const [id,k]=s.dataset.st.split(':');const inp=$('#'+id);inp.value=Math.max(0,num(inp.value)+Number(k));calc();return}
+  if(s){const [id,k]=s.dataset.st.split(':');const inp=$('#'+id);inp.value=Math.max(0,num(inp.value)+Number(k));calc();mkSum();return}
   const u=e.target.closest('#useexp');if(u){$('#f-stock').value=u.dataset.v;calc()}
 });
 $('#f-sales').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;sales[+t.dataset.i][t.dataset.k]=t.value;calc()});
-$('#f-sales').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;sales.splice(+b.dataset.rm,1);if(!sales.length)sales=[blank()];renderSales()});
+$('#f-sales').addEventListener('click',e=>{const sp=e.target.closest('[data-sp]');if(sp){const [i,v]=sp.dataset.sp.split(':'),x=sales[+i];const gp=num(settings.gprice),ap=num(settings.price);if(v==='g'){x.p='g';if(gp&&(!x.price||num(x.price)===ap))x.price=String(gp)}else{delete x.p;if(ap&&(!x.price||num(x.price)===gp))x.price=String(ap)}renderSales();return}const b=e.target.closest('[data-rm]');if(!b)return;sales.splice(+b.dataset.rm,1);if(!sales.length)sales=[blank()];renderSales()});
 $('#addsale').onclick=()=>{sales.push(blank());renderSales();$('#sb'+(sales.length-1))?.focus()};
 $('#fcancel').onclick=()=>resetForm();
 $('#form').addEventListener('submit',async e=>{
@@ -1231,12 +1255,12 @@ $('#form').addEventListener('submit',async e=>{
   if(date>today()){msg.textContent='Sana kelajakda bo\'lishi mumkin emas. Sanani tekshiring.';return}
   const dup=live().find(r=>r.id!==editing&&!r.check&&r.date===date&&norm(r.worker)===norm(worker));
   if(dup&&!dupOk){dupOk=true;msg.textContent=`${worker} uchun ${dl(date)} kuni hisobot allaqachon bor. Baribir yana qo'shish uchun tugmani yana bir marta bosing yoki "Hisobotlar" bo'limidan eskisini tahrirlang.`;return}
-  const cl=sales.filter(x=>x.buyer.trim()||num(x.qty)).map(x=>({buyer:x.buyer.trim().replace(/\s+/g,' '),qty:num(x.qty),price:num(x.price)}));
+  const cl=sales.filter(x=>x.buyer.trim()||num(x.qty)).map(x=>({buyer:x.buyer.trim().replace(/\s+/g,' '),qty:num(x.qty),price:num(x.price),...(isGS(x)?{p:'g'}:{})}));
   if(cl.some(x=>x.qty&&!x.buyer)){msg.textContent='4-qadam: har bir sotuvga xaridor ismini yozing.';return}
   const old=editing?(demo||all).find(r=>r.id===editing):null;
   const id=editing||('r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
   const sr=$('#f-stock').value;
-  const rec={id,ts:old?old.ts:null,date,worker,made:num($('#f-made').value),stock:sr===''?null:num(sr),sales:cl,note:$('#f-note').value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
+  const rec={id,ts:old?old.ts:null,date,worker,made:num($('#f-made').value),stock:sr===''?null:num(sr),gMade:num($('#f-gmade').value),gStock:$('#f-gstock').value===''?null:num($('#f-gstock').value),sales:cl,note:$('#f-note').value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
   saving=true;$('#fsave').disabled=true;msg.className='msg';msg.textContent='Saqlanmoqda…';
   try{
     await write(rec);
@@ -1249,10 +1273,10 @@ $('#form').addEventListener('submit',async e=>{
 document.addEventListener('click',e=>{if(e.target.closest('#again')){$('#fdone').hidden=true;$('#form').hidden=false;scrollTo(0,0)}});
 
 /* ---------- SOZLAMA ---------- */
-function fillSettings(){$('#s-price').value=settings.price||'';$('#s-pay').value=settings.pay||'';$('#s-day').value=settings.day||'';$('#s-plan').value=settings.plan||'';$('#s-profit').value=settings.profit||'';$('#s-rate').value=settings.rate||'';$('#s-workers').value=(settings.workers||[]).join('\n')}
+function fillSettings(){$('#s-price').value=settings.price||'';$('#s-pay').value=settings.pay||'';$('#s-day').value=settings.day||'';$('#s-plan').value=settings.plan||'';$('#s-gprice').value=settings.gprice||'';$('#s-profit').value=settings.profit||'';$('#s-rate').value=settings.rate||'';$('#s-workers').value=(settings.workers||[]).join('\n')}
 $('#sform').addEventListener('submit',async e=>{
   e.preventDefault();const msg=$('#smsg');msg.className='msg';
-  const s={price:num($('#s-price').value),pay:num($('#s-pay').value),day:num($('#s-day').value),plan:num($('#s-plan').value),profit:num($('#s-profit').value),rate:num($('#s-rate').value),workers:$('#s-workers').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+  const s={price:num($('#s-price').value),pay:num($('#s-pay').value),day:num($('#s-day').value),plan:num($('#s-plan').value),gprice:num($('#s-gprice').value),profit:num($('#s-profit').value),rate:num($('#s-rate').value),workers:$('#s-workers').value.split('\n').map(x=>x.trim()).filter(Boolean)};
   if(demo){settings=s;msg.textContent='Namuna rejimida vaqtincha qo\'llandi.';render();return}
   if(!db)return;$('#ssave').disabled=true;msg.textContent='Saqlanmoqda…';
   if(!isOwner){msg.className='msg bad';msg.textContent='Sozlamalarni faqat ega o\'zgartira oladi. "Sehlar" dasturiga ega logini bilan kiring.';$('#ssave').disabled=false;return}
@@ -1327,9 +1351,25 @@ const setGoal=v=>{const f=document.activeElement&&document.activeElement.id==='p
 document.addEventListener('input',e=>{if(e.target.id==='p-goal'){clearTimeout(setGoal.t);setGoal.t=setTimeout(()=>setGoal(e.target.value),350)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-goal]');if(b){pGoal=0;setGoal(b.dataset.goal)}});
 
+/* ---------- MAHSULOT: Albaster / Gips ---------- */
+function setProd(v){PROD=v;try{localStorage.setItem('calidad-prod',v)}catch(e){}document.documentElement.dataset.prod=v;const b=$('#prodbtn');b.querySelector('span').textContent=PN();b.title=PN()+' ko\'rsatilmoqda. Almashtirish uchun bosing';for(const e of $$('[data-pname]'))e.textContent=e.dataset.pname==='low'?PN().toLowerCase():PN();if(loaded)render()}
+$('#prodbtn').addEventListener('click',()=>{const go=()=>setProd(PROD==='g'?'a':'g');if(document.startViewTransition&&!still.matches)document.startViewTransition(go);else go()});
+setProd(PROD);
+
+// formadagi Albaster/Gips tugmalari
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tg] [data-v]');if(!b)return;const g=b.closest('[data-tg]').dataset.tg,v=b.dataset.v;
+  for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);for(const pn of $$(`[data-pane^="${g}:"]`))pn.hidden=pn.dataset.pane!==g+':'+v;
+  if(g==='st'&&v==='g')gExp()});
+function gExp(){const L=liveRaw().filter(r=>r.gStock!=null&&r.gStock!==''&&r.date<$('#f-date').value).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0)).pop();const el=$('#f-gexp');if(!el)return;
+  if(!L){el.textContent='Gips qoldig\'i birinchi marta yozilyapti.';return}const mv=liveRaw().filter(r=>r.date>L.date&&r.date<$('#f-date').value);
+  const gs=r=>(r.sales||[]).filter(isGS).reduce((t,x)=>t+num(x.qty),0);const today_=sales.filter(isGS).reduce((t,x)=>t+num(x.qty),0);
+  const exp=num(L.gStock)+mv.reduce((t,r)=>t+num(r.gMade)-gs(r),0)+num($('#f-gmade').value)-today_;el.innerHTML=`Hisob bo'yicha <b>${esc(fmt(exp))} qop</b> gips qolishi kerak (${esc(dl(L.date))}: ${esc(fmt(L.gStock))} + chiqdi − sotildi).`}
+function mkSum(){const a=num($('#f-made').value),g=num($('#f-gmade').value);$('#f-mksum').textContent=a&&g||g?`Jami: albaster ${fmt(a)} qop, gips ${fmt(g)} qop`:''}
+document.addEventListener('input',e=>{if(e.target.id==='f-made'||e.target.id==='f-gmade')mkSum()});
+
 /* ---------- GIPS NAZORATI ---------- */
 function gipsCalc(){const rate=num(settings.rate)||200,G=gipsL();if(!G.length)return null;
-  const made=(a,b)=>live().filter(r=>r.date>=a&&(!b||r.date<=b)).reduce((s,r)=>s+num(r.made),0);
+  const made=(a,b)=>liveC().filter(r=>r.date>=a&&(!b||r.date<=b)).reduce((s,r)=>s+num(r.made),0);
   const batches=[];let cur=null;
   for(const g of G){if(g.gips!=null){if(!cur)cur={from:g.date,t:0,items:[]};cur.t+=num(g.gips);cur.items.push(g)}else if(g.gipsEnd&&cur){cur.to=g.date;cur.endRec=g;batches.push(cur);cur=null}}
   if(cur)batches.push(cur);
@@ -1390,25 +1430,26 @@ function parseMsg(raw){const res={sales:[],notes:[],fixed:[]};let t=' '+lat(raw)
   const low=t.toLowerCase();
   if(/\b(kecha|vchera)\b/.test(low)){const d=new Date();d.setDate(d.getDate()-1);res.date=dstr(d)}else if(/\b(bugun|segodnya)\b/.test(low))res.date=today();
   const dm=low.match(/\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?\b/);if(dm&&+dm[2]<=12&&+dm[1]<=31){const y=dm[3]?(dm[3].length===2?'20'+dm[3]:dm[3]):today().slice(0,4);res.date=y+'-'+pad(+dm[2])+'-'+pad(+dm[1])}
-  const W=names(),B=[...buyers().values()].map(b=>b.name);
+  const W=names(),B=[...new Map(liveRaw().flatMap(r=>r.sales||[]).filter(x=>x.buyer).map(x=>[norm(x.buyer),x.buyer.trim()])).values()];
   for(let cl of t.split(/[\n.;!]+|,(?=\D)|\s+va\s+/i)){cl=cl.trim();if(!cl)continue;const lc=cl.toLowerCase();
     const nums=[...cl.matchAll(/\d+(?:[.,]\d+)?/g)].map(m=>({v:parseFloat(m[0].replace(',','.')),i:m.index,after:lc.slice(m.index+m[0].length,m.index+m[0].length+8)}));
-    const words=cl.replace(/\d+(?:[.,]\d+)?/g,' ').split(/[\s:—–-]+/).filter(w=>w&&!STOP.test(w.toLowerCase())&&!/^(ga|dan|ta)$/i.test(w));
+    const words0=cl.replace(/\d+(?:[.,]\d+)?/g,' ').split(/[\s:—–-]+/).filter(w=>w&&!STOP.test(w.toLowerCase())&&!/^(ga|dan|ta)$/i.test(w));const words=words0.filter(w=>!/^(gips\w*|гипс\w*|albaster\w*|alebastr\w*)$/i.test(w));
     if(!nums.length){const w=best(cl,W);if(w&&!res.worker){res.worker=w.name;if(!w.exact)res.fixed.push([cl,w.name])}else if(!/\b(bugun|kecha)\b/i.test(cl))res.notes.push(cl);continue}
-    if(KW.stock.test(lc)){res.stock=nums[0].v;continue}
-    if(KW.made.test(lc)&&!KW.sale.test(lc)){res.made=(res.made||0)+nums[0].v;const w=best(words.filter(x=>!KW.made.test(x.toLowerCase())).join(' '),W);if(w&&!res.worker){res.worker=w.name;if(!w.exact)res.fixed.push([words.join(' '),w.name])}continue}
+    const isGp=/\bgips|гипс/.test(lc);
+    if(KW.stock.test(lc)){if(isGp)res.gStock=nums[0].v;else res.stock=nums[0].v;continue}
+    if(KW.made.test(lc)&&!KW.sale.test(lc)){if(isGp)res.gMade=(res.gMade||0)+nums[0].v;else res.made=(res.made||0)+nums[0].v;const w=best(words.filter(x=>!KW.made.test(x.toLowerCase())).join(' '),W);if(w&&!res.worker){res.worker=w.name;if(!w.exact)res.fixed.push([words.join(' '),w.name])}continue}
     let qty=null,price=null;for(const n of nums){if(/^\s*(dan|so'?m|sum|сум|ming)/.test(n.after)||/(narx|x|×|\*|\bpo|\bza)\s*$/.test(lc.slice(Math.max(0,n.i-7),n.i))){price=/^\s*ming/.test(n.after)?n.v*1000:n.v}else if(qty==null)qty=n.v;else if(price==null&&n.v>=500)price=n.v}
     const bn=words.filter(x=>!KW.sale.test(x.toLowerCase())).join(' ').replace(/([a-z']{3,})(ga|ka|qa)$/i,'$1').trim();
     if(qty==null&&!bn)continue;
     let buyer=bn;const w=best(bn,W);if(w&&!res.worker&&!KW.sale.test(lc)){res.worker=w.name;if(!w.exact)res.fixed.push([bn,w.name]);continue}
     const m=best(bn,B);if(m){if(!m.exact)res.fixed.push([bn,m.name]);buyer=m.name}else if(bn)buyer=bn.replace(/\b\w/g,c=>c.toUpperCase());
-    res.sales.push({buyer,qty:qty??'',price:price??(settings.price||'')})}
+    res.sales.push({buyer,qty:qty??'',price:price??((isGp?settings.gprice:settings.price)||''),...(isGp?{p:'g'}:{})})}
   return res}
 function applyParsed(r){
-  if(r.worker)$('#f-worker').value=r.worker;if(r.date)$('#f-date').value=r.date;if(r.made!=null)$('#f-made').value=r.made;if(r.stock!=null)$('#f-stock').value=r.stock;
-  if(r.sales.length)sales=r.sales.map(x=>({buyer:x.buyer,qty:String(x.qty),price:String(x.price||'')}));if(r.notes.length&&!$('#f-note').value)$('#f-note').value=r.notes.join('. ');
+  if(r.worker)$('#f-worker').value=r.worker;if(r.date)$('#f-date').value=r.date;if(r.made!=null)$('#f-made').value=r.made;if(r.stock!=null)$('#f-stock').value=r.stock;if(r.gMade!=null)$('#f-gmade').value=r.gMade;if(r.gStock!=null)$('#f-gstock').value=r.gStock;mkSum();
+  if(r.sales.length)sales=r.sales.map(x=>({buyer:x.buyer,qty:String(x.qty),price:String(x.price||''),...(x.p?{p:'g'}:{})}));if(r.notes.length&&!$('#f-note').value)$('#f-note').value=r.notes.join('. ');
   dupOk=false;renderSales();renderChips();calc();
-  const it=[r.worker&&['👤','Ishchi',r.worker],r.date&&['📅','Sana',dl(r.date)],r.made!=null&&['🏭','Chiqarildi',fmt(r.made)+' qop'],...r.sales.map(x=>['🛒',x.buyer||'Ismsiz',fmt(num(x.qty))+' qop'+(x.price?' × '+fmt(num(x.price)):'')]),r.stock!=null&&['📦','Qoldiq',fmt(r.stock)+' qop']].filter(Boolean);
+  const it=[r.worker&&['👤','Ishchi',r.worker],r.date&&['📅','Sana',dl(r.date)],r.made!=null&&['🟨','Albaster chiqdi',fmt(r.made)+' qop'],r.gMade!=null&&['⬜','Gips chiqdi',fmt(r.gMade)+' qop'],...r.sales.map(x=>[x.p?'⬜':'🛒',(x.buyer||'Ismsiz')+(x.p?' (gips)':''),fmt(num(x.qty))+' qop'+(x.price?' × '+fmt(num(x.price)):'')]),r.stock!=null&&['📦','Albaster qoldig\'i',fmt(r.stock)+' qop'],r.gStock!=null&&['⬜','Gips qoldig\'i',fmt(r.gStock)+' qop']].filter(Boolean);
   const q=$('#qres');q.hidden=false;
   q.innerHTML=it.length?`<p><b>Topildi:</b></p>${it.map(([i,a,b],k)=>`<div class="qi2" style="--k:${k}"><span>${i}</span><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}${r.fixed.length?`<p class="hint">✍️ Xatolar tuzatildi: ${r.fixed.map(([a,b])=>`«${esc(a)}» → <b>${esc(b)}</b>`).join(', ')}</p>`:''}<p class="hint">Pastdagi formani tekshirib, "Hisobotni saqlash" ni bosing.</p>`:'<p class="msg bad">Hech narsa topilmadi. Masalan shunday yozing: "Bugun 160 ta chiqdi, Anvar akaga 50 ta, qoldiq 700".</p>';
   q.classList.remove('pop');void q.offsetWidth;q.classList.add('pop');

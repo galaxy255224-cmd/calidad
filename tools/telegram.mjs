@@ -26,17 +26,18 @@ const st=await (await fetch(`${base}/settings/main`,{headers:H})).json(),S=st.fi
 const q=await (await fetch(`${base}:runQuery`,{method:'POST',headers:H,body:JSON.stringify({structuredQuery:{from:[{collectionId:'reports'}],where:{fieldFilter:{field:{fieldPath:'date'},op:'GREATER_THAN_OR_EQUAL',value:{stringValue:from}}}}})})).json();
 const all=q.filter(x=>x.document).map(x=>obj(x.document.fields)).filter(r=>!r.deleted&&r.gips==null&&!r.gipsEnd);
 const T=all.filter(r=>r.date===today),W=T.filter(r=>!r.check);
-const made=T.reduce((s,r)=>s+num(r.made),0),sales=T.flatMap(r=>r.sales||[]),sold=sales.reduce((s,x)=>s+num(x.qty),0),sum=sales.reduce((s,x)=>s+num(x.qty)*num(x.price),0);
+const made=T.reduce((s,r)=>s+num(r.made),0),gMade=T.reduce((s,r)=>s+num(r.gMade),0),sales=T.flatMap(r=>r.sales||[]),aS=sales.filter(x=>x.p!=='g'),gS=sales.filter(x=>x.p==='g'),sold=aS.reduce((s,x)=>s+num(x.qty),0),gSold=gS.reduce((s,x)=>s+num(x.qty),0),sum=sales.reduce((s,x)=>s+num(x.qty)*num(x.price),0);
+const gStT=all.filter(r=>r.date===today&&r.gStock!=null&&r.gStock!=='').pop();
 const withStock=all.filter(r=>r.stock!=null&&r.stock!=='').sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));
 const st0=withStock.filter(r=>r.date<today).pop(),stT=withStock.filter(r=>r.date===today).pop();
 const who=[...new Set(W.map(r=>r.worker).filter(Boolean))],absent=(S.workers||[]).filter(w=>!who.some(x=>x.toLowerCase()===w.toLowerCase()));
 const L=[`📊 CALIDAD — ${today.slice(8)}.${today.slice(5,7)} kunlik xulosa`,''];
 if(!W.length)L.push('⚠️ Bugun hisobot yozilmagan!');
-else{L.push(`🏭 Chiqarildi: ${fmt(made)} qop`,`🛒 Sotildi: ${fmt(sold)} qop`,`💰 Tushum: ${fmt(sum)} so'm`);
-  if(stT)L.push(`📦 Qoldiq: ${fmt(num(stT.stock))} qop`);
+else{L.push(`🟨 Albaster: chiqdi ${fmt(made)} · sotildi ${fmt(sold)} qop`);if(gMade||gSold||gStT)L.push(`⬜ Gips: chiqdi ${fmt(gMade)} · sotildi ${fmt(gSold)} qop${gStT?` · qoldiq ${fmt(num(gStT.gStock))}`:''}`);L.push(`💰 Tushum: ${fmt(sum)} so'm`);
+  if(stT)L.push(`📦 Albaster qoldig'i: ${fmt(num(stT.stock))} qop`);
   if(stT&&st0){const mv=all.filter(r=>r.date>st0.date&&r.date<=today),exp=num(st0.stock)+mv.reduce((s,r)=>s+num(r.made),0)-mv.flatMap(r=>r.sales||[]).reduce((s,x)=>s+num(x.qty),0),miss=exp-num(stT.stock);
     if(miss>0)L.push(`🚨 Omborda ${fmt(miss)} qop kam! (bo'lishi kerak ${fmt(exp)})`);}
-  if(sales.length)L.push('','Xaridorlar:',...sales.filter(x=>num(x.qty)).map(x=>`• ${x.buyer||'Ismsiz'} — ${fmt(num(x.qty))} qop`));}
+  if(sales.length)L.push('','Xaridorlar:',...sales.filter(x=>num(x.qty)).map(x=>`• ${x.buyer||'Ismsiz'} — ${fmt(num(x.qty))} qop${x.p==='g'?' (gips)':''}`));}
 L.push('',`👷 Yozdi: ${who.join(', ')||'—'}`);if(absent.length)L.push(`🚫 Kelmadi: ${absent.join(', ')}`);
 if(num(S.plan)){const mm=all.filter(r=>r.date.startsWith(mk)).reduce((s,r)=>s+num(r.made),0);L.push('',`🎯 Oylik reja: ${fmt(mm)} / ${fmt(S.plan)} qop (${Math.round(mm/S.plan*100)}%)`)}
 const text=L.join('\n');
