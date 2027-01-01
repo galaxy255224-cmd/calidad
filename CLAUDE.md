@@ -67,3 +67,20 @@ U 5 kg alebastr (gips) qoplari ishlab chiqaradi, brendi CALIDAD (sariq qop, to'q
 - Kirishni sinash: Firebase emulator (auth+firestore, `firestore.rules` bilan), gstatic SDK'ni npm `firebase@10.12.2` dan berib. Emulatorda bitta host'ga 6 ulanish chegarasi bor: ilovalarga har xil host bering.
 - Ochilish (~2,2 s, foydalanuvchi so'ragan): qoplar o'rtaga saflanadi → CALIDAD yozuvi → har qop o'z kartasiga uchadi. Faqat dastur yangi ochilganda (`sessionStorage['sehlar-kirdi']`), sehdan qaytganda o'ynamaydi. Sehga bosilganda karta ekranga yoyiladi (0,4 s, rangi `data-bg` = seh ochilishi rangi). Faqat transform/opacity. Kadr: `__intro.forEach(a=>{a.pause();a.currentTime=900})`.
 - `sehlar/` o'zgarsa `sehlar/sw.js` keshini oshiring. Har `sw.js` faqat o'z keshlarini o'chirsin.
+
+## Skillar qoidasi (egasining doimiy ko'rsatmasi)
+Har bir buyruqda, aytilmasa ham, ishga mos skillni o'zing tanlab ishlat:
+- Video yasash: OpenMontage — https://github.com/OpenMontageInc/OpenMontage
+- Harakatli grafika va Reels: HyperFrames — https://github.com/heygen-com/hyperframes ; Remotion — https://github.com/remotion-dev/skills ; LottieFiles — https://github.com/LottieFiles/motion-design-skill
+- Sayt animatsiyasi: GSAP — https://github.com/greensock/gsap-skills ; Emil Kowalski — https://github.com/emilkowalski/skills
+- Videoni ko'rib tushunish: claude-video-vision — https://github.com/jordanrendric/claude-video-vision
+- Sayt va ilova dizayni: impeccable — https://github.com/pbakaus/impeccable
+- Kod yozish va tekshirish: ECC — https://github.com/affaan-m/ECC
+- Eski ishlarni eslash: claude-mem — https://github.com/thedotmack/claude-mem
+
+Qoidalar:
+1. Avval qaysi skill borligini tekshir, borini qayta o'rnatma.
+2. Kerakli skill yo'q bo'lsa, faqat o'shani yuqoridagi rasmiy manzildan o'rnat. Hammasini birdan o'rnatma.
+3. Pullik xizmat yoki kalit kerak bo'lsa, avval egasidan so'ra.
+4. Egasining noutbuki ishxonaning asosiy ombor kompyuteri: undagi boshqa dastur, fayl va sozlamalarga tegma.
+5. Javob oxirida qaysi skill ishlatilganini bir qatorda ayt.
